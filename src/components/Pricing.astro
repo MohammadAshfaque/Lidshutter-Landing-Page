@@ -102,7 +102,7 @@ const jars = ['gold', 'pink', 'mint', 'coral', 'lilac', 'gold', 'mint', 'pink'];
       <ul class="pick-grid" role="radiogroup" aria-labelledby="pick-title">
         {
           options.map((o) => (
-            <li>
+            <li role="none">
               <button
                 type="button"
                 class="opt"
@@ -406,7 +406,7 @@ const jars = ['gold', 'pink', 'mint', 'coral', 'lilac', 'gold', 'mint', 'pink'];
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: var(--accent);
+    color: var(--accent-ink);
   }
 
   .opt-price {
@@ -718,7 +718,7 @@ const jars = ['gold', 'pink', 'mint', 'coral', 'lilac', 'gold', 'mint', 'pink'];
     font-weight: 800;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: #a0701c;
+    color: #835a12;
   }
 
   .price {

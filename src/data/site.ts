@@ -69,9 +69,9 @@ export const site = {
   url: 'https://lidshutter.com',
   tagline: 'Open your Mac like you open your shop.',
   // What search results show: the words people actually search for, kept short enough not to be cut off.
-  homeTitle: 'LidShutter – Play a Sound When You Open Your MacBook',
+  homeTitle: 'LidShutter: Play a Sound When You Open or Close Your MacBook',
   metaDescription:
-    'LidShutter is a Mac menu bar app that plays a sound when you open or close your MacBook lid. 22 original sounds, works offline, one-time price.',
+    `LidShutter is a Mac menu bar app that plays a sound when you open or close your MacBook lid. 22 original sounds, works offline, ${formatUsd(currentTier.usd)} once, no subscription.`,
   description:
     'LidShutter is a tiny Mac menu bar app that plays a rolling shop shutter when you open your MacBook lid, and a cheerful pop when you close it. 22 original sounds. Works offline after you activate it.',
   price: formatUsd(currentTier.usd),
@@ -80,6 +80,8 @@ export const site = {
   supportEmail: 'support@lidshutter.com',
   // The person who makes LidShutter, shown in the footer and in the search-engine data.
   makerHandle: 'ashfaque_dev',
+  // The author named on blog posts in the search-engine data.
+  makerName: 'Mohammad Ashfaque',
   makerUrl: 'https://x.com/ashfaque_dev',
   // Where buyers sign in to see their license key again. Polar → Settings shows your organization slug:
   // the address is https://polar.sh/<your-slug>/portal

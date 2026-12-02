@@ -6,6 +6,11 @@ export const faqs = [
   {
     q: 'How does LidShutter know when I open the lid?',
     a: 'It listens for the lid and sleep/wake events macOS already sends. On MacBooks with a lid angle sensor, it also reads the angle, so the close sound can start while the lid is still moving.',
+    // Shown under the answer on the page only (not in the search-engine data).
+    more: [
+      { label: 'How to play a sound when you open your MacBook lid', href: '/blog/play-a-sound-when-you-open-your-macbook' },
+      { label: 'Which MacBooks have a lid angle sensor?', href: '/blog/macbook-lid-angle-sound' },
+    ],
   },
   {
     q: 'Does it drain my battery?',

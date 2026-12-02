@@ -34,7 +34,7 @@ const links = sections.map((s) => ({ href: `${base}#${s.id}`, label: s.label }))
 
     <div class="actions">
       {home && (
-        <button type="button" class="sound-toggle" data-sound-toggle aria-pressed="false">
+        <button type="button" class="sound-toggle" data-sound-toggle aria-pressed="false" aria-label="Page sounds">
           <span class="st-off"><Icon name="VolumeX" /></span>
           <span class="st-on"><Icon name="Volume2" /></span>
           <span class="st-eq eq" aria-hidden="true"><i></i><i></i><i></i></span>

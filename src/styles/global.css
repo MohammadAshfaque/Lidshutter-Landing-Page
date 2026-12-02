@@ -32,6 +32,8 @@
   --on-gold: #2b1d00;
   /* Gold that stays readable on white, for labels and highlighted words */
   --accent: #c27a00;
+  /* Darker gold for small text, so it passes the 4.5:1 contrast check on light cards */
+  --accent-ink: #8f5a00;
   --lit-grad: linear-gradient(180deg, #f7a823, #d4690f);
 
   --light: linear-gradient(180deg, var(--glow), var(--gold));
@@ -72,6 +74,7 @@
   --text-2: rgb(235 235 245 / 0.64);
   --text-3: rgb(235 235 245 / 0.42);
   --accent: var(--gold);
+  --accent-ink: var(--gold);
   --lit-grad: var(--light);
   --ink: 100%;
   --wash: 16%;

@@ -86,15 +86,26 @@ export const breadcrumbs = (trail: { name: string; path: string }[]) => ({
   itemListElement: trail.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, item: absolute(t.path) })),
 });
 
-export const article = (headline: string, description: string, path: string) => ({
+/** The person who writes the posts. A named author helps search engines and AI answers trust a page. */
+export const person = {
+  '@type': 'Person',
+  '@id': id('maker'),
+  name: site.makerName,
+  url: site.makerUrl,
+  sameAs: [site.makerUrl],
+};
+
+export const article = (post: { headline: string; summary: string; path: string; published: string; modified: string }) => ({
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
-  headline,
-  description,
+  headline: post.headline,
+  description: post.summary,
   image: ogImage,
-  url: absolute(path),
-  mainEntityOfPage: absolute(path),
-  author: { '@id': id('organization') },
+  url: absolute(post.path),
+  mainEntityOfPage: absolute(post.path),
+  datePublished: post.published,
+  dateModified: post.modified,
+  author: person,
   publisher: { '@id': id('organization') },
   inLanguage: 'en',
 });

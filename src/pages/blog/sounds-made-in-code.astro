@@ -3,9 +3,10 @@ import Base from '../../layouts/Base.astro';
 import Prose from '../../components/Prose.astro';
 import { totalSoundCount } from '../../data/sounds';
 import { article, breadcrumbs, organization } from '../../lib/seo';
+import { displayDate, posts } from '../../data/posts';
 
-const headline = 'How every LidShutter sound is made in code';
-const summary = 'No recordings, no audio files: how LidShutter builds all of its Mac lid sounds from scratch, in code, the moment they play.';
+const post = posts.soundsInCode;
+const { path, headline, summary } = post;
 ---
 
 <Base
@@ -14,15 +15,15 @@ const summary = 'No recordings, no audio files: how LidShutter builds all of its
   home={false}
   schema={[
     organization,
-    article(headline, summary, '/blog/sounds-made-in-code'),
+    article(post),
     breadcrumbs([
       { name: 'LidShutter', path: '/' },
       { name: 'Blog', path: '/blog' },
-      { name: headline, path: '/blog/sounds-made-in-code' },
+      { name: headline, path },
     ]),
   ]}
 >
-  <Prose eyebrow="Blog" title="How every LidShutter sound is made in code">
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
     <p>
       LidShutter has {totalSoundCount} sounds, and none of them is a recording. There are no audio files in the app at all.
       Every sound is built from scratch, in code, the moment it plays.

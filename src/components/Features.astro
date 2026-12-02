@@ -170,7 +170,7 @@ const cards = [
                     <li>Always</li>
                     <li>5 minutes</li>
                     <li>1 hour</li>
-                    <span class="sel" />
+                    <li class="sel" aria-hidden="true" />
                   </ul>
                 </div>
               )}
@@ -1061,7 +1061,9 @@ const cards = [
     font-weight: 600;
   }
 
-  .sel {
+  .options li.sel {
+    z-index: 0;
+    padding: 0;
     position: absolute;
     left: 0;
     right: 0;

@@ -3,19 +3,19 @@ import Base from '../../layouts/Base.astro';
 import Prose from '../../components/Prose.astro';
 import { article, breadcrumbs, organization } from '../../lib/seo';
 import { site } from '../../data/site';
+import { displayDate, posts } from '../../data/posts';
 
-const path = '/blog/macbook-lid-angle-sound';
-const headline = 'How LidShutter plays the close sound before the lid shuts';
-const summary = 'How a MacBook’s lid angle sensor lets a sound start while the lid is still moving, and what happens on Macs without one.';
+const post = posts.lidAngle;
+const { path, headline, summary } = post;
 ---
 
 <Base
-  title="MacBook Lid Angle Sound, Explained"
+  title="Which MacBooks Have a Lid Angle Sensor? Lid Sounds Explained"
   description={summary}
   home={false}
   schema={[
     organization,
-    article(headline, summary, path),
+    article(post),
     breadcrumbs([
       { name: 'LidShutter', path: '/' },
       { name: 'Blog', path: '/blog' },
@@ -23,7 +23,7 @@ const summary = 'How a MacBook’s lid angle sensor lets a sound start while the
     ]),
   ]}
 >
-  <Prose eyebrow="Blog" title={headline} updated="October 8, 2026">
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
     <p>
       A goodbye sound that plays after the lid has already shut feels late. LidShutter tries to play it while the lid is
       still closing, so the sound lands right as the lid meets the base.
@@ -40,6 +40,14 @@ const summary = 'How a MacBook’s lid angle sensor lets a sound start while the
         that angle, so it can see the lid closing and start the close sound before the lid shuts.
       </li>
     </ul>
+
+    <h2>Which MacBooks have a lid angle sensor?</h2>
+    <p>
+      Apple does not publish a list. App makers report that these MacBooks have one: the MacBook Air with M2 or later, the
+      14-inch and 16-inch MacBook Pro from 2021 onward, and the 2019 16-inch MacBook Pro. Older and other models open and
+      close without reporting an angle.
+    </p>
+    <p>LidShutter works on any MacBook running {site.requirements}, with or without the sensor.</p>
 
     <h2>What this means for you</h2>
     <p>

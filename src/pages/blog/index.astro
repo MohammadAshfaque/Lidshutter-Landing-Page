@@ -2,23 +2,12 @@
 import Base from '../../layouts/Base.astro';
 import { breadcrumbs, organization } from '../../lib/seo';
 import Prose from '../../components/Prose.astro';
+import { posts } from '../../data/posts';
 
-const posts = [
-  {
-    href: '/blog/play-a-sound-when-you-open-your-macbook',
-    title: 'How to play a sound when you open your MacBook lid',
-    summary: 'macOS makes no sound when you lift the lid. Here is what it does and doesn’t do, and how to add one.',
-  },
-  {
-    href: '/blog/macbook-lid-angle-sound',
-    title: 'How LidShutter plays the close sound before the lid shuts',
-    summary: 'How a MacBook’s lid angle sensor lets a sound start while the lid is still moving.',
-  },
-  {
-    href: '/blog/sounds-made-in-code',
-    title: 'How every LidShutter sound is made in code',
-    summary: 'No recordings, no audio files: a look at how the shutters, bells and boings are built from scratch.',
-  },
+const list = [
+  { ...posts.guide, blurb: 'macOS makes no sound when you lift the lid. Here is what it does and doesn’t do, and how to add one.' },
+  { ...posts.lidAngle, blurb: 'How a MacBook’s lid angle sensor lets a sound start while the lid is still moving, and which Macs have one.' },
+  { ...posts.soundsInCode, blurb: 'No recordings, no audio files: a look at how the shutters, bells and boings are built from scratch.' },
 ];
 ---
 
@@ -26,10 +15,10 @@ const posts = [
   <Prose eyebrow="Blog" title="Notes from the shop">
     <div class="posts">
       {
-        posts.map((p) => (
-          <a href={p.href} class="post">
-            <strong>{p.title}</strong>
-            <span>{p.summary}</span>
+        list.map((p) => (
+          <a href={p.path} class="post">
+            <strong>{p.headline}</strong>
+            <span>{p.blurb}</span>
             <em>Read the post →</em>
           </a>
         ))

@@ -2,25 +2,26 @@
 
 import type { APIRoute } from 'astro';
 import { site } from '../data/site';
+import { latestPostDate, posts } from '../data/posts';
 
+// lastmod: the date the page's content last changed (YYYY-MM-DD). Update it when you edit a page that isn't a blog post;
+// blog posts take theirs from src/data/posts.ts.
 const pages = [
-  { path: '/' },
-  { path: '/changelog' },
-  { path: '/blog' },
-  { path: '/blog/play-a-sound-when-you-open-your-macbook' },
-  { path: '/blog/macbook-lid-angle-sound' },
-  { path: '/blog/sounds-made-in-code' },
-  { path: '/support' },
-  { path: '/privacy' },
-  { path: '/terms' },
-  { path: '/refund' },
+  { path: '/', lastmod: '2026-12-02' },
+  { path: '/changelog', lastmod: '2026-10-08' },
+  { path: '/blog', lastmod: latestPostDate },
+  ...Object.values(posts).map((p) => ({ path: p.path, lastmod: p.modified })),
+  { path: '/support', lastmod: '2026-10-08' },
+  { path: '/privacy', lastmod: '2026-10-07' },
+  { path: '/terms', lastmod: '2026-10-07' },
+  { path: '/refund', lastmod: '2026-10-07' },
 ];
 
 export const GET: APIRoute = () => {
   const urls = pages
     .map(
       (p) =>
-        `  <url>\n    <loc>${new URL(p.path, site.url).href}</loc>\n  </url>`,
+        `  <url>\n    <loc>${new URL(p.path, site.url).href}</loc>\n    <lastmod>${p.lastmod}</lastmod>\n  </url>`,
     )
     .join('\n');
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;

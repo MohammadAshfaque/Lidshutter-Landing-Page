@@ -3,11 +3,11 @@ import Base from '../../layouts/Base.astro';
 import Prose from '../../components/Prose.astro';
 import { article, breadcrumbs, organization } from '../../lib/seo';
 import { formatUsd, regularUsd, site } from '../../data/site';
+import { displayDate, posts } from '../../data/posts';
 import { totalSoundCount } from '../../data/sounds';
 
-const path = '/blog/play-a-sound-when-you-open-your-macbook';
-const headline = 'How to play a sound when you open your MacBook lid';
-const summary = 'macOS makes no sound when you lift the lid. Here is what it does and does not do, and how to add a lid-open sound to your Mac.';
+const post = posts.guide;
+const { path, headline, summary } = post;
 
 const steps = [
   { name: 'Download and install LidShutter', text: 'Download LidShutter from lidshutter.com, open the file, and drag LidShutter into your Applications folder.' },
@@ -19,12 +19,12 @@ const steps = [
 ---
 
 <Base
-  title="Play a Sound When You Open Your MacBook Lid"
+  title="How to Play a Sound When You Open Your MacBook Lid"
   description={summary}
   home={false}
   schema={[
     organization,
-    article(headline, summary, path),
+    article(post),
     breadcrumbs([
       { name: 'LidShutter', path: '/' },
       { name: 'Blog', path: '/blog' },
@@ -32,14 +32,17 @@ const steps = [
     ]),
   ]}
 >
-  <Prose eyebrow="Blog" title={headline} updated="October 8, 2026">
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
     <p>
       <strong>Short answer:</strong> your MacBook does not make a sound when you lift the lid, and macOS has no built-in
       “lid open” sound option. The startup sound is a different thing: it plays when the Mac starts up, not when it wakes
       from sleep. To hear a sound every time you lift the lid, you need a small app such as <a href="/">LidShutter</a>.
     </p>
 
-    <h2>What macOS does and does not do</h2>
+    <h2>Does macOS have a lid open sound setting?</h2>
+    <p>
+      No. macOS has no setting that plays a sound when you open the lid, so you need an app or a script to add one.
+    </p>
     <p>
       When you lift the lid of a MacBook that is asleep, it wakes up quietly. Nothing plays, and there is no switch in
       System Settings for a “lid open” sound.
