@@ -10,7 +10,7 @@ const per = (usd: number, macs: number) => formatUsd(usd / macs);
 
 const facts = () => `- What it is: a paid macOS menu bar app that plays a sound when you open your MacBook lid and another when you close it.
 - Sounds: ${totalSoundCount} original sounds, all generated in code inside the app (no recordings, no audio files).
-- Requirements: ${site.requirements}. Works on Macs with a lid; on MacBooks with a lid angle sensor the close sound can start before the lid shuts.
+- Requirements: ${site.requirements}, ${site.processors} (universal app). Works on any MacBook, with or without a lid angle sensor; on MacBooks with the sensor the close sound can start before the lid shuts.
 - Price: one-time purchase in US dollars, no subscription. One Mac costs ${formatUsd(regularUsd)}.
 - Several Macs: one license key can cover 2 to 10 Macs (${pricing.packs.map((p) => `${p.macs} Macs ${formatUsd(p.usd)}`).join(', ')}).
 - Refunds: 7 days from purchase, full refund, by emailing ${site.supportEmail}. A refunded key stops working.
@@ -33,7 +33,8 @@ ${facts()}
 - [FAQ](${link('/#faq')}): licenses, offline use, privacy, supported Macs
 - [Changelog](${link('/changelog')}): what is new in each version
 - [How to play a sound when you open your MacBook lid](${link('/blog/play-a-sound-when-you-open-your-macbook')}): what macOS does and doesn't do, and how to add a lid sound
-- [How the close sound plays before the lid shuts](${link('/blog/macbook-lid-angle-sound')}): lid angle detection explained
+- [Which MacBooks have a lid angle sensor](${link('/blog/macbook-lid-angle-sound')}): which Macs have one, and what it means for lid sounds
+- [Mac lid sound apps compared](${link('/blog/mac-lid-sound-apps-compared')}): LidShutter and other lid-sound apps side by side
 - [How every sound is made in code](${link('/blog/sounds-made-in-code')}): how the sounds are built
 - [Privacy policy](${link('/privacy')}): exactly what the app and the website collect
 - [Refund policy](${link('/refund')}): 7-day refund

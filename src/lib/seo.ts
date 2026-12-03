@@ -46,6 +46,7 @@ export const softwareApplication = {
   applicationSubCategory: 'Menu bar app',
   operatingSystem: 'macOS 13 or later',
   softwareRequirements: site.requirements,
+  processorRequirements: site.processors,
   downloadUrl: absolute(site.downloadUrl),
   featureList: [
     `${totalSoundCount} original sounds generated in code`,
@@ -79,6 +80,13 @@ export const faqPage = {
     acceptedAnswer: { '@type': 'Answer', text: f.a },
   })),
 };
+
+/** FAQPage data for a page's own questions (the homepage uses faqPage above). */
+export const faqSchema = (items: { q: string; a: string }[]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+});
 
 export const breadcrumbs = (trail: { name: string; path: string }[]) => ({
   '@context': 'https://schema.org',

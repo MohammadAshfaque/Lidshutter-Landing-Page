@@ -70,6 +70,43 @@ const { eyebrow, title, updated } = Astro.props;
     text-decoration: underline;
   }
 
+  .body :global(.table-wrap) {
+    margin: 20px 0;
+    overflow-x: auto;
+    border-radius: 12px;
+    box-shadow: 0 0 0 1px var(--stroke) inset;
+  }
+
+  .body :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  .body :global(th),
+  .body :global(td) {
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--stroke);
+  }
+
+  .body :global(th) {
+    color: var(--text);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .body :global(tbody tr:last-child td) {
+    border-bottom: 0;
+  }
+
+  .body :global(td:first-child) {
+    color: var(--text);
+    font-weight: 600;
+  }
+
   .body :global(.callout) {
     padding: 20px 22px;
     border-radius: var(--r-card);

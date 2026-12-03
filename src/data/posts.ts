@@ -20,15 +20,15 @@ export const posts = {
     summary:
       `macOS has no built-in lid-open sound setting. Here is what it does and doesn’t do, and the ways to add one, including LidShutter at ${formatUsd(regularUsd)} once.`,
     published: '2026-10-07',
-    modified: '2026-12-02',
+    modified: '2026-12-03',
   },
   lidAngle: {
     path: '/blog/macbook-lid-angle-sound',
-    headline: 'How LidShutter plays the close sound before the lid shuts',
+    headline: 'Which MacBooks have a lid angle sensor, and what it means for lid sounds',
     summary:
       'How a MacBook’s lid angle sensor lets a sound start while the lid is still moving, which Macs have one, and what happens on Macs without it.',
     published: '2026-10-07',
-    modified: '2026-12-02',
+    modified: '2026-12-03',
   },
   soundsInCode: {
     path: '/blog/sounds-made-in-code',
@@ -36,6 +36,14 @@ export const posts = {
     summary: 'No recordings, no audio files: how LidShutter builds all of its Mac lid sounds from scratch, in code, the moment they play.',
     published: '2026-10-07',
     modified: '2026-10-08',
+  },
+  compared: {
+    path: '/blog/mac-lid-sound-apps-compared',
+    headline: 'Mac apps that play a sound when you open or close the lid, compared',
+    summary:
+      'LidShutter, SoundsMac, Noisy Laptop, Maclap, TapNoise and ShutIt compared: price, open and close sounds, Intel support and lid-sensor needs.',
+    published: '2026-12-03',
+    modified: '2026-12-03',
   },
 } satisfies Record<string, Post>;
 

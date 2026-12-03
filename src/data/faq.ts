@@ -61,8 +61,13 @@ export const faqs = [
     a: 'In LidShutter, open License and choose Deactivate this Mac. That frees the slot, and you can use the same key on your new Mac.',
   },
   {
-    q: 'Which Macs does it work on?',
-    a: `Any MacBook running ${site.requirements}. It needs a lid, so it’s made for MacBook Air and MacBook Pro.`,
+    q: 'Does LidShutter work on Intel Macs and MacBooks without a lid angle sensor?',
+    a: `Yes. LidShutter works on any MacBook running ${site.requirements}, ${site.processors}. The open sound and the close sound work on every MacBook. On MacBooks with a lid angle sensor (app makers report the MacBook Air with M2 or later, the 14- and 16-inch MacBook Pro from 2021, and the 2019 16-inch MacBook Pro), the close sound starts before the lid shuts. It needs a lid, so it’s made for MacBook Air and MacBook Pro.`,
+    more: [{ label: 'Mac lid sound apps compared', href: '/blog/mac-lid-sound-apps-compared' }],
+  },
+  {
+    q: 'Does LidShutter play a sound when my Mac wakes from sleep?',
+    a: 'Yes, when you open the lid. Opening the lid wakes the Mac, and LidShutter plays your open sound.',
   },
   {
     q: 'Where are the sounds from?',

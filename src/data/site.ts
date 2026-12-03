@@ -87,4 +87,6 @@ export const site = {
   // the address is https://polar.sh/<your-slug>/portal
   portalUrl: 'https://polar.sh/lidshutter/portal',
   requirements: 'macOS 13 Ventura or later',
+  // The app is a universal build (checked in the DMG: x86_64 + arm64).
+  processors: 'Apple Silicon or Intel',
 };
