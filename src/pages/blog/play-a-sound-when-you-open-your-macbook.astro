@@ -1,13 +1,19 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Prose from '../../components/Prose.astro';
-import { article, breadcrumbs, organization } from '../../lib/seo';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
 import { formatUsd, regularUsd, site } from '../../data/site';
 import { displayDate, posts } from '../../data/posts';
 import { totalSoundCount } from '../../data/sounds';
 
 const post = posts.guide;
 const { path, headline, summary } = post;
+
+// Questions answered on this page, also given to search engines as FAQPage data.
+const chime = {
+  q: 'Can I hear the Mac startup chime every time I open the lid?',
+  a: 'No. macOS plays the startup chime only when the Mac starts up, not when it wakes from sleep. You can run a script (SleepWatcher or launchd) that plays a sound file with afplay on wake. LidShutter plays its own original open sound instead, with no script, but it can’t play Apple’s chime.',
+};
 
 const steps = [
   { name: 'Download and install LidShutter', text: 'Download LidShutter from lidshutter.com, open the file, and drag LidShutter into your Applications folder.' },
@@ -25,6 +31,7 @@ const steps = [
   schema={[
     organization,
     article(post),
+    faqSchema([chime]),
     breadcrumbs([
       { name: 'LidShutter', path: '/' },
       { name: 'Blog', path: '/blog' },
@@ -53,6 +60,9 @@ const steps = [
       “Play sound on startup” (Apple’s <a href="https://support.apple.com/HT211996" rel="noopener">support page</a> shows
       the steps).
     </p>
+
+    <h2>{chime.q}</h2>
+    <p>{chime.a}</p>
 
     <h2>Your options</h2>
     <div class="table-wrap">

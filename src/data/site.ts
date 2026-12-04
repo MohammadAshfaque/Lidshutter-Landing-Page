@@ -71,7 +71,7 @@ export const site = {
   // What search results show: the words people actually search for, kept short enough not to be cut off.
   homeTitle: 'LidShutter: Play a Sound When You Open or Close Your MacBook',
   metaDescription:
-    `LidShutter is a Mac menu bar app that plays a sound when you open or close your MacBook lid. 22 original sounds, works offline, ${formatUsd(currentTier.usd)} once, no subscription.`,
+    `LidShutter is a Mac menu bar app that plays a sound when you open or close your MacBook lid. Any MacBook, Apple Silicon or Intel. 22 sounds, ${formatUsd(currentTier.usd)} once.`,
   description:
     'LidShutter is a tiny Mac menu bar app that plays a rolling shop shutter when you open your MacBook lid, and a cheerful pop when you close it. 22 original sounds. Works offline after you activate it.',
   price: formatUsd(currentTier.usd),
