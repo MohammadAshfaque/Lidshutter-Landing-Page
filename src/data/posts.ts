@@ -41,7 +41,7 @@ export const posts = {
     path: '/blog/mac-lid-sound-apps-compared',
     headline: 'Mac apps that play a sound when you open or close the lid, compared',
     summary:
-      'LidShutter, SoundsMac, Noisy Laptop, Maclap, TapNoise, ShutIt and Shut. compared: price, open and close sounds, Intel support and lid-sensor needs.',
+      'LidShutter, SoundsMac, Noisy Laptop, Maclap, TapNoise, Crack, ShutIt and Shut. compared: price, open and close sounds, Intel support and lid-sensor needs.',
     published: '2026-12-03',
     modified: '2026-12-04',
   },

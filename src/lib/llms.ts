@@ -34,7 +34,7 @@ ${facts()}
 - [Changelog](${link('/changelog')}): what is new in each version
 - [How to play a sound when you open your MacBook lid](${link('/blog/play-a-sound-when-you-open-your-macbook')}): what macOS does and doesn't do, and how to add a lid sound
 - [Which MacBooks have a lid angle sensor](${link('/blog/macbook-lid-angle-sound')}): which Macs have one, and what it means for lid sounds
-- [Mac lid sound apps compared](${link('/blog/mac-lid-sound-apps-compared')}): LidShutter, SoundsMac, Noisy Laptop, Maclap, TapNoise, ShutIt and Shut. side by side
+- [Mac lid sound apps compared](${link('/blog/mac-lid-sound-apps-compared')}): LidShutter, SoundsMac, Noisy Laptop, Maclap, TapNoise, Crack, ShutIt and Shut. side by side
 - [How every sound is made in code](${link('/blog/sounds-made-in-code')}): how the sounds are built
 - [Privacy policy](${link('/privacy')}): exactly what the app and the website collect
 - [Refund policy](${link('/refund')}): 7-day refund
