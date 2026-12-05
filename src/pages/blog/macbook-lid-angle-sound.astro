@@ -1,12 +1,38 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Prose from '../../components/Prose.astro';
-import { article, breadcrumbs, organization } from '../../lib/seo';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
 import { site } from '../../data/site';
 import { displayDate, posts } from '../../data/posts';
 
 const post = posts.lidAngle;
 const { path, headline, summary } = post;
+
+// Which MacBooks report a lid angle, as app makers list them (Apple publishes no list). Source: the LidAngleSensor
+// project's model list on GitHub (samhenrigold/LidAngleSensor, issue 36).
+const models = [
+  { mac: 'MacBook Air with M2 or later (13- and 15-inch)', sensor: 'Yes', lidshutter: 'Yes, the close sound starts as the lid moves' },
+  { mac: '14- and 16-inch MacBook Pro, 2021 and later', sensor: 'Yes', lidshutter: 'Yes, the close sound starts as the lid moves' },
+  { mac: '16-inch MacBook Pro, 2019 (Intel)', sensor: 'Yes', lidshutter: 'Yes, the close sound starts as the lid moves' },
+  { mac: 'MacBook Air with M1, and earlier Intel MacBook Air', sensor: 'No', lidshutter: 'Yes, from the lid events macOS sends' },
+  { mac: '13-inch MacBook Pro (Intel, M1 or M2)', sensor: 'No', lidshutter: 'Yes, from the lid events macOS sends' },
+  { mac: 'Other older Intel MacBook Pro', sensor: 'No', lidshutter: 'Yes, from the lid events macOS sends, on macOS 13 or later' },
+];
+
+const faqs = [
+  {
+    q: 'Which MacBooks have a lid angle sensor?',
+    a: 'App makers report that the MacBook Air with M2 or later, the 14-inch and 16-inch MacBook Pro from 2021 onward, and the 2019 16-inch MacBook Pro have a lid angle sensor. Apple does not publish a list.',
+  },
+  {
+    q: 'Does the M1 MacBook Air have a lid angle sensor?',
+    a: `No. App makers report that the M1 MacBook Air and the 13-inch MacBook Pro have no lid angle sensor. LidShutter still plays its open and close sounds on them, using the lid events macOS sends.`,
+  },
+  {
+    q: 'Do I need a lid angle sensor for a lid sound app?',
+    a: `Only for apps whose sound follows the lid as it moves, such as Crack or TapNoise. LidShutter works on any MacBook running ${site.requirements}, ${site.processors}; with a sensor, its close sound can start before the lid shuts.`,
+  },
+];
 ---
 
 <Base
@@ -16,6 +42,7 @@ const { path, headline, summary } = post;
   schema={[
     organization,
     article(post),
+    faqSchema(faqs),
     breadcrumbs([
       { name: 'LidShutter', path: '/' },
       { name: 'Blog', path: '/blog' },
@@ -24,6 +51,12 @@ const { path, headline, summary } = post;
   ]}
 >
   <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
+    <p>
+      <strong>Short answer:</strong> app makers report that the MacBook Air with M2 or later, the 14-inch and 16-inch
+      MacBook Pro from 2021 onward, and the 2019 16-inch MacBook Pro have a lid angle sensor. The M1 MacBook Air and the
+      13-inch MacBook Pro do not. LidShutter plays its open and close sounds on every MacBook with {site.requirements},
+      with or without the sensor.
+    </p>
     <p>
       A goodbye sound that plays after the lid has already shut feels late. LidShutter tries to play it while the lid is
       still closing, so the sound lands right as the lid meets the base.
@@ -47,6 +80,16 @@ const { path, headline, summary } = post;
       14-inch and 16-inch MacBook Pro from 2021 onward, and the 2019 16-inch MacBook Pro. Older and other models open and
       close without reporting an angle.
     </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>MacBook</th><th>Lid angle sensor (as app makers report)</th><th>LidShutter open and close sound</th></tr>
+        </thead>
+        <tbody>
+          {models.map((m) => <tr><td>{m.mac}</td><td>{m.sensor}</td><td>{m.lidshutter}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
     <p>LidShutter works on any MacBook running {site.requirements}, {site.processors}, with or without the sensor.</p>
 
     <h2>What this means for you</h2>
@@ -59,6 +102,8 @@ const { path, headline, summary } = post;
     <p>
       If you close the lid and open it again straight away, a sound can be annoying. LidShutter can play only after the lid
       has been closed for a real break, and you can pause it with one switch in the menu bar when you are in a meeting.
+      More on close sounds: <a href="/blog/play-a-sound-when-you-close-your-macbook">how to play a sound when you close
+      your MacBook lid</a>.
     </p>
 
     <h2>Battery and privacy</h2>
@@ -67,6 +112,16 @@ const { path, headline, summary } = post;
       low. The lid angle is used only on your Mac, and nothing about how you use it leaves your Mac.
     </p>
 
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
     <p>
       Spotted a mistake? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will correct it.
     </p>
@@ -74,8 +129,18 @@ const { path, headline, summary } = post;
     <h2>Related</h2>
     <ul>
       <li><a href="/blog/play-a-sound-when-you-open-your-macbook">How to play a sound when you open your MacBook lid</a></li>
+      <li><a href="/blog/play-a-sound-when-you-close-your-macbook">How to play a sound when you close your MacBook lid</a></li>
       <li><a href="/blog/mac-lid-sound-apps-compared">Mac lid sound apps compared</a></li>
       <li><a href="/">LidShutter for Mac</a></li>
     </ul>
   </Prose>
 </Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+</style>

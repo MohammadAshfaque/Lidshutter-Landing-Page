@@ -70,6 +70,15 @@ const { eyebrow, title, updated } = Astro.props;
     text-decoration: underline;
   }
 
+  .body :global(a.btn) {
+    color: var(--on-gold);
+    text-decoration: none;
+  }
+
+  .body :global(.buy) {
+    margin: 24px 0 8px;
+  }
+
   .body :global(.table-wrap) {
     margin: 20px 0;
     overflow-x: auto;

@@ -114,8 +114,12 @@ const faqs = [
     a: `LidShutter works on any MacBook running ${site.requirements}, ${site.processors}, with or without the sensor. SoundsMac, Noisy Laptop and ShutIt also say they support Intel. TapNoise’s and Crack’s lid sounds need a lid angle sensor.`,
   },
   {
-    q: 'Is there a free alternative?',
-    a: `Yes. Maclap’s free version plays a sound when you close the lid on any MacBook, Crack is a free, open-source lid creak for MacBooks with a lid angle sensor, and Shut. is free and open source for Apple silicon MacBooks on macOS 14 or later. LidShutter costs ${formatUsd(regularUsd)} once and adds both an open and a close sound on any MacBook running ${site.requirements}, ${site.processors}.`,
+    q: 'What is the best free Mac app for a lid sound?',
+    a: `It depends on your Mac. Maclap’s free version plays a sound when you close the lid on any MacBook, Crack is a free, open-source lid creak for MacBooks with a lid angle sensor, and Shut. is free and open source for Apple silicon MacBooks on macOS 14 or later. LidShutter costs ${formatUsd(regularUsd)} once and adds both an open and a close sound on any MacBook running ${site.requirements}, ${site.processors}.`,
+  },
+  {
+    q: 'Is there a Lidpop alternative for a modern Mac?',
+    a: `Yes. LidShutter plays one sound when you open your MacBook lid, which wakes the Mac, and another when you close it, on ${site.requirements}, ${site.processors}, for ${formatUsd(regularUsd)} once. For a sound on every wake, not only when you open the lid, an app with a wake event such as Noisy Laptop (Pro) fits better.`,
   },
   {
     q: 'Can I use my own sound files?',
@@ -151,6 +155,18 @@ const faqs = [
       work on newer MacBooks, while LidShutter, SoundsMac, Noisy Laptop, Maclap, ShutIt and Shut. react to the lid opening and
       closing on any MacBook they support.
     </p>
+    <div class="quick-picks">
+      <p><strong>Quick picks (December 2026)</strong></p>
+      <ul>
+        <li><strong>Any MacBook, Intel or Apple Silicon, open and close sounds, pay once:</strong> LidShutter ({formatUsd(regularUsd)}).</li>
+        <li><strong>Free creak that follows the lid (needs a lid angle sensor):</strong> Crack.</li>
+        <li><strong>Free close sound that follows the lid, Apple silicon:</strong> Shut.</li>
+        <li><strong>One free sound when you close the lid:</strong> Maclap.</li>
+        <li><strong>Sounds for every Mac event, with your own files:</strong> SoundsMac ($5) or Noisy Laptop.</li>
+        <li><strong>Any MP3 on close, older macOS (10.15+):</strong> ShutIt.</li>
+      </ul>
+    </div>
+    <p class="buy"><a class="btn btn-primary" href="/#pricing">Get LidShutter: {formatUsd(regularUsd)} once, any MacBook</a></p>
     <p>
       We make LidShutter, so we have kept its row honest, including what it does not do. Every other fact below comes from
       each app’s own website, checked on {checked}. Prices and features change, so check the app’s site before you buy.
@@ -224,6 +240,16 @@ const faqs = [
       ShutIt plays any MP3 you choose the moment you close the lid.
     </p>
 
+    <h2>Looking for a Lidpop replacement, or a sound when your Mac wakes?</h2>
+    <p>
+      Lidpop, a $0.99 app <a href="https://www.macstories.net/reviews/lidpop-plays-a-sound-when-your-mac-wakes-up/" rel="noopener">reviewed
+      by MacStories in 2011</a>, played one sound when your Mac went to sleep and another when it woke. LidShutter does
+      the same for the lid on a current Mac: one sound when you open the lid, which wakes the Mac, and another as it
+      closes, on {site.requirements}, {site.processors}, for {formatUsd(regularUsd)} once. If you want a sound on every
+      wake, including a wake from the keyboard, an app with a wake event such as Noisy Laptop (in its Pro version) fits
+      better.
+    </p>
+
     <h2>Where LidShutter fits</h2>
     <p>
       LidShutter is made for one job: a sound when you open the lid and another when you close it, on any MacBook running
@@ -260,6 +286,13 @@ const faqs = [
   /* Eight columns: keep them readable and let the box scroll sideways on narrow screens. */
   :global(.body .table-wrap table) {
     min-width: 820px;
+  }
+
+  .quick-picks {
+    margin: 24px 0;
+    padding: 4px 20px 12px;
+    border-radius: 12px;
+    box-shadow: 0 0 0 1px var(--stroke) inset;
   }
 
   :global(.body h3) {

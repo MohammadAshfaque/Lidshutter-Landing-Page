@@ -20,15 +20,23 @@ export const posts = {
     summary:
       `macOS has no built-in lid-open sound setting. Here is what it does and doesn’t do, and the ways to add one, including LidShutter at ${formatUsd(regularUsd)} once.`,
     published: '2026-10-07',
-    modified: '2026-12-04',
+    modified: '2026-12-05',
+  },
+  closeGuide: {
+    path: '/blog/play-a-sound-when-you-close-your-macbook',
+    headline: 'How to play a sound when you close your MacBook lid',
+    summary:
+      `macOS plays no sound when you close the lid. Here are the ways to add one, which work on Intel and Macs without a lid angle sensor, and what LidShutter does for ${formatUsd(regularUsd)} once.`,
+    published: '2026-12-05',
+    modified: '2026-12-05',
   },
   lidAngle: {
     path: '/blog/macbook-lid-angle-sound',
     headline: 'Which MacBooks have a lid angle sensor, and what it means for lid sounds',
     summary:
-      'How a MacBook’s lid angle sensor lets a sound start while the lid is still moving, which Macs have one, and what happens on Macs without it.',
+      'App makers report a lid angle sensor on the MacBook Air M2 and later, the 14- and 16-inch MacBook Pro from 2021, and the 2019 16-inch. What it changes for lid sounds.',
     published: '2026-10-07',
-    modified: '2026-12-03',
+    modified: '2026-12-05',
   },
   soundsInCode: {
     path: '/blog/sounds-made-in-code',
@@ -43,7 +51,7 @@ export const posts = {
     summary:
       'LidShutter, SoundsMac, Noisy Laptop, Maclap, TapNoise, Crack, ShutIt and Shut. compared: price, open and close sounds, Intel support and lid-sensor needs.',
     published: '2026-12-03',
-    modified: '2026-12-04',
+    modified: '2026-12-05',
   },
 } satisfies Record<string, Post>;
 

@@ -1,0 +1,134 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { formatUsd, regularUsd, site } from '../../data/site';
+import { displayDate, posts } from '../../data/posts';
+import { totalSoundCount } from '../../data/sounds';
+
+const post = posts.closeGuide;
+const { path, headline, summary } = post;
+
+// Questions answered on this page, also given to search engines as FAQPage data. App facts come from each app's own
+// site, as on the comparison page.
+const faqs = [
+  {
+    q: 'Does macOS play a sound when you close the MacBook lid?',
+    a: 'No. macOS has no setting for a sound when you close the lid. The Mac goes to sleep quietly, so you need an app or a script to add one.',
+  },
+  {
+    q: 'Can I play a sound when I close the lid on an Intel Mac or a MacBook without a lid angle sensor?',
+    a: `Yes. LidShutter plays a close sound on any MacBook running ${site.requirements}, ${site.processors}, with or without a lid angle sensor. Maclap’s free version and ShutIt also play a sound when you close the lid.`,
+  },
+  {
+    q: 'Is there a free app that plays a sound when I close my MacBook?',
+    a: `Yes. Maclap’s free version plays a sound when you close the lid, and Shut. is free and open source for Apple silicon MacBooks on macOS 14 or later. LidShutter costs ${formatUsd(regularUsd)} once and also plays a sound when you open the lid.`,
+  },
+];
+---
+
+<Base
+  title="How to Play a Sound When You Close Your MacBook Lid"
+  description={summary}
+  home={false}
+  schema={[
+    organization,
+    article(post),
+    faqSchema(faqs),
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: headline, path },
+    ]),
+  ]}
+>
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
+    <p>
+      <strong>Short answer:</strong> macOS plays no sound when you close your MacBook lid, and has no setting for one. To
+      hear a goodbye sound, use a small app: <a href="/">LidShutter</a> plays one on any MacBook with {site.requirements},
+      {' '}{site.processors}, for {formatUsd(regularUsd)} once, and Maclap’s free version plays a close sound too.
+    </p>
+    <p class="buy"><a class="btn btn-primary" href="/#pricing">Get LidShutter: {formatUsd(regularUsd)} once, any MacBook</a></p>
+
+    <h2>Does macOS play a sound when you close the lid?</h2>
+    <p>
+      No. When you close the lid, the Mac goes to sleep without a sound, and there is no option for one in System
+      Settings. The startup sound setting only covers the chime when a Mac starts up.
+    </p>
+
+    <h2>Will the sound finish before the Mac sleeps?</h2>
+    <p>
+      macOS turns the speakers off the moment the lid closes, so a sound that starts after the lid shuts can be cut
+      short. On MacBooks with a lid angle sensor, LidShutter reads the angle and starts the close sound while the lid is
+      still moving, so it lands as the lid shuts. On MacBooks without the sensor, it plays from the lid events macOS
+      sends. See <a href="/blog/macbook-lid-angle-sound">which MacBooks have a lid angle sensor</a>.
+    </p>
+
+    <h2>Your options</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Option</th><th>Cost</th><th>Close sound</th><th>Open sound</th><th>Needs lid sensor</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A script (Hammerspoon, or SleepWatcher with afplay)</td><td>Free</td><td>Yes, on sleep</td><td>Yes, on wake</td><td>No</td></tr>
+          <tr><td><a href="https://maclap.app/" rel="noopener">Maclap</a></td><td>Free; Pro $4.99 once</td><td>Yes</td><td>Pro</td><td>Not stated (“any MacBook”)</td></tr>
+          <tr><td><a href="https://subsfan.com/shutit.html" rel="noopener">ShutIt</a></td><td>Not stated</td><td>Yes, any MP3</td><td>Not stated</td><td>Not stated</td></tr>
+          <tr><td><a href="https://github.com/notthamer/Shut" rel="noopener">Shut.</a></td><td>Free, open source</td><td>Yes, follows the lid on Macs with the sensor</td><td>Not stated</td><td>No (Apple silicon MacBooks)</td></tr>
+          <tr><td><a href="/">LidShutter</a></td><td>{formatUsd(regularUsd)} once</td><td>Yes, starts early on Macs with the sensor</td><td>Yes</td><td>No</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      To compare every lid sound app, including the ones that play a creak as the lid moves, see
+      {' '}<a href="/blog/mac-lid-sound-apps-compared">Mac lid sound apps compared</a>.
+    </p>
+
+    <h2>On a Mac without a lid angle sensor</h2>
+    <p>
+      Apple doesn’t publish which MacBooks have the sensor. App makers report it on the MacBook Air with M2 or later, the
+      14- and 16-inch MacBook Pro from 2021, and the 2019 16-inch MacBook Pro. On the others, including the M1 MacBook Air,
+      the 13-inch MacBook Pro and most Intel models, pick an app that uses the lid events every MacBook sends. LidShutter
+      does, and so do Maclap and ShutIt by their own descriptions.
+    </p>
+
+    <h2>How to set it up with LidShutter</h2>
+    <ol>
+      <li><strong>Install LidShutter.</strong> Download it from lidshutter.com and drag it into your Applications folder.</li>
+      <li><strong>Activate your license key.</strong> Open the dashboard from the menu bar icon, choose License, paste your key and press Activate.</li>
+      <li><strong>Choose your closing sound.</strong> Pick a goodbye sound under “When I close”, from {totalSoundCount} original sounds.</li>
+      <li><strong>Skip quick closes if you like.</strong> Set it to play only if the lid stayed closed for a while.</li>
+      <li><strong>Pick an open sound too.</strong> Choose one under “When I open” to hear a hello when you lift the lid.</li>
+    </ol>
+
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p>
+      Spotted a mistake? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will correct it.
+    </p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/blog/play-a-sound-when-you-open-your-macbook">How to play a sound when you open your MacBook lid</a></li>
+      <li><a href="/blog/mac-lid-sound-apps-compared">Mac lid sound apps compared</a></li>
+      <li><a href="/blog/macbook-lid-angle-sound">Which MacBooks have a lid angle sensor</a></li>
+    </ul>
+  </Prose>
+</Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+</style>

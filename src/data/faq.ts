@@ -1,6 +1,6 @@
 // The questions on the page, in one place so the page, the search-engine data and the AI summary files agree.
 
-import { site } from './site';
+import { formatUsd, regularUsd, site } from './site';
 
 export const faqs = [
   {
@@ -63,6 +63,11 @@ export const faqs = [
   {
     q: 'Does LidShutter work on Intel Macs and MacBooks without a lid angle sensor?',
     a: `Yes. LidShutter works on any MacBook running ${site.requirements}, ${site.processors}. The open sound and the close sound work on every MacBook. On MacBooks with a lid angle sensor (app makers report the MacBook Air with M2 or later, the 14- and 16-inch MacBook Pro from 2021, and the 2019 16-inch MacBook Pro), the close sound starts before the lid shuts. It needs a lid, so it’s made for MacBook Air and MacBook Pro.`,
+    more: [{ label: 'Mac lid sound apps compared', href: '/blog/mac-lid-sound-apps-compared' }],
+  },
+  {
+    q: 'What is the best Mac app for a lid open or close sound?',
+    a: `It depends on your Mac. LidShutter plays an open and a close sound on any MacBook with ${site.requirements}, ${site.processors}, for ${formatUsd(regularUsd)} once. Crack (free) and TapNoise play a creak that follows the lid, but need a MacBook with a lid angle sensor, and Maclap plays a free sound when you close the lid.`,
     more: [{ label: 'Mac lid sound apps compared', href: '/blog/mac-lid-sound-apps-compared' }],
   },
   {
