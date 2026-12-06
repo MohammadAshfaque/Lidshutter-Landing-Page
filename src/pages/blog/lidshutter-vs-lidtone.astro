@@ -1,0 +1,142 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { formatUsd, regularUsd, site } from '../../data/site';
+import { displayDate, posts } from '../../data/posts';
+import { totalSoundCount } from '../../data/sounds';
+
+const post = posts.vsLidtone;
+const { path, headline, summary } = post;
+
+// Lidtone facts come only from its own page, https://eren.click/en/lidtone, read on the date below. Re-check them
+// before changing this page, and update `checked` when you do.
+const checked = 'December 6, 2026';
+const lidtoneUrl = 'https://eren.click/en/lidtone';
+
+const rows = [
+  { label: 'Price', lidshutter: `${formatUsd(regularUsd)} once`, lidtone: 'Free (pay what you want, $1 or more)' },
+  { label: 'Open sound', lidshutter: 'Yes', lidtone: 'Yes, shaped by how the lid moves' },
+  { label: 'Close sound', lidshutter: 'Yes, starts early on Macs with the sensor', lidtone: 'Yes, shaped by how the lid moves' },
+  { label: 'Needs a lid angle sensor', lidshutter: 'No', lidtone: 'Yes' },
+  { label: 'Intel MacBooks', lidshutter: 'Yes', lidtone: 'Only the 2019 16-inch MacBook Pro, which has the sensor' },
+  { label: 'M1 MacBook Air, 13-inch MacBook Pro', lidshutter: 'Yes', lidtone: 'No (no sensor)' },
+  { label: 'Minimum macOS', lidshutter: '13 Ventura', lidtone: '14 Sonoma' },
+  { label: 'Sounds', lidshutter: `${totalSoundCount} original sounds, made in code`, lidtone: 'Six sound modes from real recordings' },
+  { label: 'Your own sounds', lidshutter: 'No', lidtone: 'One opening sound, up to 3 seconds' },
+];
+
+const faqs = [
+  {
+    q: 'Is Lidtone free?',
+    a: 'Yes. Lidtone is free, with no license and no trial. Its maker lets you chip in $1 or more if you like it.',
+  },
+  {
+    q: 'Does Lidtone work on an M1 MacBook Air?',
+    a: `No. Lidtone needs a lid angle sensor, and its maker says the M1 MacBook Air, the 13-inch MacBook Pro and desktop Macs don’t have one. LidShutter works on the M1 MacBook Air and any other MacBook with ${site.requirements}.`,
+  },
+  {
+    q: 'What is the best Lidtone alternative?',
+    a: `On a MacBook without a lid angle sensor, or on macOS 13, LidShutter: it plays an open and a close sound on any MacBook with ${site.requirements}, ${site.processors}, for ${formatUsd(regularUsd)} once. For a free close sound on any MacBook, Maclap.`,
+  },
+];
+---
+
+<Base
+  title="LidShutter vs Lidtone: Which MacBook Lid Sound App Fits Your Mac?"
+  description={summary}
+  home={false}
+  schema={[
+    organization,
+    article(post),
+    faqSchema(faqs),
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: headline, path },
+    ]),
+  ]}
+>
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
+    <p>
+      <strong>Short answer:</strong> if your MacBook has a lid angle sensor and you want a free sound that follows the
+      lid, pick Lidtone. If you have an M1 MacBook Air, a 13-inch MacBook Pro, another MacBook without the sensor, or
+      macOS 13, or you want open and close sounds that start early, pick LidShutter ({formatUsd(regularUsd)} once).
+    </p>
+    <p class="buy"><a class="btn btn-primary" href="/#pricing">Get LidShutter: {formatUsd(regularUsd)} once, any MacBook</a></p>
+    <p>
+      We make LidShutter. Every Lidtone fact here comes from <a href={lidtoneUrl} rel="noopener">Lidtone’s own page</a>,
+      checked on {checked}.
+    </p>
+
+    <h2>Side by side</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th></th><th>LidShutter</th><th>Lidtone</th></tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => <tr><td>{r.label}</td><td>{r.lidshutter}</td><td>{r.lidtone}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Which MacBooks can run Lidtone?</h2>
+    <p>
+      Only MacBooks with a lid angle sensor: the MacBook Air with M2 or later, the 14- and 16-inch MacBook Pro from 2021,
+      and the 2019 16-inch MacBook Pro, on macOS 14 Sonoma or later. Lidtone’s maker says the M1 MacBook Air, the 13-inch
+      MacBook Pro and desktop Macs don’t have the sensor, and the app tells you so when it opens. More on
+      {' '}<a href="/blog/macbook-lid-angle-sound">which MacBooks have a lid angle sensor</a>.
+    </p>
+
+    <h2>When LidShutter is the better pick</h2>
+    <ul>
+      <li>Your MacBook has no lid angle sensor, such as an M1 MacBook Air, a 13-inch MacBook Pro or most Intel models.</li>
+      <li>Your Mac runs macOS 13 Ventura.</li>
+      <li>You want a separate open sound and close sound, picked from {totalSoundCount} original sounds.</li>
+      <li>On a MacBook with the sensor, you want the close sound to start before the lid shuts.</li>
+    </ul>
+
+    <h2>When Lidtone is the better pick</h2>
+    <ul>
+      <li>Your MacBook has a lid angle sensor and runs macOS 14 or later.</li>
+      <li>You want it free.</li>
+      <li>
+        You want a sound that follows the lid: its wooden door creaks more the slower you open it, and its slide whistle
+        rises as you open and falls as you close.
+      </li>
+      <li>You want to add your own opening sound (up to 3 seconds).</li>
+    </ul>
+
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p>
+      Spotted a mistake, or make Lidtone and want a fact corrected? Email
+      {' '}<a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will fix it.
+    </p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/blog/mac-lid-sound-apps-compared">Every lid sound app compared</a></li>
+      <li><a href="/blog/play-a-sound-when-you-open-your-macbook">How to play a sound when you open your MacBook lid</a></li>
+      <li><a href="/blog/play-a-sound-when-you-close-your-macbook">How to play a sound when you close your MacBook lid</a></li>
+    </ul>
+  </Prose>
+</Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+</style>

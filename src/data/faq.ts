@@ -67,8 +67,11 @@ export const faqs = [
   },
   {
     q: 'What is the best Mac app for a lid open or close sound?',
-    a: `It depends on your Mac. LidShutter plays an open and a close sound on any MacBook with ${site.requirements}, ${site.processors}, for ${formatUsd(regularUsd)} once. Crack (free) and TapNoise play a creak that follows the lid, but need a MacBook with a lid angle sensor, and Maclap plays a free sound when you close the lid.`,
-    more: [{ label: 'Mac lid sound apps compared', href: '/blog/mac-lid-sound-apps-compared' }],
+    a: `It depends on your Mac. LidShutter plays an open and a close sound on any MacBook with ${site.requirements}, ${site.processors}, for ${formatUsd(regularUsd)} once. Lidtone and Crack (both free) and TapNoise play sounds that follow the lid, but need a MacBook with a lid angle sensor, and Maclap plays a free sound when you close the lid.`,
+    more: [
+      { label: 'Mac lid sound apps compared', href: '/blog/mac-lid-sound-apps-compared' },
+      { label: 'LidShutter vs Lidtone', href: '/blog/lidshutter-vs-lidtone' },
+    ],
   },
   {
     q: 'Does LidShutter play a sound when my Mac wakes from sleep?',

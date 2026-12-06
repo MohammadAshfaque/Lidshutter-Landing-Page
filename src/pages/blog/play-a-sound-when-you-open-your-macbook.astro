@@ -15,6 +15,11 @@ const chime = {
   a: 'No. macOS plays the startup chime only when the Mac starts up, not when it wakes from sleep. You can run a script (SleepWatcher or launchd) that plays a sound file with afplay on wake. LidShutter plays its own original open sound instead, with no script, but it can’t play Apple’s chime.',
 };
 
+const wake = {
+  q: 'Can my Mac play a sound every time it wakes from sleep?',
+  a: `Not by itself: macOS plays the startup chime only when the Mac starts up, never when it wakes. On a MacBook, opening the lid is what wakes it, so a lid-open sound works as a wake sound. LidShutter plays one every time you open the lid, on any MacBook with ${site.requirements}, for ${formatUsd(regularUsd)} once. For wakes from a key press, Noisy Laptop Pro has a wake sound, and SleepWatcher can run a free afplay script.`,
+};
+
 const steps = [
   { name: 'Download and install LidShutter', text: 'Download LidShutter from lidshutter.com, open the file, and drag LidShutter into your Applications folder.' },
   { name: 'Activate your license key', text: 'Open LidShutter, open the dashboard from the menu bar icon, choose License, paste your key and press Activate.' },
@@ -31,7 +36,7 @@ const steps = [
   schema={[
     organization,
     article(post),
-    faqSchema([chime]),
+    faqSchema([chime, wake]),
     breadcrumbs([
       { name: 'LidShutter', path: '/' },
       { name: 'Blog', path: '/blog' },
@@ -64,6 +69,18 @@ const steps = [
 
     <h2>{chime.q}</h2>
     <p>{chime.a}</p>
+
+    <h2 id="wake">{wake.q}</h2>
+    <p>
+      <strong>Short answer:</strong> not by itself. macOS plays the startup chime only when the Mac starts up, never when
+      it wakes. On a MacBook, opening the lid is what wakes it, so a lid-open sound is a wake sound: LidShutter plays one
+      every time you open the lid, on any MacBook with {site.requirements}, for {formatUsd(regularUsd)} once.
+    </p>
+    <ul>
+      <li><strong>Wake by opening the lid:</strong> LidShutter (an open sound, plus a separate close sound).</li>
+      <li><strong>Wake by a key press or the mouse:</strong> Noisy Laptop Pro has a “Mac wakes up” sound.</li>
+      <li><strong>Free, do it yourself:</strong> SleepWatcher with a wake script that runs <code>afplay</code>.</li>
+    </ul>
 
     <h2>Your options</h2>
     <div class="table-wrap">

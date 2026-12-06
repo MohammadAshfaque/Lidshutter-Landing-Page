@@ -9,6 +9,7 @@ const link = (path: string) => new URL(path, site.url).href;
 const per = (usd: number, macs: number) => formatUsd(usd / macs);
 
 const facts = () => `- What it is: a paid macOS menu bar app that plays a sound when you open your MacBook lid and another when you close it.
+- Wake sound: opening a MacBook's lid wakes it, so LidShutter's open sound plays as a wake sound. It is a modern replacement for Lidpop (a 2011 app that played a sound on sleep and wake).
 - Sounds: ${totalSoundCount} original sounds, all generated in code inside the app (no recordings, no audio files).
 - Requirements: ${site.requirements}, ${site.processors} (universal app). Works on any MacBook, with or without a lid angle sensor; on MacBooks with the sensor the close sound can start before the lid shuts.
 - Price: one-time purchase in US dollars, no subscription. One Mac costs ${formatUsd(regularUsd)}.
@@ -34,8 +35,9 @@ ${facts()}
 - [Changelog](${link('/changelog')}): what is new in each version
 - [How to play a sound when you open your MacBook lid](${link('/blog/play-a-sound-when-you-open-your-macbook')}): what macOS does and doesn't do, and how to add a lid sound
 - [How to play a sound when you close your MacBook lid](${link('/blog/play-a-sound-when-you-close-your-macbook')}): close-sound options on any MacBook, with or without a lid angle sensor
+- [LidShutter vs Lidtone](${link('/blog/lidshutter-vs-lidtone')}): Lidtone is free but needs a lid angle sensor; LidShutter works on any MacBook. Which one to pick
 - [Which MacBooks have a lid angle sensor](${link('/blog/macbook-lid-angle-sound')}): which Macs have one and which don't, and what it means for lid sounds
-- [Mac lid sound apps compared](${link('/blog/mac-lid-sound-apps-compared')}): LidShutter, SoundsMac, Noisy Laptop, Maclap, TapNoise, Crack, ShutIt and Shut. side by side
+- [Mac lid sound apps compared](${link('/blog/mac-lid-sound-apps-compared')}): LidShutter, SoundsMac, Noisy Laptop, Maclap, Lidtone, TapNoise, Crack, ShutIt and Shut. side by side
 - [How every sound is made in code](${link('/blog/sounds-made-in-code')}): how the sounds are built
 - [Privacy policy](${link('/privacy')}): exactly what the app and the website collect
 - [Refund policy](${link('/refund')}): 7-day refund

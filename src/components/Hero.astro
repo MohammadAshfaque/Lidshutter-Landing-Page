@@ -4,6 +4,8 @@ import FaceField from './FaceField.astro';
 import Icon from './Icon.astro';
 import AppDashboard from './AppDashboard.astro';
 import menubarSvg from '../data/menubar.svg?raw';
+import { currentTier, formatUsd, site } from '../data/site';
+import { totalSoundCount } from '../data/sounds';
 
 ---
 
@@ -28,7 +30,8 @@ import menubarSvg from '../data/menubar.svg?raw';
         Open your <span class="h-icon" aria-hidden="true"><AppIcon size={96} eager /></span> Mac<br />
         like you <span class="lit">open your shop.</span>
       </h1>
-      <p class="lead">A tiny Mac menu bar app that plays a sound, like a rolling shop shutter, every time you open your MacBook lid.</p>
+      <p class="lead">A tiny Mac menu bar app that plays a sound, like a rolling shop shutter, when you open your MacBook lid, and a goodbye sound as you close it.</p>
+      <p class="fit">Works on every MacBook with {site.requirements}: {site.processors}, with or without a lid angle sensor. {totalSoundCount} sounds. {formatUsd(currentTier.usd)} once.</p>
       <div class="ctas">
         <button type="button" class="btn btn-primary" data-hear data-ml-goal="hear_sound_click">
           <span class="hear-icon"><Icon name="Play" /></span>
@@ -302,6 +305,13 @@ import menubarSvg from '../data/menubar.svg?raw';
     max-width: 620px;
     margin-top: 18px;
     font-size: clamp(16px, 1.5vw, 18px);
+  }
+
+  .copy .fit {
+    max-width: 620px;
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--text-3);
   }
 
   .ctas {

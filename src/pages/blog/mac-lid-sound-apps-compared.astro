@@ -11,7 +11,7 @@ const { path, headline, summary } = post;
 
 // Every competitor fact comes from that app's own website, read on the date below. Re-check them before changing this
 // page, and update `checked` when you do. "Not stated" means the app's site doesn't say.
-const checked = 'December 4, 2026';
+const checked = 'December 6, 2026';
 
 const apps = [
   {
@@ -24,6 +24,17 @@ const apps = [
     intel: 'Yes',
     macos: '13',
     custom: `No (${totalSoundCount} built-in sounds)`,
+  },
+  {
+    name: 'Lidtone',
+    href: 'https://eren.click/en/lidtone',
+    price: 'Free (pay what you want)',
+    open: 'Yes, follows the lid',
+    close: 'Yes, follows the lid',
+    sensor: 'Yes',
+    intel: 'Yes, on Intel MacBooks with the sensor',
+    macos: '14',
+    custom: 'One opening sound, up to 3 s',
   },
   {
     name: 'SoundsMac',
@@ -107,15 +118,15 @@ const apps = [
 const faqs = [
   {
     q: 'Which Mac app plays a sound when you open the MacBook lid?',
-    a: `LidShutter and SoundsMac (both one-time purchases) play an open sound, and Noisy Laptop and Maclap do in their Pro versions. TapNoise and Crack play a lid creak on MacBooks with a lid angle sensor. macOS itself has no lid-open sound.`,
+    a: `LidShutter and SoundsMac (both one-time purchases) play an open sound, and Noisy Laptop and Maclap do in their Pro versions. Lidtone (free) shapes its open and close sounds to the lid’s movement, and TapNoise and Crack play a lid creak, all on MacBooks with a lid angle sensor. macOS itself has no lid-open sound.`,
   },
   {
     q: 'Which lid sound apps work on Intel Macs or MacBooks without a lid angle sensor?',
-    a: `LidShutter works on any MacBook running ${site.requirements}, ${site.processors}, with or without the sensor. SoundsMac, Noisy Laptop and ShutIt also say they support Intel. TapNoise’s and Crack’s lid sounds need a lid angle sensor.`,
+    a: `LidShutter works on any MacBook running ${site.requirements}, ${site.processors}, with or without the sensor. SoundsMac, Noisy Laptop and ShutIt also say they support Intel. Lidtone’s, TapNoise’s and Crack’s lid sounds need a lid angle sensor.`,
   },
   {
     q: 'What is the best free Mac app for a lid sound?',
-    a: `It depends on your Mac. Maclap’s free version plays a sound when you close the lid on any MacBook, Crack is a free, open-source lid creak for MacBooks with a lid angle sensor, and Shut. is free and open source for Apple silicon MacBooks on macOS 14 or later. LidShutter costs ${formatUsd(regularUsd)} once and adds both an open and a close sound on any MacBook running ${site.requirements}, ${site.processors}.`,
+    a: `It depends on your Mac. Maclap’s free version plays a sound when you close the lid on any MacBook, Lidtone is free and plays open and close sounds that follow the lid on MacBooks with a lid angle sensor (macOS 14 or later), Crack is a free, open-source lid creak for MacBooks with a lid angle sensor, and Shut. is free and open source for Apple silicon MacBooks on macOS 14 or later. LidShutter costs ${formatUsd(regularUsd)} once and adds both an open and a close sound on any MacBook running ${site.requirements}, ${site.processors}.`,
   },
   {
     q: 'Is there a Lidpop alternative for a modern Mac?',
@@ -129,7 +140,7 @@ const faqs = [
 ---
 
 <Base
-  title="Best Mac Apps for a Lid Open or Close Sound (2026)"
+  title="Best Mac Lid Sound Apps 2026: Lidtone, SoundsMac and More"
   description={summary}
   home={false}
   schema={[
@@ -159,6 +170,7 @@ const faqs = [
       <p><strong>Quick picks (December 2026)</strong></p>
       <ul>
         <li><strong>Any MacBook, Intel or Apple Silicon, open and close sounds, pay once:</strong> LidShutter ({formatUsd(regularUsd)}).</li>
+        <li><strong>Free open and close sounds that follow the lid (needs a lid angle sensor, macOS 14):</strong> Lidtone.</li>
         <li><strong>Free creak that follows the lid (needs a lid angle sensor):</strong> Crack.</li>
         <li><strong>Free close sound that follows the lid, Apple silicon:</strong> Shut.</li>
         <li><strong>One free sound when you close the lid:</strong> Maclap.</li>
@@ -203,11 +215,12 @@ const faqs = [
 
     <h2>Looking for a Lidtone alternative on a MacBook without a lid angle sensor?</h2>
     <p>
-      Lidtone shapes its sound to how the lid moves. Third-party listings such as MacWorthy say it needs a lid angle sensor
-      and macOS 14; we couldn’t find Lidtone’s own site to confirm, so it isn’t in the table above. Apple doesn’t publish
-      which MacBooks have the sensor (see <a href="/blog/macbook-lid-angle-sound">which MacBooks have one</a>). Without it,
-      choose an app that uses the lid open and close events every MacBook sends: LidShutter plays both sounds on
-      {' '}{site.requirements}, and Maclap says it works on “any MacBook”.
+      Lidtone only works on MacBooks with a lid angle sensor (MacBook Air with M2 or later, 14- and 16-inch MacBook Pro
+      from 2021, and the 2019 16-inch), on macOS 14 or later. On an M1 MacBook Air, a 13-inch MacBook Pro or another
+      MacBook without the sensor, the closest alternative is LidShutter: it plays an open sound and a close sound on any
+      MacBook with {site.requirements}, for {formatUsd(regularUsd)} once. A free option without the sensor is Maclap
+      (close sound only). See <a href="/blog/lidshutter-vs-lidtone">LidShutter vs Lidtone, side by side</a>, and
+      {' '}<a href="/blog/macbook-lid-angle-sound">which MacBooks have a lid angle sensor</a>.
     </p>
 
     <h2>If your MacBook has no lid angle sensor</h2>
@@ -215,7 +228,7 @@ const faqs = [
       Apple does not publish which MacBooks have the sensor. App makers report it on the MacBook Air with M2 or later, the
       14- and 16-inch MacBook Pro from 2021, and the 2019 16-inch MacBook Pro. On other MacBooks, including most Intel
       models, choose an app that reacts to the lid opening and closing: LidShutter, SoundsMac, Noisy Laptop or ShutIt all
-      say they support Intel. TapNoise’s and Crack’s lid sounds need the sensor. See
+      say they support Intel. Lidtone’s, TapNoise’s and Crack’s lid sounds need the sensor. See
       {' '}<a href="/blog/macbook-lid-angle-sound">which MacBooks have a lid angle sensor</a>.
     </p>
 
@@ -225,7 +238,8 @@ const faqs = [
       keyboard sound app, so the lid creak comes with key and click sounds. Crack is free and open source: it reads the
       sensor 60 times a second and bends the creak’s pitch to how fast you move the lid. Shut. is free and open source, and on a
       MacBook with the sensor its close sound starts as the lid comes down and ends as it lands. If a sound that follows
-      the lid is what you want, these are a better pick than LidShutter.
+      the lid is what you want, these are a better pick than LidShutter, and so is Lidtone, which is free and bends its
+      open and close sounds to how fast you move the lid (a creaky door, a slide whistle and more).
     </p>
 
     <h2>If you want sounds for every system event</h2>
@@ -247,7 +261,8 @@ const faqs = [
       the same for the lid on a current Mac: one sound when you open the lid, which wakes the Mac, and another as it
       closes, on {site.requirements}, {site.processors}, for {formatUsd(regularUsd)} once. If you want a sound on every
       wake, including a wake from the keyboard, an app with a wake event such as Noisy Laptop (in its Pro version) fits
-      better.
+      better. More in the guide: <a href="/blog/play-a-sound-when-you-open-your-macbook#wake">play a sound every time
+      your Mac wakes</a>.
     </p>
 
     <h2>Where LidShutter fits</h2>

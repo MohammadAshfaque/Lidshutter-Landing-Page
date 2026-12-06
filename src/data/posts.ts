@@ -20,7 +20,15 @@ export const posts = {
     summary:
       `macOS has no built-in lid-open sound setting. Here is what it does and doesn’t do, and the ways to add one, including LidShutter at ${formatUsd(regularUsd)} once.`,
     published: '2026-10-07',
-    modified: '2026-12-05',
+    modified: '2026-12-06',
+  },
+  vsLidtone: {
+    path: '/blog/lidshutter-vs-lidtone',
+    headline: 'LidShutter vs Lidtone',
+    summary:
+      `Lidtone is free but needs a lid angle sensor. LidShutter is ${formatUsd(regularUsd)} once and works on any MacBook, Intel or Apple Silicon. Side by side, plus which one to pick.`,
+    published: '2026-12-06',
+    modified: '2026-12-06',
   },
   closeGuide: {
     path: '/blog/play-a-sound-when-you-close-your-macbook',
@@ -49,9 +57,9 @@ export const posts = {
     path: '/blog/mac-lid-sound-apps-compared',
     headline: 'Mac apps that play a sound when you open or close the lid, compared',
     summary:
-      'LidShutter, SoundsMac, Noisy Laptop, Maclap, TapNoise, Crack, ShutIt and Shut. compared: price, open and close sounds, Intel support and lid-sensor needs.',
+      'Lidtone, LidShutter, SoundsMac, Noisy Laptop, Maclap, TapNoise, Crack, ShutIt and Shut. compared: price, open and close sounds, Intel support and which need a lid angle sensor.',
     published: '2026-12-03',
-    modified: '2026-12-05',
+    modified: '2026-12-06',
   },
 } satisfies Record<string, Post>;
 
