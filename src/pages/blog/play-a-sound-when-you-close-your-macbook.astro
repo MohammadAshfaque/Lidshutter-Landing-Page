@@ -11,7 +11,13 @@ const { path, headline, summary } = post;
 
 // Questions answered on this page, also given to search engines as FAQPage data. App facts come from each app's own
 // site, as on the comparison page.
+const intel = {
+  q: 'Which apps play a sound when I close the lid on an Intel MacBook?',
+  a: `LidShutter (${site.requirements}, ${formatUsd(regularUsd)} once, separate open and close sounds), SoundsMac (macOS 10.15 or later, $5 once, your own sound files) and ShutIt (macOS 10.15 or later, any MP3) support Intel MacBooks. Shut. runs only on Apple silicon. Lidtone, TapNoise and Crack need a lid angle sensor, which among Intel MacBooks only the 2019 16-inch MacBook Pro has.`,
+};
+
 const faqs = [
+  intel,
   {
     q: 'Does macOS play a sound when you close the MacBook lid?',
     a: 'No. macOS has no setting for a sound when you close the lid. The Mac goes to sleep quietly, so you need an app or a script to add one.',
@@ -28,7 +34,7 @@ const faqs = [
 ---
 
 <Base
-  title="How to Play a Sound When You Close Your MacBook Lid"
+  title="Play a Sound When You Close Your MacBook Lid (Intel & Apple Silicon)"
   description={summary}
   home={false}
   schema={[
@@ -50,6 +56,15 @@ const faqs = [
     </p>
     <p class="buy"><a class="btn btn-primary" href="/#pricing">Get LidShutter: {formatUsd(regularUsd)} once, any MacBook</a></p>
 
+    <h2>Which apps play a close sound on an Intel MacBook?</h2>
+    <p>
+      <strong>Short answer:</strong> LidShutter ({site.requirements}, {formatUsd(regularUsd)} once, open and close
+      sounds), <a href="https://soundsmac.com/" rel="noopener">SoundsMac</a> (macOS 10.15 or later, $5 once, your own
+      sound files) and ShutIt (macOS 10.15 or later, any MP3) support Intel MacBooks. Shut. runs only on Apple silicon.
+      Lidtone, TapNoise and Crack need a lid angle sensor, which among Intel MacBooks only the 2019 16-inch MacBook Pro
+      has.
+    </p>
+
     <h2>Does macOS play a sound when you close the lid?</h2>
     <p>
       No. When you close the lid, the Mac goes to sleep without a sound, and there is no option for one in System
@@ -68,14 +83,14 @@ const faqs = [
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th>Option</th><th>Cost</th><th>Close sound</th><th>Open sound</th><th>Needs lid sensor</th></tr>
+          <tr><th>Option</th><th>Cost</th><th>Close sound</th><th>Open sound</th><th>Needs lid sensor</th><th>Intel</th></tr>
         </thead>
         <tbody>
-          <tr><td>A script (Hammerspoon, or SleepWatcher with afplay)</td><td>Free</td><td>Yes, on sleep</td><td>Yes, on wake</td><td>No</td></tr>
-          <tr><td><a href="https://maclap.app/" rel="noopener">Maclap</a></td><td>Free; Pro $4.99 once</td><td>Yes</td><td>Pro</td><td>Not stated (“any MacBook”)</td></tr>
-          <tr><td><a href="https://subsfan.com/shutit.html" rel="noopener">ShutIt</a></td><td>Not stated</td><td>Yes, any MP3</td><td>Not stated</td><td>Not stated</td></tr>
-          <tr><td><a href="https://github.com/notthamer/Shut" rel="noopener">Shut.</a></td><td>Free, open source</td><td>Yes, follows the lid on Macs with the sensor</td><td>Not stated</td><td>No (Apple silicon MacBooks)</td></tr>
-          <tr><td><a href="/">LidShutter</a></td><td>{formatUsd(regularUsd)} once</td><td>Yes, starts early on Macs with the sensor</td><td>Yes</td><td>No</td></tr>
+          <tr><td>A script (Hammerspoon, or SleepWatcher with afplay)</td><td>Free</td><td>Yes, on sleep</td><td>Yes, on wake</td><td>No</td><td>Yes</td></tr>
+          <tr><td><a href="https://maclap.app/" rel="noopener">Maclap</a></td><td>Free; Pro $4.99 once</td><td>Yes</td><td>Pro</td><td>Not stated (“any MacBook”)</td><td>Not stated</td></tr>
+          <tr><td><a href="https://subsfan.com/shutit.html" rel="noopener">ShutIt</a></td><td>Not stated</td><td>Yes, any MP3</td><td>Not stated</td><td>Not stated</td><td>Yes</td></tr>
+          <tr><td><a href="https://github.com/notthamer/Shut" rel="noopener">Shut.</a></td><td>Free, open source</td><td>Yes, follows the lid on Macs with the sensor</td><td>Not stated</td><td>No</td><td>No (Apple silicon only)</td></tr>
+          <tr><td><a href="/">LidShutter</a></td><td>{formatUsd(regularUsd)} once</td><td>Yes, starts early on Macs with the sensor</td><td>Yes</td><td>No</td><td>Yes</td></tr>
         </tbody>
       </table>
     </div>

@@ -20,7 +20,7 @@ export const posts = {
     summary:
       `macOS has no built-in lid-open sound setting. Here is what it does and doesn’t do, and the ways to add one, including LidShutter at ${formatUsd(regularUsd)} once.`,
     published: '2026-10-07',
-    modified: '2026-12-06',
+    modified: '2026-12-07',
   },
   vsLidtone: {
     path: '/blog/lidshutter-vs-lidtone',
@@ -34,9 +34,9 @@ export const posts = {
     path: '/blog/play-a-sound-when-you-close-your-macbook',
     headline: 'How to play a sound when you close your MacBook lid',
     summary:
-      `macOS plays no sound when you close the lid. Here are the ways to add one, which work on Intel and Macs without a lid angle sensor, and what LidShutter does for ${formatUsd(regularUsd)} once.`,
+      `macOS plays no sound when you close the lid. The apps that add one on Intel and Apple Silicon MacBooks, with or without a lid angle sensor, including LidShutter at ${formatUsd(regularUsd)} once.`,
     published: '2026-12-05',
-    modified: '2026-12-05',
+    modified: '2026-12-07',
   },
   lidAngle: {
     path: '/blog/macbook-lid-angle-sound',

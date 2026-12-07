@@ -74,6 +74,11 @@ export const faqs = [
     ],
   },
   {
+    q: 'LidShutter or Lidtone: which should I get?',
+    a: `Lidtone is free, but it only runs on MacBooks with a lid angle sensor (MacBook Air with M2 or later, 14- and 16-inch MacBook Pro from 2021, and the 2019 16-inch MacBook Pro) on macOS 14 or later. LidShutter is ${formatUsd(regularUsd)} once and works on every MacBook with ${site.requirements}, including the M1 MacBook Air, the 13-inch MacBook Pro and Intel models. If your MacBook has the sensor and you want it free, pick Lidtone. Otherwise, pick LidShutter.`,
+    more: [{ label: 'LidShutter vs Lidtone, side by side', href: '/blog/lidshutter-vs-lidtone' }],
+  },
+  {
     q: 'Does LidShutter play a sound when my Mac wakes from sleep?',
     a: 'Yes, when you open the lid. Opening the lid wakes the Mac, and LidShutter plays your open sound.',
   },

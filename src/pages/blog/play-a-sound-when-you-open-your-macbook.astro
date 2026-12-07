@@ -20,6 +20,11 @@ const wake = {
   a: `Not by itself: macOS plays the startup chime only when the Mac starts up, never when it wakes. On a MacBook, opening the lid is what wakes it, so a lid-open sound works as a wake sound. LidShutter plays one every time you open the lid, on any MacBook with ${site.requirements}, for ${formatUsd(regularUsd)} once. For wakes from a key press, Noisy Laptop Pro has a wake sound, and SleepWatcher can run a free afplay script.`,
 };
 
+const diy = {
+  q: 'Is there a free way to play a sound when I open my MacBook lid?',
+  a: `Yes, with a script. Install SleepWatcher with Homebrew (brew install sleepwatcher), create a ~/.wakeup script that runs /usr/bin/afplay with any sound file, make it executable with chmod 700 ~/.wakeup, and start it with brew services start sleepwatcher. It plays on every wake, including when you open the lid. For a no-Terminal option with separate open and close sounds, LidShutter costs ${formatUsd(regularUsd)} once and works on any MacBook with ${site.requirements}.`,
+};
+
 const steps = [
   { name: 'Download and install LidShutter', text: 'Download LidShutter from lidshutter.com, open the file, and drag LidShutter into your Applications folder.' },
   { name: 'Activate your license key', text: 'Open LidShutter, open the dashboard from the menu bar icon, choose License, paste your key and press Activate.' },
@@ -36,7 +41,7 @@ const steps = [
   schema={[
     organization,
     article(post),
-    faqSchema([chime, wake]),
+    faqSchema([chime, diy, wake]),
     breadcrumbs([
       { name: 'LidShutter', path: '/' },
       { name: 'Blog', path: '/blog' },
@@ -69,6 +74,34 @@ const steps = [
 
     <h2>{chime.q}</h2>
     <p>{chime.a}</p>
+
+    <h3 id="free-method">Free method: play a sound every time your Mac wakes (Terminal, about 2 minutes)</h3>
+    <p>
+      <strong>Short answer:</strong> install SleepWatcher with Homebrew and give it a wake script that runs
+      {' '}<code>afplay</code>. Your Mac then plays the sound every time it wakes, including when you open the lid. It needs
+      Terminal and Homebrew, it plays on every wake (not only lid opens), and there is no close sound unless you add a
+      second script.
+    </p>
+    <ol>
+      <li>Install SleepWatcher: <code>brew install sleepwatcher</code></li>
+      <li>
+        Create the wake script. Swap in any .aiff, .mp3 or .m4a file you like:
+        <pre><code>{`cat > ~/.wakeup <<'EOF'
+#!/bin/sh
+/usr/bin/afplay /System/Library/Sounds/Glass.aiff
+EOF
+chmod 700 ~/.wakeup`}</code></pre>
+      </li>
+      <li>
+        Optional close sound: do the same with <code>~/.sleep</code>. It runs as the Mac goes to sleep, so a long sound
+        may be cut short when the speakers turn off.
+      </li>
+      <li>Start it now and at every login: <code>brew services start sleepwatcher</code></li>
+    </ol>
+    <p>
+      Prefer no Terminal? <a href="/">LidShutter</a> does this for the lid, with a separate open and close sound and
+      {' '}{totalSoundCount} sounds to pick from, for {formatUsd(regularUsd)} once on any MacBook with {site.requirements}.
+    </p>
 
     <h2 id="wake">{wake.q}</h2>
     <p>
@@ -126,3 +159,28 @@ const steps = [
     </ul>
   </Prose>
 </Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  :global(.body pre) {
+    margin: 10px 0;
+    padding: 12px 14px;
+    overflow-x: auto;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: pre;
+    box-shadow: 0 0 0 1px var(--stroke, rgba(127, 127, 127, 0.3)) inset;
+  }
+
+  :global(.body pre code) {
+    background: none;
+    padding: 0;
+  }
+</style>
