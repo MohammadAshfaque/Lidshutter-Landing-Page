@@ -26,10 +26,11 @@ import { totalSoundCount } from '../data/sounds';
           <span class="live-cta">Hear one <Icon name="ArrowRight" /></span>
         </a>
       </div>
-      <h1 class="display hero-title">
+      <h1 class="hero-h1">Play a sound when you open or close your MacBook lid</h1>
+      <p class="display hero-title">
         Open your <span class="h-icon" aria-hidden="true"><AppIcon size={96} eager /></span> Mac<br />
         like you <span class="lit">open your shop.</span>
-      </h1>
+      </p>
       <p class="lead">A tiny Mac menu bar app that plays a sound, like a rolling shop shutter, when you open your MacBook lid, and a goodbye sound as you close it.</p>
       <p class="fit">Works on every MacBook with {site.requirements}: {site.processors}, with or without a lid angle sensor. {totalSoundCount} sounds. {formatUsd(currentTier.usd)} once.</p>
       <div class="ctas">
@@ -293,6 +294,14 @@ import { totalSoundCount } from '../data/sounds';
     50% {
       translate: 0 -0.05em;
     }
+  }
+
+  .hero-h1 {
+    margin: 0 auto 14px;
+    font-size: clamp(14px, 1.3vw, 16px);
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--text-2);
   }
 
   .hero-title {

@@ -1,0 +1,123 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { formatUsd, regularUsd, site } from '../../data/site';
+import { displayDate, posts } from '../../data/posts';
+
+const post = posts.notWorking;
+const { path, headline, summary } = post;
+
+// Which MacBooks have a lid angle sensor follows the lid-angle page (app makers' reports; Apple publishes no list).
+const faqs = [
+  {
+    q: 'Why is my MacBook lid sound app not working?',
+    a: `Most often the app needs a lid angle sensor and your MacBook has none. Lidtone, TapNoise and Crack need the sensor, which the M1 MacBook Air, the 13-inch MacBook Pro and most Intel MacBooks don’t have. Otherwise, check that the app is running, that the volume isn’t muted, and that the app is up to date after a macOS update. LidShutter works without the sensor on any MacBook with ${site.requirements}.`,
+  },
+  {
+    q: 'Why doesn’t Lidtone work on my M1 MacBook Air?',
+    a: `The M1 MacBook Air has no lid angle sensor, and Lidtone needs one. LidShutter plays an open and a close sound on the M1 MacBook Air (macOS 13 or later) for ${formatUsd(regularUsd)} once.`,
+  },
+  {
+    q: 'How do I check if my MacBook has a lid angle sensor?',
+    a: 'Open the Apple menu > About This Mac to see your model. App makers report the sensor on the MacBook Air with M2 or later, the 14- and 16-inch MacBook Pro from 2021, and the 2019 16-inch MacBook Pro. Other MacBooks, including the M1 MacBook Air and the 13-inch MacBook Pro, don’t have one.',
+  },
+];
+---
+
+<Base
+  title="MacBook Lid Sound Not Working? Why, and How to Fix It"
+  description={summary}
+  home={false}
+  schema={[
+    organization,
+    article(post),
+    faqSchema(faqs),
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: headline, path },
+    ]),
+  ]}
+>
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
+    <p>
+      <strong>Short answer:</strong> the most common reason is that the app needs a lid angle sensor your MacBook doesn’t
+      have. Lidtone, TapNoise and Crack need it, and the M1 MacBook Air, the 13-inch MacBook Pro and most Intel MacBooks
+      don’t have one. Check your model under Apple menu &gt; About This Mac and compare it with the list below. If the
+      sensor is missing, use an app that listens for the lid opening and closing instead: <a href="/">LidShutter</a>
+      {' '}works on any MacBook with {site.requirements}, for {formatUsd(regularUsd)} once.
+    </p>
+
+    <h2>1. Does your MacBook have a lid angle sensor?</h2>
+    <p>Open the Apple menu &gt; About This Mac and read the model name and year. App makers report the sensor on:</p>
+    <ul>
+      <li>MacBook Air with M2 or later (13- and 15-inch)</li>
+      <li>14- and 16-inch MacBook Pro, 2021 and later</li>
+      <li>16-inch MacBook Pro, 2019 (Intel)</li>
+    </ul>
+    <p>
+      Any other MacBook, including the M1 MacBook Air and every 13-inch MacBook Pro, has none, so an app that follows the
+      lid angle stays silent. Apple doesn’t publish a list; see
+      {' '}<a href="/blog/macbook-lid-angle-sound">which MacBooks have a lid angle sensor</a> for the full table.
+    </p>
+
+    <h2>2. Is the app running and allowed to start at login?</h2>
+    <p>
+      Look for the app’s icon in the menu bar. If it isn’t there, open the app again from your Applications folder. A
+      menu bar app that isn’t set to open at login stops after a restart: turn on its own “Open at login” setting, or
+      check System Settings &gt; General &gt; Login Items.
+    </p>
+
+    <h2>3. Is the sound muted or too quiet?</h2>
+    <p>
+      Check the Mac’s volume and which output it uses (headphones or a display may have taken the sound), then the app’s
+      own volume. Many lid sound apps also have a pause switch or skip quick closes, so make sure it isn’t paused.
+    </p>
+
+    <h2>4. Did it stop after a macOS update?</h2>
+    <p>
+      Update the app to its latest version, then quit and reopen it. If it still stays silent, check the app’s site for
+      the macOS versions it supports.
+    </p>
+
+    <h2>5. Still silent? Use an app that doesn’t need the sensor</h2>
+    <p>
+      Every MacBook tells macOS when the lid opens and closes, with or without a lid angle sensor. LidShutter uses that
+      signal to play an open sound and a close sound on any MacBook with {site.requirements}, {site.processors}, including
+      the M1 MacBook Air and the 13-inch MacBook Pro. If you’re weighing it against Lidtone, see
+      {' '}<a href="/blog/lidshutter-vs-lidtone">LidShutter vs Lidtone</a>.
+    </p>
+    <p class="buy"><a class="btn btn-primary" href="/#pricing">Get LidShutter: {formatUsd(regularUsd)} once, any MacBook</a></p>
+
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p>
+      Spotted a mistake? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will correct it.
+    </p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/blog/macbook-lid-angle-sound">Which MacBooks have a lid angle sensor</a></li>
+      <li><a href="/blog/lidshutter-vs-lidtone">LidShutter vs Lidtone</a></li>
+      <li><a href="/blog/mac-lid-sound-apps-compared">Mac lid sound apps compared</a></li>
+    </ul>
+  </Prose>
+</Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+</style>

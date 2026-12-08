@@ -38,6 +38,14 @@ export const posts = {
     published: '2026-12-05',
     modified: '2026-12-07',
   },
+  notWorking: {
+    path: '/blog/macbook-lid-sound-not-working',
+    headline: 'Lid sound not working on your MacBook? Why, and how to fix it',
+    summary:
+      'Lid sound app silent on your MacBook? Most often the Mac has no lid angle sensor, the app isn’t running, or the volume is muted. How to check each, plus an app that works on any MacBook.',
+    published: '2026-12-08',
+    modified: '2026-12-08',
+  },
   lidAngle: {
     path: '/blog/macbook-lid-angle-sound',
     headline: 'Which MacBooks have a lid angle sensor, and what it means for lid sounds',
@@ -59,7 +67,7 @@ export const posts = {
     summary:
       'Lidtone, LidShutter, SoundsMac, Noisy Laptop, Maclap, TapNoise, Crack, ShutIt and Shut. compared: price, open and close sounds, Intel support and which need a lid angle sensor.',
     published: '2026-12-03',
-    modified: '2026-12-06',
+    modified: '2026-12-08',
   },
 } satisfies Record<string, Post>;
 

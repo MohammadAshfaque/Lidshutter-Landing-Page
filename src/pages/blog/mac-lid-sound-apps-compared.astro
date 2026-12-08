@@ -129,6 +129,10 @@ const faqs = [
     a: `It depends on your Mac. Maclap’s free version plays a sound when you close the lid on any MacBook, Lidtone is free and plays open and close sounds that follow the lid on MacBooks with a lid angle sensor (macOS 14 or later), Crack is a free, open-source lid creak for MacBooks with a lid angle sensor, and Shut. is free and open source for Apple silicon MacBooks on macOS 14 or later. LidShutter costs ${formatUsd(regularUsd)} once and adds both an open and a close sound on any MacBook running ${site.requirements}, ${site.processors}.`,
   },
   {
+    q: 'Is there a Lidtone alternative for a MacBook without a lid angle sensor?',
+    a: `Yes, for open and close sounds. Without a lid angle sensor no app can follow the lid angle, so a creak that tracks the hinge is not possible, but every MacBook reports when the lid opens and closes. LidShutter uses that signal to play an open and a close sound on any MacBook with ${site.requirements}, including the M1 MacBook Air, the 13-inch MacBook Pro and Intel models, for ${formatUsd(regularUsd)} once. Maclap is a free close-only option.`,
+  },
+  {
     q: 'Is there a Lidpop alternative for a modern Mac?',
     a: `Yes. LidShutter plays one sound when you open your MacBook lid, which wakes the Mac, and another when you close it, on ${site.requirements}, ${site.processors}, for ${formatUsd(regularUsd)} once. For a sound on every wake, not only when you open the lid, an app with a wake event such as Noisy Laptop (Pro) fits better.`,
   },
@@ -215,12 +219,18 @@ const faqs = [
 
     <h2>Looking for a Lidtone alternative on a MacBook without a lid angle sensor?</h2>
     <p>
-      Lidtone only works on MacBooks with a lid angle sensor (MacBook Air with M2 or later, 14- and 16-inch MacBook Pro
-      from 2021, and the 2019 16-inch), on macOS 14 or later. On an M1 MacBook Air, a 13-inch MacBook Pro or another
-      MacBook without the sensor, the closest alternative is LidShutter: it plays an open sound and a close sound on any
-      MacBook with {site.requirements}, for {formatUsd(regularUsd)} once. A free option without the sensor is Maclap
-      (close sound only). See <a href="/blog/lidshutter-vs-lidtone">LidShutter vs Lidtone, side by side</a>, and
-      {' '}<a href="/blog/macbook-lid-angle-sound">which MacBooks have a lid angle sensor</a>.
+      <strong>Short answer:</strong> yes, for open and close sounds. Without a lid angle sensor, no app can follow the angle
+      of the lid, so a creak that rises as you lift it is not possible (brightness, sleep and wake, and motion-sensor
+      workarounds don’t track the hinge). What every MacBook does report is the moment the lid opens and closes.
+      LidShutter uses that signal to play an open sound and a close sound on any MacBook with {site.requirements},
+      including the M1 MacBook Air, the 13-inch MacBook Pro and Intel models, for {formatUsd(regularUsd)} once. For a free
+      close-only sound, Maclap.
+    </p>
+    <p>
+      Lidtone itself needs the sensor (MacBook Air with M2 or later, 14- and 16-inch MacBook Pro from 2021, and the 2019
+      16-inch) and macOS 14 or later. See <a href="/blog/lidshutter-vs-lidtone">LidShutter vs Lidtone, side by side</a>,
+      {' '}<a href="/blog/macbook-lid-angle-sound">which MacBooks have a lid angle sensor</a>, and
+      {' '}<a href="/blog/macbook-lid-sound-not-working">why a sensor app stays silent</a>.
     </p>
 
     <h2>If your MacBook has no lid angle sensor</h2>
