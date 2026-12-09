@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Prose from '../../components/Prose.astro';
 import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
-import { site } from '../../data/site';
+import { formatUsd, regularUsd, site } from '../../data/site';
 import { displayDate, posts } from '../../data/posts';
 
 const post = posts.lidAngle;
@@ -12,14 +12,20 @@ const { path, headline, summary } = post;
 // project's model list on GitHub (samhenrigold/LidAngleSensor, issue 36).
 const models = [
   { mac: 'MacBook Air with M2 or later (13- and 15-inch)', sensor: 'Yes', lidshutter: 'Yes, the close sound starts as the lid moves' },
-  { mac: '14- and 16-inch MacBook Pro, 2021 and later', sensor: 'Yes', lidshutter: 'Yes, the close sound starts as the lid moves' },
+  { mac: '14- and 16-inch MacBook Pro, 2021 and later (M1 Pro, M1 Max and newer)', sensor: 'Yes', lidshutter: 'Yes, the close sound starts as the lid moves' },
   { mac: '16-inch MacBook Pro, 2019 (Intel)', sensor: 'Yes', lidshutter: 'Yes, the close sound starts as the lid moves' },
   { mac: 'MacBook Air with M1, and earlier Intel MacBook Air', sensor: 'No', lidshutter: 'Yes, from the lid events macOS sends' },
-  { mac: '13-inch MacBook Pro (Intel, M1 or M2)', sensor: 'No', lidshutter: 'Yes, from the lid events macOS sends' },
+  { mac: '13-inch MacBook Pro (Intel, M1 or M2), no sensor', sensor: 'No', lidshutter: 'Yes, from the lid events macOS sends' },
   { mac: 'Other older Intel MacBook Pro', sensor: 'No', lidshutter: 'Yes, from the lid events macOS sends, on macOS 13 or later' },
 ];
 
+const m1Pro = {
+  q: 'Does the M1 MacBook Pro have a lid angle sensor?',
+  a: `It depends on the model. App makers report that the 14-inch and 16-inch MacBook Pro from 2021 (M1 Pro and M1 Max) have a lid angle sensor, and the 13-inch MacBook Pro with M1 does not. Check yours under Apple menu > About This Mac: the name reads “MacBook Pro (14-inch, 2021)” or “MacBook Pro (13-inch, M1, 2020)”. LidShutter plays an open and a close sound on both, for ${formatUsd(regularUsd)} once.`,
+};
+
 const faqs = [
+  m1Pro,
   {
     q: 'Which MacBooks have a lid angle sensor?',
     a: 'App makers report that the MacBook Air with M2 or later, the 14-inch and 16-inch MacBook Pro from 2021 onward, and the 2019 16-inch MacBook Pro have a lid angle sensor. Apple does not publish a list.',
@@ -91,6 +97,12 @@ const faqs = [
       </table>
     </div>
     <p>LidShutter works on any MacBook running {site.requirements}, {site.processors}, with or without the sensor.</p>
+
+    <h3>{m1Pro.q}</h3>
+    <p>
+      {m1Pro.a} If a sensor app is silent on your Mac, see
+      {' '}<a href="/blog/macbook-lid-sound-not-working">why a lid sound app stays silent</a>.
+    </p>
 
     <h2>What this means for you</h2>
     <p>

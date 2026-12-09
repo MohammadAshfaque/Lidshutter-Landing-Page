@@ -52,7 +52,7 @@ export const posts = {
     summary:
       'App makers report a lid angle sensor on the MacBook Air M2 and later, the 14- and 16-inch MacBook Pro from 2021, and the 2019 16-inch. What it changes for lid sounds.',
     published: '2026-10-07',
-    modified: '2026-12-05',
+    modified: '2026-12-09',
   },
   soundsInCode: {
     path: '/blog/sounds-made-in-code',
@@ -67,7 +67,7 @@ export const posts = {
     summary:
       'Lidtone, LidShutter, SoundsMac, Noisy Laptop, Maclap, TapNoise, Crack, ShutIt and Shut. compared: price, open and close sounds, Intel support and which need a lid angle sensor.',
     published: '2026-12-03',
-    modified: '2026-12-08',
+    modified: '2026-12-09',
   },
 } satisfies Record<string, Post>;
 

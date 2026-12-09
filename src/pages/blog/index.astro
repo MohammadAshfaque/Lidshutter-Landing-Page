@@ -3,31 +3,86 @@ import Base from '../../layouts/Base.astro';
 import { breadcrumbs, organization } from '../../lib/seo';
 import Prose from '../../components/Prose.astro';
 import { posts } from '../../data/posts';
+import { formatUsd, regularUsd, site } from '../../data/site';
 
-const list = [
-  { ...posts.compared, blurb: 'LidShutter and other Mac lid-sound apps side by side: price, open and close sounds, Intel support and lid-sensor needs.' },
-  { ...posts.vsLidtone, blurb: 'Lidtone is free but needs a lid angle sensor. LidShutter works on any MacBook. Side by side, and which one fits your Mac.' },
-  { ...posts.guide, blurb: 'macOS makes no sound when you lift the lid. Here is what it does and doesn’t do, and how to add one.' },
-  { ...posts.closeGuide, blurb: 'macOS makes no sound when you close the lid either. The ways to add one, on any MacBook, with or without a lid angle sensor.' },
-  { ...posts.notWorking, blurb: 'Lid sound app silent? Usually the MacBook has no lid angle sensor. How to check, and the other fixes.' },
-  { ...posts.lidAngle, blurb: 'Which MacBooks have a lid angle sensor, which don’t, and what it changes for lid sounds.' },
-  { ...posts.soundsInCode, blurb: 'No recordings, no audio files: a look at how the shutters, bells and boings are built from scratch.' },
+const groups = [
+  {
+    title: 'Start here',
+    items: [
+      { ...posts.guide, blurb: 'macOS makes no sound when you lift the lid. Here is what it does and doesn’t do, and how to add one.' },
+      { ...posts.closeGuide, blurb: 'macOS makes no sound when you close the lid either. The ways to add one, on any MacBook, with or without a lid angle sensor.' },
+    ],
+  },
+  {
+    title: 'Choose an app',
+    items: [
+      { ...posts.compared, blurb: 'Lidtone, SoundsMac, Maclap and more side by side: price, open and close sounds, Intel support and lid-sensor needs.' },
+      { ...posts.vsLidtone, blurb: 'Lidtone is free but needs a lid angle sensor. LidShutter works on any MacBook. Side by side, and which one fits your Mac.' },
+    ],
+  },
+  {
+    title: 'Your Mac',
+    items: [
+      { ...posts.lidAngle, blurb: 'Which MacBooks have a lid angle sensor, which don’t, and what it changes for lid sounds.' },
+      { ...posts.notWorking, blurb: 'Lid sound app silent? Usually the MacBook has no lid angle sensor. How to check, and the other fixes.' },
+    ],
+  },
+  {
+    title: 'Behind the sounds',
+    items: [
+      { ...posts.soundsInCode, blurb: 'No recordings, no audio files: a look at how the shutters, bells and boings are built from scratch.' },
+    ],
+  },
 ];
+
+const description =
+  'Guides to playing a sound when your MacBook lid opens or closes: what macOS does, apps compared, which Macs have a lid angle sensor, and fixes when it goes silent.';
+const hubUrl = new URL('/blog', site.url).href;
+const collection = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'MacBook lid sound guides',
+  url: hubUrl,
+  description,
+  publisher: { '@type': 'Organization', name: site.name, url: site.url },
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: groups
+      .flatMap((g) => g.items)
+      .map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.headline, url: new URL(p.path, site.url).href })),
+  },
+};
 ---
 
-<Base title="Blog: Mac Lid Sound Guides" description="Guides and notes from the LidShutter shop: playing sounds when your MacBook lid opens and closes, and how the sounds are made." home={false} schema={[organization, breadcrumbs([{ name: 'LidShutter', path: '/' }, { name: 'Blog', path: '/blog' }])]}>
-  <Prose eyebrow="Blog" title="Notes from the shop">
-    <div class="posts">
-      {
-        list.map((p) => (
-          <a href={p.path} class="post">
-            <strong>{p.headline}</strong>
-            <span>{p.blurb}</span>
-            <em>Read the post →</em>
-          </a>
-        ))
-      }
-    </div>
+<Base
+  title="Mac Lid Sound Guides: Open, Close, Sensor and Fixes"
+  description={description}
+  home={false}
+  schema={[organization, collection, breadcrumbs([{ name: 'LidShutter', path: '/' }, { name: 'Blog', path: '/blog' }])]}
+>
+  <Prose eyebrow="Notes from the shop" title="MacBook lid sound guides">
+    <p>
+      <strong>Short answer:</strong> macOS has no setting that plays a sound when you open or close your MacBook lid.
+      These guides cover what macOS does, the apps that add a lid sound, which MacBooks have a lid angle sensor, and what
+      to do when a lid sound app goes silent. <a href="/">LidShutter</a>, the app these notes come from, plays an open and
+      a close sound on any MacBook with {site.requirements}, {site.processors}, for {formatUsd(regularUsd)} once.
+    </p>
+    {
+      groups.map((g) => (
+        <>
+          <h2>{g.title}</h2>
+          <div class="posts">
+            {g.items.map((p) => (
+              <a href={p.path} class="post">
+                <strong>{p.headline}</strong>
+                <span>{p.blurb}</span>
+                <em>Read the post →</em>
+              </a>
+            ))}
+          </div>
+        </>
+      ))
+    }
   </Prose>
 </Base>
 
