@@ -103,6 +103,17 @@ const apps = [
     custom: 'Not stated',
   },
   {
+    name: 'SlapMyMac',
+    href: 'https://www.slapmymac.com/',
+    price: '$2.99 once',
+    open: 'Reacts to lid movement (creak and more)',
+    close: 'Reacts to lid movement (engine shutdown and more)',
+    sensor: 'Yes',
+    intel: 'No (Apple silicon M1 or later)',
+    macos: '14',
+    custom: 'No (not yet)',
+  },
+  {
     name: 'ShutIt',
     href: 'https://subsfan.com/shutit.html',
     price: 'Not stated',
@@ -150,6 +161,10 @@ const faqs = [
   {
     q: 'What is RustyMac, and will it work on my MacBook?',
     a: `RustyMac is a free app that plays a rusty door creak as you move your MacBook lid, louder the slower you move it. It reads the lid angle sensor, so it needs an Apple silicon MacBook with the sensor and macOS 14 or later. On a MacBook without the sensor, such as the M1 MacBook Air or a 13-inch MacBook Pro, LidShutter still plays an open and a close sound, on any MacBook with ${site.requirements}, for ${formatUsd(regularUsd)} once.`,
+  },
+  {
+    q: 'Is SlapMyMac a lid sound app?',
+    a: `Partly. SlapMyMac ($2.99 once, Apple silicon M1 or later, macOS 14 or later, per its website) mainly plays reactions when you slap your MacBook, and also reacts to lid movement using the lid angle sensor. For one open sound and one close sound on any MacBook, including Intel Macs and models without a lid angle sensor, LidShutter costs ${formatUsd(regularUsd)} once.`,
   },
   {
     q: 'Can I use my own sound files?',
@@ -200,7 +215,7 @@ const faqs = [
     <p class="buy"><a class="btn btn-primary" href="/#pricing">Get LidShutter: {formatUsd(regularUsd)} once, any MacBook</a></p>
     <p>
       We make LidShutter, so we have kept its row honest, including what it does not do. Every other fact below comes from
-      each app’s own website, checked on {checked} (RustyMac on December 9, 2026). Prices and features change, so check the app’s site before you buy.
+      each app’s own website, checked on {checked} (RustyMac on December 9 and SlapMyMac on December 10, 2026). Prices and features change, so check the app’s site before you buy.
     </p>
 
     <div class="table-wrap">
@@ -271,6 +286,15 @@ const faqs = [
       free, for Apple silicon MacBooks on macOS 14 or later. Like other apps that follow the lid’s movement, it needs a lid
       angle sensor, so check that your MacBook has one first. If it doesn’t, LidShutter still plays an open and a close
       sound on any MacBook.
+    </p>
+
+    <h2>If you want joke reactions, not a lid sound</h2>
+    <p>
+      <a href="https://www.slapmymac.com/" rel="noopener">SlapMyMac</a> ($2.99 once, Apple silicon, macOS 14 or later) is
+      mainly a slap app: it uses the MacBook’s accelerometer to play reactions when you hit the Mac, and its “Lid Drama”
+      sounds react to lid movement (a creak as you open, an engine shutdown as you close). If you want one clean sound
+      every time you open or close the lid, on any MacBook including Intel, LidShutter ({formatUsd(regularUsd)} once) is
+      built for that.
     </p>
 
     <h2>If you want sounds for every system event</h2>

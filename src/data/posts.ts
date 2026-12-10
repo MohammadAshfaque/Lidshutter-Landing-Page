@@ -50,9 +50,9 @@ export const posts = {
     path: '/blog/macbook-lid-angle-sound',
     headline: 'Which MacBooks have a lid angle sensor, and what it means for lid sounds',
     summary:
-      'App makers report a lid angle sensor on the MacBook Air M2 and later, the 14- and 16-inch MacBook Pro from 2021, and the 2019 16-inch. What it changes for lid sounds.',
+      'MacBook Air M1: no. Air M2 and later: yes. 13-inch Pro M1/M2: no. 14/16-inch Pro 2021+: yes. Check yours in About This Mac, and what it means for lid sounds.',
     published: '2026-10-07',
-    modified: '2026-12-09',
+    modified: '2026-12-10',
   },
   soundsInCode: {
     path: '/blog/sounds-made-in-code',
@@ -67,7 +67,7 @@ export const posts = {
     summary:
       'Lidtone, LidShutter, SoundsMac, Noisy Laptop, Maclap, TapNoise, Crack, ShutIt and Shut. compared: price, open and close sounds, Intel support and which need a lid angle sensor.',
     published: '2026-12-03',
-    modified: '2026-12-09',
+    modified: '2026-12-10',
   },
 } satisfies Record<string, Post>;
 

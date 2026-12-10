@@ -42,7 +42,7 @@ const faqs = [
 ---
 
 <Base
-  title="Which MacBooks Have a Lid Angle Sensor? Lid Sounds Explained"
+  title="Which MacBooks Have a Lid Angle Sensor? M1, M2, M3, M4 Models"
   description={summary}
   home={false}
   schema={[
@@ -57,11 +57,11 @@ const faqs = [
   ]}
 >
   <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
-    <p>
-      <strong>Short answer:</strong> app makers report that the MacBook Air with M2 or later, the 14-inch and 16-inch
-      MacBook Pro from 2021 onward, and the 2019 16-inch MacBook Pro have a lid angle sensor. The M1 MacBook Air and the
-      13-inch MacBook Pro do not. LidShutter plays its open and close sounds on every MacBook with {site.requirements},
-      with or without the sensor.
+    <p class="quick">
+      <strong>Quick answer:</strong> Apple does not publish a list, but app makers report a lid angle sensor on the MacBook
+      Air with M2 or later, the 14- and 16-inch MacBook Pro from 2021 on (M1 Pro, M1 Max and newer), and the 2019 16-inch
+      MacBook Pro. The MacBook Air M1 and the 13-inch MacBook Pro (Intel, M1, M2) have none. LidShutter plays an open and a
+      close sound on all of them, for {formatUsd(regularUsd)} once.
     </p>
     <p>
       A goodbye sound that plays after the lid has already shut feels late. LidShutter tries to play it while the lid is
@@ -97,6 +97,9 @@ const faqs = [
       </table>
     </div>
     <p>LidShutter works on any MacBook running {site.requirements}, {site.processors}, with or without the sensor.</p>
+    <p class="buy">
+      <a class="btn btn-primary" href="/#pricing">No sensor? LidShutter still plays both sounds. {formatUsd(regularUsd)} once, 7-day refund.</a>
+    </p>
 
     <h3>{m1Pro.q}</h3>
     <p>
@@ -150,6 +153,13 @@ const faqs = [
 </Base>
 
 <style>
+  .quick {
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: var(--card);
+    box-shadow: 0 0 0 1px var(--stroke) inset;
+  }
+
   :global(.body h3) {
     margin: 24px 0 6px;
     font-size: 17px;
