@@ -25,6 +25,11 @@ const diy = {
   a: `Yes, with a script. Install SleepWatcher with Homebrew (brew install sleepwatcher), create a ~/.wakeup script that runs /usr/bin/afplay with any sound file, make it executable with chmod 700 ~/.wakeup, and start it with brew services start sleepwatcher. It plays on every wake, including when you open the lid. For a no-Terminal option with separate open and close sounds, LidShutter costs ${formatUsd(regularUsd)} once and works on any MacBook with ${site.requirements}.`,
 };
 
+const makesSound = {
+  q: 'Does a MacBook make a sound when you open it?',
+  a: 'No. Opening the lid wakes the Mac without any sound. The startup chime plays only at a full startup. An app like LidShutter adds a sound every time you open the lid, and another when you close it.',
+};
+
 const steps = [
   { name: 'Download and install LidShutter', text: 'Download LidShutter from lidshutter.com, open the file, and drag LidShutter into your Applications folder.' },
   { name: 'Activate your license key', text: 'Open LidShutter, open the dashboard from the menu bar icon, choose License, paste your key and press Activate.' },
@@ -35,13 +40,13 @@ const steps = [
 ---
 
 <Base
-  title="How to Play a Sound When You Open Your MacBook Lid"
+  title="Does macOS Have a Lid Open Sound? How to Add One (2026)"
   description={summary}
   home={false}
   schema={[
     organization,
     article(post),
-    faqSchema([chime, diy, wake]),
+    faqSchema([makesSound, chime, diy, wake]),
     breadcrumbs([
       { name: 'LidShutter', path: '/' },
       { name: 'Blog', path: '/blog' },
@@ -51,9 +56,10 @@ const steps = [
 >
   <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
     <p>
-      <strong>Short answer:</strong> your MacBook does not make a sound when you lift the lid, and macOS has no built-in
-      “lid open” sound option. The startup sound is a different thing: it plays when the Mac starts up, not when it wakes
-      from sleep. To hear a sound every time you lift the lid, you need a small app such as <a href="/">LidShutter</a>.
+      <strong>Short answer:</strong> no. A MacBook wakes silently when you lift the lid, and macOS has no lid-open sound
+      setting. The startup chime only plays when the Mac boots, not when it wakes. To hear a sound every time you open the
+      lid, use a free script (SleepWatcher with afplay, below) or a small app such as <a href="/">LidShutter</a>,
+      {' '}{formatUsd(regularUsd)} once, on any MacBook.
     </p>
     <p class="buy"><a class="btn btn-primary" href="/#pricing">Get LidShutter: {formatUsd(regularUsd)} once, any MacBook</a></p>
 
@@ -145,6 +151,10 @@ chmod 700 ~/.wakeup`}</code></pre>
       cover 2 to 10 Macs. It works offline after you activate it, needs {site.requirements}, and has no account and no
       analytics. See the <a href="/#pricing">pricing</a> and the <a href="/#faq">questions people ask</a>.
     </p>
+
+    <h2>Questions</h2>
+    <h3>{makesSound.q}</h3>
+    <p>{makesSound.a}</p>
 
     <p>
       Spotted a mistake? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will correct it.

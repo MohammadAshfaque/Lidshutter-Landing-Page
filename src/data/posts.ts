@@ -16,11 +16,11 @@ export interface Post {
 export const posts = {
   guide: {
     path: '/blog/play-a-sound-when-you-open-your-macbook',
-    headline: 'How to play a sound when you open your MacBook lid',
+    headline: 'Does your MacBook play a sound when you open the lid? Here is how to add one',
     summary:
-      `macOS has no built-in lid-open sound setting. Here is what it does and doesn’t do, and the ways to add one, including LidShutter at ${formatUsd(regularUsd)} once.`,
+      `No. macOS plays nothing when you open a MacBook lid, and the startup chime only plays at boot. How to add a lid-open sound: a free script or LidShutter, ${formatUsd(regularUsd)} once.`,
     published: '2026-10-07',
-    modified: '2026-12-07',
+    modified: '2026-12-11',
   },
   vsLidtone: {
     path: '/blog/lidshutter-vs-lidtone',
@@ -56,10 +56,11 @@ export const posts = {
   },
   soundsInCode: {
     path: '/blog/sounds-made-in-code',
-    headline: 'How every LidShutter sound is made in code',
-    summary: 'No recordings, no audio files: how LidShutter builds all of its Mac lid sounds from scratch, in code, the moment they play.',
+    headline: 'All 22 LidShutter lid sounds, and how each one is made in code',
+    summary:
+      'Every MacBook lid open and close sound in LidShutter: Rolling Shutter, Shop Door Bell, Fighter Jet, Ocean Waves, Goodnight and 17 more, all made in code. Hear them free.',
     published: '2026-10-07',
-    modified: '2026-10-08',
+    modified: '2026-12-11',
   },
   compared: {
     path: '/blog/mac-lid-sound-apps-compared',

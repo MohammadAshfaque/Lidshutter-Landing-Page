@@ -33,13 +33,13 @@ ${facts()}
 - [Home, features and pricing](${link('/')}): what LidShutter does, the sounds, and how to buy it
 - [FAQ](${link('/#faq')}): licenses, offline use, privacy, supported Macs
 - [Changelog](${link('/changelog')}): what is new in each version
-- [How to play a sound when you open your MacBook lid](${link('/blog/play-a-sound-when-you-open-your-macbook')}): what macOS does and doesn't do, and how to add a lid sound
+- [Does your MacBook play a sound when you open the lid?](${link('/blog/play-a-sound-when-you-open-your-macbook')}): no, macOS has no lid-open sound; how to add one with a free script or LidShutter
 - [How to play a sound when you close your MacBook lid](${link('/blog/play-a-sound-when-you-close-your-macbook')}): close-sound options on any MacBook, with or without a lid angle sensor
 - [LidShutter vs Lidtone](${link('/blog/lidshutter-vs-lidtone')}): Lidtone is free but needs a lid angle sensor; LidShutter works on any MacBook. Which one to pick
 - [MacBook lid sound not working](${link('/blog/macbook-lid-sound-not-working')}): why a lid sound app stays silent (usually no lid angle sensor) and how to fix it
 - [Which MacBooks have a lid angle sensor](${link('/blog/macbook-lid-angle-sound')}): which Macs have one and which don't, and what it means for lid sounds
 - [Mac lid sound apps compared](${link('/blog/mac-lid-sound-apps-compared')}): LidShutter, SoundsMac, Noisy Laptop, Maclap, Lidtone, TapNoise, Crack, RustyMac, SlapMyMac, ShutIt and Shut. side by side
-- [How every sound is made in code](${link('/blog/sounds-made-in-code')}): how the sounds are built
+- [MacBook lid sound effects: all 22 LidShutter sounds](${link('/blog/sounds-made-in-code')}): every open and close sound by name, and how each is built in code
 - [Privacy policy](${link('/privacy')}): exactly what the app and the website collect
 - [Refund policy](${link('/refund')}): 7-day refund
 - [Terms of use](${link('/terms')}): license and use

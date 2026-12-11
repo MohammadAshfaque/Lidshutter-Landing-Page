@@ -1,21 +1,42 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Prose from '../../components/Prose.astro';
-import { totalSoundCount } from '../../data/sounds';
-import { article, breadcrumbs, organization } from '../../lib/seo';
+import { closeGroup, openGroups, openSoundCount, totalSoundCount } from '../../data/sounds';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { formatUsd, regularUsd } from '../../data/site';
 import { displayDate, posts } from '../../data/posts';
 
 const post = posts.soundsInCode;
 const { path, headline, summary } = post;
+
+// The lists come from the same data as the homepage's sound picker, so names and counts always match the app.
+const openSounds = openGroups.flatMap((g) => g.sounds);
+const closeSounds = closeGroup.sounds;
+
+const faqs = [
+  {
+    q: 'How many sounds does LidShutter have?',
+    a: `${totalSoundCount}: ${openSoundCount} sounds for opening the MacBook lid, such as Rolling Shutter and Shop Door Bell, and ${closeSounds.length} for closing it, such as Lid Pop and Goodnight.`,
+  },
+  {
+    q: 'Can I hear LidShutter’s sounds before buying?',
+    a: 'Yes. The LidShutter homepage plays every sound in your browser with the same recipes the app uses.',
+  },
+  {
+    q: 'Does LidShutter use audio files?',
+    a: 'No. Every LidShutter sound is generated in code when it plays, so the app has no audio files and works offline.',
+  },
+];
 ---
 
 <Base
-  title={headline}
+  title="MacBook Lid Sound Effects: All 22 LidShutter Sounds"
   description={summary}
   home={false}
   schema={[
     organization,
     article(post),
+    faqSchema(faqs),
     breadcrumbs([
       { name: 'LidShutter', path: '/' },
       { name: 'Blog', path: '/blog' },
@@ -25,8 +46,40 @@ const { path, headline, summary } = post;
 >
   <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
     <p>
-      LidShutter has {totalSoundCount} sounds, and none of them is a recording. There are no audio files in the app at all.
-      Every sound is built from scratch, in code, the moment it plays.
+      <strong>Short answer:</strong> LidShutter has {totalSoundCount} lid sounds: {openSoundCount} for opening your MacBook
+      lid and {closeSounds.length} for closing it. None is a recording; each is built in code the moment it plays. You can
+      hear every one free on the <a href="/#app">LidShutter homepage</a> before you buy ({formatUsd(regularUsd)} once).
+    </p>
+
+    <h2>Sounds that play when you open the lid ({openSoundCount})</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Sound</th><th>What it sounds like</th></tr>
+        </thead>
+        <tbody>
+          {openSounds.map((s) => <tr><td>{s.title}</td><td>{s.subtitle}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <p>
+      To pick a sound for when you open the lid, see
+      {' '}<a href="/blog/play-a-sound-when-you-open-your-macbook">how to add a lid-open sound on a Mac</a>.
+    </p>
+
+    <h2>Sounds that play when you close the lid ({closeSounds.length})</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Sound</th><th>What it sounds like</th></tr>
+        </thead>
+        <tbody>
+          {closeSounds.map((s) => <tr><td>{s.title}</td><td>{s.subtitle}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <p>
+      More on <a href="/blog/play-a-sound-when-you-close-your-macbook">closing sounds</a> and when they play.
     </p>
 
     <h2>Building a shutter from tiny clicks</h2>
@@ -51,9 +104,28 @@ const { path, headline, summary } = post;
       Sounds made in code are tiny, have nothing to license, and are created in a few milliseconds. They also let
       LidShutter do things a recording can’t, like making a sound louder past 100% with a soft limiter so it stays clean.
     </p>
-    <p>
-      You can hear every one of them on the <a href="/#roll">LidShutter homepage</a>. The website plays them with the same
-      recipes the app uses.
+
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p class="buy">
+      <a class="btn btn-primary" href="/#app">Hear all {totalSoundCount} on the homepage, then get LidShutter for {formatUsd(regularUsd)} once</a>
     </p>
   </Prose>
 </Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+</style>
