@@ -31,6 +31,10 @@ const faqs = [
     a: 'App makers report that the MacBook Air with M2 or later, the 14-inch and 16-inch MacBook Pro from 2021 onward, and the 2019 16-inch MacBook Pro have a lid angle sensor. Apple does not publish a list.',
   },
   {
+    q: 'How do I know if my MacBook has a lid angle sensor?',
+    a: 'Check your model name under Apple menu > About This Mac and match it to the list: app makers report a sensor in the MacBook Air with M2 or later, the 14-inch and 16-inch MacBook Pro from 2021 onward, and the 2019 16-inch MacBook Pro. macOS has no setting that names the sensor. To test it, try a free app whose sound follows the lid, such as Lidtone: if the sound changes as you move the lid, the sensor works.',
+  },
+  {
     q: 'Does the M1 MacBook Air have a lid angle sensor?',
     a: `No. App makers report that the M1 MacBook Air and the 13-inch MacBook Pro have no lid angle sensor. LidShutter still plays its open and close sounds on them, using the lid events macOS sends.`,
   },
@@ -101,6 +105,19 @@ const faqs = [
       <a class="btn btn-primary" href="/#pricing">No sensor? LidShutter still plays both sounds. {formatUsd(regularUsd)} once, 7-day refund.</a>
     </p>
 
+    <h2>How do I check if my MacBook has a lid angle sensor?</h2>
+    <p>
+      <strong>Short answer:</strong> find your exact model in About This Mac and look it up in the table above. macOS has no
+      setting that names the sensor.
+    </p>
+    <ol>
+      <li>Click the Apple menu in the top-left corner and choose <strong>About This Mac</strong>.</li>
+      <li>Read the model name, such as “MacBook Air (M2, 2022)” or “MacBook Pro (13-inch, M1, 2020)”.</li>
+      <li>Find that model in the table above. MacBook Air with M2 or later, the 14-inch and 16-inch MacBook Pro from 2021 onward, and the 2019 16-inch MacBook Pro are reported to have one.</li>
+      <li>To test it, try a free app whose sound follows the lid, such as Lidtone. If the sound changes as you move the lid, the sensor works.</li>
+    </ol>
+    <p>Either way, LidShutter plays an open and a close sound, with or without the sensor.</p>
+
     <h3>{m1Pro.q}</h3>
     <p>
       {m1Pro.a} If a sensor app is silent on your Mac, see
@@ -147,6 +164,7 @@ const faqs = [
       <li><a href="/blog/play-a-sound-when-you-close-your-macbook">How to play a sound when you close your MacBook lid</a></li>
       <li><a href="/blog/mac-lid-sound-apps-compared">Mac lid sound apps compared</a></li>
       <li><a href="/blog/macbook-lid-sound-not-working">Lid sound not working?</a></li>
+      <li><a href="/blog/sounds-made-in-code">All 22 lid sound effects</a></li>
       <li><a href="/">LidShutter for Mac</a></li>
     </ul>
   </Prose>

@@ -52,7 +52,7 @@ export const posts = {
     summary:
       'MacBook Air M1: no. Air M2 and later: yes. 13-inch Pro M1/M2: no. 14/16-inch Pro 2021+: yes. Check yours in About This Mac, and what it means for lid sounds.',
     published: '2026-10-07',
-    modified: '2026-12-10',
+    modified: '2026-12-13',
   },
   soundsInCode: {
     path: '/blog/sounds-made-in-code',
@@ -60,7 +60,7 @@ export const posts = {
     summary:
       'Every MacBook lid open and close sound in LidShutter: Rolling Shutter, Shop Door Bell, Fighter Jet, Ocean Waves, Goodnight and 17 more, all made in code. Hear them free.',
     published: '2026-10-07',
-    modified: '2026-12-11',
+    modified: '2026-12-13',
   },
   compared: {
     path: '/blog/mac-lid-sound-apps-compared',

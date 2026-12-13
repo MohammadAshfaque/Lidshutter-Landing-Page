@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Prose from '../../components/Prose.astro';
 import { closeGroup, openGroups, openSoundCount, totalSoundCount } from '../../data/sounds';
-import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { absolute, article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
 import { formatUsd, regularUsd } from '../../data/site';
 import { displayDate, posts } from '../../data/posts';
 
@@ -19,6 +19,10 @@ const faqs = [
     a: `${totalSoundCount}: ${openSoundCount} sounds for opening the MacBook lid, such as Rolling Shutter and Shop Door Bell, and ${closeSounds.length} for closing it, such as Lid Pop and Goodnight.`,
   },
   {
+    q: 'What is the best app for MacBook lid sound effects?',
+    a: `It depends on the sound you want. For named sound effects on any MacBook, such as a rolling shutter, a shop bell or a fighter jet, LidShutter has ${totalSoundCount} of them for ${formatUsd(regularUsd)} once. For free sounds that follow the lid as it moves, Lidtone. For a creak as the lid moves, Crack or RustyMac (both free) or TapNoise ($14.99 once). Lidtone, Crack, RustyMac and TapNoise need a MacBook with a lid angle sensor.`,
+  },
+  {
     q: 'Can I hear LidShutter’s sounds before buying?',
     a: 'Yes. The LidShutter homepage plays every sound in your browser with the same recipes the app uses.',
   },
@@ -27,6 +31,21 @@ const faqs = [
     a: 'No. Every LidShutter sound is generated in code when it plays, so the app has no audio files and works offline.',
   },
 ];
+
+// Every sound by name, so search engines can read the full list.
+const soundList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'LidShutter MacBook lid sound effects',
+  numberOfItems: totalSoundCount,
+  itemListElement: [...openSounds, ...closeSounds].map((s, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: s.title,
+    description: s.subtitle,
+    url: absolute(path),
+  })),
+};
 ---
 
 <Base
@@ -37,6 +56,7 @@ const faqs = [
     organization,
     article(post),
     faqSchema(faqs),
+    soundList,
     breadcrumbs([
       { name: 'LidShutter', path: '/' },
       { name: 'Blog', path: '/blog' },
@@ -80,6 +100,32 @@ const faqs = [
     </div>
     <p>
       More on <a href="/blog/play-a-sound-when-you-close-your-macbook">closing sounds</a> and when they play.
+    </p>
+
+    <h2>Lid sound apps compared by sound</h2>
+    <p>
+      <strong>Short answer:</strong> LidShutter is the one with named sound effects you choose, {totalSoundCount} of them,
+      and it works on any MacBook. The free apps mostly play one kind of sound that follows the lid as it moves, and they
+      need a MacBook with a lid angle sensor.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>App</th><th>What you hear</th><th>Price</th><th>Needs a lid angle sensor</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>LidShutter</td><td>{totalSoundCount} named sounds: {openSoundCount} for opening, {closeSounds.length} for closing</td><td>{formatUsd(regularUsd)} once</td><td>No</td></tr>
+          <tr><td>Lidtone</td><td>Open and close sounds that follow the lid</td><td>Free (pay what you want)</td><td>Yes</td></tr>
+          <tr><td>Crack</td><td>A creak as the lid moves</td><td>Free, open source</td><td>Yes</td></tr>
+          <tr><td>RustyMac</td><td>A rusty door creak as the lid moves</td><td>Free</td><td>Yes</td></tr>
+          <tr><td>TapNoise</td><td>A hinge creak, plus keyboard and click sounds</td><td>$14.99 once</td><td>Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Prices and features are from each app’s own site, as listed in our
+      {' '}<a href="/blog/mac-lid-sound-apps-compared">full comparison of Mac lid sound apps</a>, which covers more apps,
+      Intel support and macOS versions.
     </p>
 
     <h2>Building a shutter from tiny clicks</h2>

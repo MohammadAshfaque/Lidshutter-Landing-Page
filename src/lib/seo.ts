@@ -6,7 +6,7 @@ import { formatUsd, lowestUsd, pricing, site } from '../data/site';
 import { totalSoundCount } from '../data/sounds';
 
 const id = (name: string) => `${site.url}/#${name}`;
-const absolute = (path: string) => new URL(path, site.url).href;
+export const absolute = (path: string) => new URL(path, site.url).href;
 
 export const ogImage = absolute('/og/lidshutter.png');
 
