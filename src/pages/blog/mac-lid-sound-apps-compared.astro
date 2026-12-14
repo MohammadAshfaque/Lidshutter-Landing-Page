@@ -114,6 +114,17 @@ const apps = [
     custom: 'No (not yet)',
   },
   {
+    name: 'FartScrollLid',
+    href: 'https://github.com/iannuttall/fartscroll-lid',
+    price: 'Free, open source',
+    open: 'Fart sounds as the lid moves (pitch follows the angle)',
+    close: 'Same, as the lid moves',
+    sensor: 'Yes',
+    intel: 'Not stated',
+    macos: '11.5',
+    custom: 'Not stated',
+  },
+  {
     name: 'ShutIt',
     href: 'https://subsfan.com/shutit.html',
     price: 'Not stated',
@@ -167,6 +178,10 @@ const faqs = [
     a: `Partly. SlapMyMac ($2.99 once, Apple silicon M1 or later, macOS 14 or later, per its website) mainly plays reactions when you slap your MacBook, and also reacts to lid movement using the lid angle sensor. For one open sound and one close sound on any MacBook, including Intel Macs and models without a lid angle sensor, LidShutter costs ${formatUsd(regularUsd)} once.`,
   },
   {
+    q: 'Is there a free, open-source app that plays a sound when you open your MacBook lid?',
+    a: `Yes, several. Crack plays a lid creak and FartScrollLid plays joke fart sounds whose pitch follows the lid angle (macOS 11.5 or later, built from source or downloaded from its GitHub releases); both need a lid angle sensor. Shut. plays a close sound on Apple silicon MacBooks with macOS 14 or later. On a MacBook without the sensor, such as the M1 MacBook Air or a 13-inch MacBook Pro, LidShutter plays an open and a close sound for ${formatUsd(regularUsd)} once.`,
+  },
+  {
     q: 'Can I use my own sound files?',
     a: 'SoundsMac, ShutIt and Shut. let you load your own files, and Noisy Laptop and Maclap do in their Pro versions. LidShutter does not: it comes with its own original sounds, generated in code.',
   },
@@ -215,7 +230,7 @@ const faqs = [
     <p class="buy"><a class="btn btn-primary" href="/#pricing">Get LidShutter: {formatUsd(regularUsd)} once, any MacBook</a></p>
     <p>
       We make LidShutter, so we have kept its row honest, including what it does not do. Every other fact below comes from
-      each app’s own website, checked on {checked} (RustyMac on December 9 and SlapMyMac on December 10, 2026). Prices and features change, so check the app’s site before you buy.
+      each app’s own website, checked on {checked} (RustyMac on December 9, SlapMyMac on December 10 and FartScrollLid on December 14, 2026). Prices and features change, so check the app’s site before you buy.
     </p>
 
     <div class="table-wrap">
@@ -295,6 +310,11 @@ const faqs = [
       sounds react to lid movement (a creak as you open, an engine shutdown as you close). If you want one clean sound
       every time you open or close the lid, on any MacBook including Intel, LidShutter ({formatUsd(regularUsd)} once) is
       built for that.
+    </p>
+    <p>
+      <a href="https://github.com/iannuttall/fartscroll-lid" rel="noopener">FartScrollLid</a> is a free, open-source joke
+      app: on a MacBook with a lid angle sensor it plays fart sounds whose pitch rises as the lid opens and stops when the
+      lid stops moving. It runs on macOS 11.5 or later and you build it from source or download it from its GitHub releases.
     </p>
 
     <h2>If you want sounds for every system event</h2>

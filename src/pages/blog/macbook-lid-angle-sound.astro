@@ -11,11 +11,11 @@ const { path, headline, summary } = post;
 // Which MacBooks report a lid angle, as app makers list them (Apple publishes no list). Source: the LidAngleSensor
 // project's model list on GitHub (samhenrigold/LidAngleSensor, issue 36).
 const models = [
-  { mac: 'MacBook Air with M2 or later (13- and 15-inch)', sensor: 'Yes', lidshutter: 'Yes, the close sound starts as the lid moves' },
-  { mac: '14- and 16-inch MacBook Pro, 2021 and later (M1 Pro, M1 Max and newer)', sensor: 'Yes', lidshutter: 'Yes, the close sound starts as the lid moves' },
+  { mac: 'MacBook Air with M2, M3 or M4 (13- and 15-inch)', sensor: 'Yes', lidshutter: 'Yes, the close sound starts as the lid moves' },
+  { mac: '14- and 16-inch MacBook Pro, 2021 and later (M1 Pro, M1 Max and newer, through M4 Pro and M4 Max)', sensor: 'Yes', lidshutter: 'Yes, the close sound starts as the lid moves' },
   { mac: '16-inch MacBook Pro, 2019 (Intel)', sensor: 'Yes', lidshutter: 'Yes, the close sound starts as the lid moves' },
   { mac: 'MacBook Air with M1, and earlier Intel MacBook Air', sensor: 'No', lidshutter: 'Yes, from the lid events macOS sends' },
-  { mac: '13-inch MacBook Pro (Intel, M1 or M2), no sensor', sensor: 'No', lidshutter: 'Yes, from the lid events macOS sends' },
+  { mac: '13-inch MacBook Pro (Intel, M1 or M2)', sensor: 'No', lidshutter: 'Yes, from the lid events macOS sends' },
   { mac: 'Other older Intel MacBook Pro', sensor: 'No', lidshutter: 'Yes, from the lid events macOS sends, on macOS 13 or later' },
 ];
 
@@ -37,6 +37,18 @@ const faqs = [
   {
     q: 'Does the M1 MacBook Air have a lid angle sensor?',
     a: `No. App makers report that the M1 MacBook Air and the 13-inch MacBook Pro have no lid angle sensor. LidShutter still plays its open and close sounds on them, using the lid events macOS sends.`,
+  },
+  {
+    q: 'Does the MacBook Air M4 have a lid angle sensor?',
+    a: `Yes, as app makers report it: every MacBook Air with M2 or later, including the M3 and M4 models in 13- and 15-inch sizes, has a lid angle sensor. Apple does not publish a list, so check your model under Apple menu > About This Mac. LidShutter plays an open and a close sound on it, and on MacBook Airs without the sensor, for ${formatUsd(regularUsd)} once.`,
+  },
+  {
+    q: 'Does the MacBook Pro have a lid angle sensor?',
+    a: 'It depends on size and year. App makers report a lid angle sensor in the 14-inch and 16-inch MacBook Pro from 2021 onward (M1 Pro, M1 Max and newer) and in the 2019 16-inch Intel MacBook Pro. The 13-inch MacBook Pro (Intel, M1 or M2) has none. LidShutter plays its open and close sounds on all of them.',
+  },
+  {
+    q: 'Is the MacBook lid sensor the same as the lid angle sensor?',
+    a: 'No. Every MacBook knows when its lid is shut: macOS gets a lid-closed event and puts the Mac to sleep. A lid angle sensor is extra: it reports how far the lid is open, degree by degree, and app makers report it only in newer models. LidShutter uses the lid events on every MacBook and the angle where there is one.',
   },
   {
     q: 'Do I need a lid angle sensor for a lid sound app?',
@@ -83,6 +95,13 @@ const faqs = [
         that angle, so it can see the lid closing and start the close sound before the lid shuts.
       </li>
     </ul>
+
+    <h3>Lid sensor or lid angle sensor?</h3>
+    <p>
+      Every MacBook can tell when its lid is shut: macOS gets a lid-closed event and puts the Mac to sleep. A lid angle
+      sensor is extra. It reports how far the lid is open, degree by degree, and app makers report it only in newer models
+      (see the table below). LidShutter uses the lid events on every MacBook and the angle where there is one.
+    </p>
 
     <h2>Which MacBooks have a lid angle sensor?</h2>
     <p>

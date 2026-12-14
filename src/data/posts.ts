@@ -52,7 +52,7 @@ export const posts = {
     summary:
       'MacBook Air M1: no. Air M2 and later: yes. 13-inch Pro M1/M2: no. 14/16-inch Pro 2021+: yes. Check yours in About This Mac, and what it means for lid sounds.',
     published: '2026-10-07',
-    modified: '2026-12-13',
+    modified: '2026-12-14',
   },
   soundsInCode: {
     path: '/blog/sounds-made-in-code',
@@ -68,7 +68,7 @@ export const posts = {
     summary:
       'Lidtone, LidShutter, SoundsMac, Noisy Laptop, Maclap, TapNoise, Crack, ShutIt and Shut. compared: price, open and close sounds, Intel support and which need a lid angle sensor.',
     published: '2026-12-03',
-    modified: '2026-12-10',
+    modified: '2026-12-14',
   },
 } satisfies Record<string, Post>;
 
