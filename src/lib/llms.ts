@@ -31,6 +31,7 @@ ${facts()}
 ## Pages
 
 - [Home, features and pricing](${link('/')}): what LidShutter does, the sounds, and how to buy it
+- [What is LidShutter?](${link('/about')}): what the app does, price, supported Macs, privacy and who makes it
 - [FAQ](${link('/#faq')}): licenses, offline use, privacy, supported Macs
 - [Changelog](${link('/changelog')}): what is new in each version
 - [Does your MacBook play a sound when you open the lid?](${link('/blog/play-a-sound-when-you-open-your-macbook')}): no, macOS has no lid-open sound; how to add one with a free script or LidShutter

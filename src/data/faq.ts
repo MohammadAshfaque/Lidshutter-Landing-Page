@@ -1,8 +1,14 @@
 // The questions on the page, in one place so the page, the search-engine data and the AI summary files agree.
 
 import { formatUsd, regularUsd, site } from './site';
+import { totalSoundCount } from './sounds';
 
 export const faqs = [
+  {
+    q: 'What is LidShutter?',
+    a: `LidShutter is a Mac menu bar app that plays a sound when you open your MacBook lid and another when you close it. It works on any MacBook with ${site.requirements}, ${site.processors}, with or without a lid angle sensor. It costs ${formatUsd(regularUsd)} once, has ${totalSoundCount} original sounds made in code, and works offline with no account.`,
+    more: [{ label: 'About LidShutter: key facts', href: '/about' }],
+  },
   {
     q: 'How does LidShutter know when I open the lid?',
     a: 'It listens for the lid and sleep/wake events macOS already sends. On MacBooks with a lid angle sensor, it also reads the angle, so the close sound can start while the lid is still moving.',

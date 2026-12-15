@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import Prose from '../components/Prose.astro';
+import { totalSoundCount } from '../data/sounds';
+import { formatUsd, pricing, regularUsd, site } from '../data/site';
+import { breadcrumbs, organization } from '../lib/seo';
+
+const path = '/about';
+const modified = '2026-12-15';
+const price = formatUsd(regularUsd);
+const twoMacs = pricing.packs[0];
+
+const shortAnswer = `LidShutter is a macOS menu bar app that plays a sound when you open your MacBook lid and another when you close it. It works on any MacBook with ${site.requirements}, ${site.processors}, with or without a lid angle sensor. It costs ${price} once, has ${totalSoundCount} original sounds generated in code, and works offline with no account.`;
+
+const facts = [
+  ['What it does', 'Plays an open sound and a close sound when the MacBook lid moves'],
+  ['Price', `${price} once for one Mac (multi-Mac keys from ${formatUsd(twoMacs.usd)} for ${twoMacs.macs} Macs). No subscription`],
+  ['Works on', `Any MacBook, ${site.requirements}, ${site.processors}, with or without a lid angle sensor`],
+  ['Sounds', `${totalSoundCount} original sounds generated in code. Default open: rolling shop shutter. Default close: cheerful pop`],
+  ['Privacy', 'The app has no account, no analytics and no tracking, and works offline after one-time activation'],
+  ['Refunds', 'Full refund within 7 days'],
+  ['Where to get it', 'Direct download from lidshutter.com (notarized; not on the Mac App Store)'],
+];
+
+const guides = [
+  { href: '/blog/play-a-sound-when-you-open-your-macbook', label: 'Does macOS have a lid open sound?' },
+  { href: '/blog/macbook-lid-angle-sound', label: 'Which MacBooks have a lid angle sensor?' },
+  { href: '/blog/mac-lid-sound-apps-compared', label: 'Mac lid sound apps compared' },
+  { href: '/blog/sounds-made-in-code', label: `All ${totalSoundCount} lid sound effects` },
+];
+
+const aboutPage = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  '@id': `${site.url}/about#webpage`,
+  url: `${site.url}/about`,
+  name: 'What is LidShutter?',
+  description: `LidShutter is a ${price} one-time Mac menu bar app that plays a sound when you open or close your MacBook lid, on any MacBook, ${site.processors}.`,
+  isPartOf: { '@id': `${site.url}/#website` },
+  about: { '@id': `${site.url}/#organization` },
+  mainEntity: { '@id': `${site.url}/#app` },
+  dateModified: modified,
+};
+---
+
+<Base
+  title="What Is LidShutter? About the Mac Lid Sound App"
+  description={`LidShutter is a ${price} one-time Mac menu bar app that plays a sound when you open or close your MacBook lid, on any MacBook, ${site.processors}. Key facts and who makes it.`}
+  home={false}
+  schema={[
+    organization,
+    aboutPage,
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'About', path },
+    ]),
+  ]}
+>
+  <Prose eyebrow="About" title="What is LidShutter?">
+    <p><strong>Short answer:</strong> {shortAnswer}</p>
+
+    <h2>Key facts</h2>
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          {facts.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Who makes LidShutter?</h2>
+    <p>
+      LidShutter is built by an indie developer, <a href={site.makerUrl} rel="me">@{site.makerHandle}</a> on X. Support:
+      {' '}<a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>.
+    </p>
+
+    <h2>How is LidShutter different from Lidtone?</h2>
+    <p>
+      Lidtone is free but needs a lid angle sensor and macOS 14. LidShutter is {price} once and works on any MacBook,
+      including the M1 MacBook Air, the 13-inch MacBook Pro and Intel MacBooks. Full comparison:
+      {' '}<a href="/blog/lidshutter-vs-lidtone">LidShutter vs Lidtone</a>.
+    </p>
+
+    <h2>Guides</h2>
+    <ul>
+      {guides.map((g) => <li><a href={g.href}>{g.label}</a></li>)}
+    </ul>
+
+    <p class="buy"><a class="btn btn-primary" href="/#pricing">Get LidShutter: {price} once, any MacBook</a></p>
+  </Prose>
+</Base>
