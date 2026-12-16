@@ -196,6 +196,12 @@ const faqs = [
     organization,
     article(post),
     faqSchema(faqs),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'Best Mac apps for a lid open sound',
+      itemListElement: apps.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.name, url: new URL(a.href, site.url).href })),
+    },
     breadcrumbs([
       { name: 'LidShutter', path: '/' },
       { name: 'Blog', path: '/blog' },
@@ -216,7 +222,7 @@ const faqs = [
       closing on any MacBook they support.
     </p>
     <div class="quick-picks">
-      <p><strong>Quick picks (December 2026)</strong></p>
+      <h2>Best Mac app for a lid open sound, by need (December 2026)</h2>
       <ul>
         <li><strong>Any MacBook, Intel or Apple Silicon, open and close sounds, pay once:</strong> LidShutter ({formatUsd(regularUsd)}).</li>
         <li><strong>Free open and close sounds that follow the lid (needs a lid angle sensor, macOS 14):</strong> Lidtone.</li>
@@ -225,6 +231,8 @@ const faqs = [
         <li><strong>One free sound when you close the lid:</strong> Maclap.</li>
         <li><strong>Sounds for every Mac event, with your own files:</strong> SoundsMac ($5) or Noisy Laptop.</li>
         <li><strong>Any MP3 on close, older macOS (10.15+):</strong> ShutIt.</li>
+        <li><strong>A free joke sound that follows the lid (needs a lid angle sensor):</strong> FartScrollLid.</li>
+        <li><strong>Joke reactions instead of a lid sound:</strong> SlapMyMac.</li>
       </ul>
     </div>
     <p class="buy"><a class="btn btn-primary" href="/#pricing">Get LidShutter: {formatUsd(regularUsd)} once, any MacBook</a></p>
@@ -368,6 +376,7 @@ const faqs = [
     <ul>
       <li><a href="/blog/play-a-sound-when-you-open-your-macbook">How to play a sound when you open your MacBook lid</a></li>
       <li><a href="/blog/macbook-lid-angle-sound">Which MacBooks have a lid angle sensor</a></li>
+      <li><a href="/blog/macbook-lid-angle-sensor-apps">Mac apps that use the lid angle sensor</a></li>
       <li><a href="/blog/sounds-made-in-code">All 22 lid sound effects</a></li>
     </ul>
   </Prose>

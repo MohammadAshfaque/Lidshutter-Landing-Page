@@ -52,7 +52,7 @@ export const posts = {
     summary:
       'MacBook Air M1: no. Air M2 and later: yes. 13-inch Pro M1/M2: no. 14/16-inch Pro 2021+: yes. Check yours in About This Mac, and what it means for lid sounds.',
     published: '2026-10-07',
-    modified: '2026-12-14',
+    modified: '2026-12-16',
   },
   soundsInCode: {
     path: '/blog/sounds-made-in-code',
@@ -68,7 +68,23 @@ export const posts = {
     summary:
       'Lidtone, LidShutter, SoundsMac, Noisy Laptop, Maclap, TapNoise, Crack, ShutIt and Shut. compared: price, open and close sounds, Intel support and which need a lid angle sensor.',
     published: '2026-12-03',
-    modified: '2026-12-14',
+    modified: '2026-12-16',
+  },
+  musicLidClosed: {
+    path: '/blog/keep-music-playing-macbook-lid-closed',
+    headline: 'How to keep music playing when your MacBook lid is closed',
+    summary:
+      'A MacBook sleeps and stops audio when you close the lid. Three ways to keep music playing with the lid shut: clamshell mode, an awake app, or one Terminal command, and how to undo it.',
+    published: '2026-12-16',
+    modified: '2026-12-16',
+  },
+  sensorApps: {
+    path: '/blog/macbook-lid-angle-sensor-apps',
+    headline: 'Mac apps that use the MacBook lid angle sensor',
+    summary:
+      'Mac apps that read the MacBook lid angle sensor: lid sounds, creaks, screen effects and automations. Which Macs have the sensor, and what works without one.',
+    published: '2026-12-16',
+    modified: '2026-12-16',
   },
 } satisfies Record<string, Post>;
 

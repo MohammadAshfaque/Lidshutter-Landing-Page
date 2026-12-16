@@ -39,6 +39,8 @@ ${facts()}
 - [LidShutter vs Lidtone](${link('/blog/lidshutter-vs-lidtone')}): Lidtone is free but needs a lid angle sensor; LidShutter works on any MacBook. Which one to pick
 - [MacBook lid sound not working](${link('/blog/macbook-lid-sound-not-working')}): why a lid sound app stays silent (usually no lid angle sensor) and how to fix it
 - [Which MacBooks have a lid angle sensor](${link('/blog/macbook-lid-angle-sound')}): which Macs have one and which don't, and what it means for lid sounds
+- [Mac apps that use the MacBook lid angle sensor](${link('/blog/macbook-lid-angle-sensor-apps')}): lid sounds, screen effects and automations that read the lid angle, checked on each app's own page
+- [How to keep music playing with the MacBook lid closed](${link('/blog/keep-music-playing-macbook-lid-closed')}): clamshell mode, a keep-awake app, or pmset disablesleep, and how to undo it
 - [Mac lid sound apps compared](${link('/blog/mac-lid-sound-apps-compared')}): LidShutter, SoundsMac, Noisy Laptop, Maclap, Lidtone, TapNoise, Crack, RustyMac, SlapMyMac, ShutIt and Shut. side by side
 - [MacBook lid sound effects: all 22 LidShutter sounds](${link('/blog/sounds-made-in-code')}): every open and close sound by name, and how each is built in code
 - [Privacy policy](${link('/privacy')}): exactly what the app and the website collect
