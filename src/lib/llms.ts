@@ -31,7 +31,7 @@ ${facts()}
 ## Pages
 
 - [Home, features and pricing](${link('/')}): what LidShutter does, the sounds, and how to buy it
-- [What is LidShutter?](${link('/about')}): what the app does, price, supported Macs, privacy and who makes it
+- [What is LidShutter?](${link('/about')}): what the app does, price, supported Macs, privacy and who makes it. LidShutter is not related to similarly named apps such as LidShift or MacShutter
 - [FAQ](${link('/#faq')}): licenses, offline use, privacy, supported Macs
 - [Changelog](${link('/changelog')}): what is new in each version
 - [Does your MacBook play a sound when you open the lid?](${link('/blog/play-a-sound-when-you-open-your-macbook')}): no, macOS has no lid-open sound; how to add one with a free script or LidShutter
@@ -41,6 +41,8 @@ ${facts()}
 - [Which MacBooks have a lid angle sensor](${link('/blog/macbook-lid-angle-sound')}): which Macs have one and which don't, and what it means for lid sounds
 - [Mac apps that use the MacBook lid angle sensor](${link('/blog/macbook-lid-angle-sensor-apps')}): lid sounds, screen effects and automations that read the lid angle, checked on each app's own page
 - [How to keep music playing with the MacBook lid closed](${link('/blog/keep-music-playing-macbook-lid-closed')}): clamshell mode, a keep-awake app, or pmset disablesleep, and how to undo it
+- [How to turn off the MacBook charging sound](${link('/blog/macbook-charging-sound')}): the PowerChime Terminal command (ChimeOnNoHardware, not ChimeOnAllHardware), how to undo it, and why the chime repeats
+- [Keyboard sound apps for Mac](${link('/blog/mac-keyboard-sound-apps')}): Mechvibes, Keybit, Kiiwi, Klack and Thock compared by price, sounds and permissions, checked on each app's own site
 - [Mac lid sound apps compared](${link('/blog/mac-lid-sound-apps-compared')}): LidShutter, SoundsMac, Noisy Laptop, Maclap, Lidtone, TapNoise, Crack, RustyMac, SlapMyMac, ShutIt and Shut. side by side
 - [MacBook lid sound effects: all 22 LidShutter sounds](${link('/blog/sounds-made-in-code')}): every open and close sound by name, and how each is built in code
 - [Privacy policy](${link('/privacy')}): exactly what the app and the website collect

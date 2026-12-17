@@ -1,0 +1,147 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { formatUsd, regularUsd, site } from '../../data/site';
+import { displayDate, posts } from '../../data/posts';
+
+const post = posts.chargingSound;
+const { path, headline, summary } = post;
+
+// The two settings below are named inside macOS's own PowerChime app (/System/Library/CoreServices/PowerChime.app),
+// checked on December 17, 2026: "PowerChime disabled - ChimeOnNoHardware" and "PowerChime enabled by
+// ChimeOnAllHardware". Re-check them before changing the commands.
+const off = 'defaults write com.apple.PowerChime ChimeOnNoHardware -bool true; killall PowerChime';
+const on = 'defaults delete com.apple.PowerChime ChimeOnNoHardware; killall PowerChime';
+
+const faqs = [
+  {
+    q: 'How do I turn off the charging sound on my MacBook?',
+    a: `Open Terminal and run: ${off}. There is no switch for it in System Settings.`,
+  },
+  {
+    q: 'Why didn’t ChimeOnAllHardware false turn off the charging sound?',
+    a: 'Because that setting only turns the chime on for every Mac; setting it to false doesn’t silence anything. The setting that turns the chime off is ChimeOnNoHardware, set to true. Both names are written inside macOS’s own PowerChime app.',
+  },
+  {
+    q: 'Does turning off the charging sound affect charging?',
+    a: 'No. It only stops the chime. The MacBook charges exactly as before, and the battery icon still shows when power is connected.',
+  },
+  {
+    q: 'How do I turn the MacBook charging sound back on?',
+    a: `Run: ${on}. The chime plays again the next time you plug in.`,
+  },
+];
+---
+
+<Base
+  title="MacBook Charging Sound: How to Turn It Off or Back On (2026)"
+  description={summary}
+  home={false}
+  schema={[
+    organization,
+    article(post),
+    faqSchema(faqs),
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: headline, path },
+    ]),
+  ]}
+>
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
+    <p>
+      <strong>Short answer:</strong> macOS has no System Settings switch for the charging sound. Open Terminal and run:
+    </p>
+    <pre><code>{off}</code></pre>
+    <p>To bring the sound back:</p>
+    <pre><code>{on}</code></pre>
+    <p>
+      Many older guides set <code>ChimeOnAllHardware</code> to false instead. That doesn’t work: macOS’s PowerChime app
+      uses <code>ChimeOnAllHardware</code> only to turn the chime <em>on</em>, and <code>ChimeOnNoHardware</code> set to
+      true is the setting that turns it off.
+    </p>
+
+    <h2>Why does my MacBook make a sound when I plug it in?</h2>
+    <p>
+      A small background app in macOS called PowerChime plays it, so you know power is connected. It plays for MagSafe
+      and USB-C chargers alike.
+    </p>
+
+    <h2>How to turn off the MacBook charging sound</h2>
+    <ol>
+      <li>Open Terminal (Applications &gt; Utilities).</li>
+      <li>Paste the first command above and press Return.</li>
+      <li>Unplug and plug in the charger: it connects without the chime.</li>
+    </ol>
+    <p>
+      The <code>defaults write</code> part saves the setting; <code>killall PowerChime</code> restarts the PowerChime app
+      so it reads the new setting right away. macOS starts it again by itself.
+    </p>
+
+    <h2>Why the old ChimeOnAllHardware fix stopped working</h2>
+    <p>
+      PowerChime reads two settings. <code>ChimeOnNoHardware</code> set to true turns the chime off.
+      {' '}<code>ChimeOnAllHardware</code> turns it on for every Mac, including models that don’t chime by default.
+      Setting <code>ChimeOnAllHardware</code> to false only removes that “on for everything” override, so on a MacBook
+      that chimes by default nothing changes. We read both names inside the PowerChime app itself on
+      {' '}{displayDate(post.modified)}.
+    </p>
+
+    <h2>How to turn the charging sound back on</h2>
+    <p>Run the second command above. It removes the setting, and the chime plays again the next time you plug in.</p>
+
+    <h2>Why does my MacBook charging sound keep repeating?</h2>
+    <p>
+      The chime plays every time macOS sees power connect, so a repeating chime usually means the connection is dropping
+      in and out. Try another cable, another port and the charger’s own plug, and look for lint in the port. If it keeps
+      happening with a known-good charger, ask Apple or a repair shop to check the port. Turning the chime off silences it
+      but doesn’t fix a loose connection.
+    </p>
+
+    <h2>Can you change the MacBook charging sound?</h2>
+    <p>
+      The sound lives inside a protected system app, so replacing it isn’t recommended. If you want your own sounds for
+      other Mac moments, apps can add them: <a href="/">LidShutter</a> plays a sound when you open your MacBook lid and
+      another when you close it, on any MacBook with {site.requirements}, for {formatUsd(regularUsd)} once.
+    </p>
+
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p>
+      Spotted a mistake? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will correct it.
+    </p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/blog/play-a-sound-when-you-open-your-macbook">Does macOS have a lid open sound?</a></li>
+      <li><a href="/blog/keep-music-playing-macbook-lid-closed">Keep music playing with the lid closed</a></li>
+      <li><a href="/blog/macbook-lid-angle-sound">Which MacBooks have a lid angle sensor</a></li>
+    </ul>
+  </Prose>
+</Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  :global(.body pre) {
+    overflow-x: auto;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.06);
+    font-size: 14px;
+    white-space: pre-wrap;
+  }
+</style>

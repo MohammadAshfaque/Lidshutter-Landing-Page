@@ -50,9 +50,9 @@ export const posts = {
     path: '/blog/macbook-lid-angle-sound',
     headline: 'Which MacBooks have a lid angle sensor, and what it means for lid sounds',
     summary:
-      'MacBook Air M1: no. Air M2 and later: yes. 13-inch Pro M1/M2: no. 14/16-inch Pro 2021+: yes. Check yours in About This Mac, and what it means for lid sounds.',
+      'MacBook Air M1: no. Air M2, M3, M4: yes. 14/16-inch Pro 2021+: yes. 13-inch Pro M1/M2: no. Check and test yours in a minute, and what it means for lid sounds.',
     published: '2026-10-07',
-    modified: '2026-12-16',
+    modified: '2026-12-17',
   },
   soundsInCode: {
     path: '/blog/sounds-made-in-code',
@@ -85,6 +85,22 @@ export const posts = {
       'Mac apps that read the MacBook lid angle sensor: lid sounds, creaks, screen effects and automations. Which Macs have the sensor, and what works without one.',
     published: '2026-12-16',
     modified: '2026-12-16',
+  },
+  chargingSound: {
+    path: '/blog/macbook-charging-sound',
+    headline: 'How to turn off (or turn back on) the MacBook charging sound',
+    summary:
+      'The chime your MacBook plays when you plug in the charger comes from PowerChime. One Terminal command turns it off (many guides use the wrong setting), how to undo it, and why it repeats.',
+    published: '2026-12-17',
+    modified: '2026-12-17',
+  },
+  keyboardApps: {
+    path: '/blog/mac-keyboard-sound-apps',
+    headline: 'Keyboard sound apps for Mac: make your MacBook sound like a mechanical keyboard',
+    summary:
+      'Make your MacBook keyboard sound like a mechanical keyboard. Free and paid typing sound apps for Mac compared: sound packs, permissions, price and privacy.',
+    published: '2026-12-17',
+    modified: '2026-12-17',
   },
 } satisfies Record<string, Post>;
 

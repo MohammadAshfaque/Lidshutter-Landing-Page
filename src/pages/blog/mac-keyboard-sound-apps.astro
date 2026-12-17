@@ -1,0 +1,146 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { formatUsd, regularUsd, site } from '../../data/site';
+import { displayDate, posts } from '../../data/posts';
+
+const post = posts.keyboardApps;
+const { path, headline, summary } = post;
+
+// Every fact about these apps comes from each app's own site, read on the date below. Where a site doesn't say
+// something (price, permission), the table says so instead of guessing. Re-check before changing anything here.
+const checked = 'December 17, 2026';
+
+const apps = [
+  { name: 'Mechvibes', href: 'https://mechvibes.com/', price: 'Free', platforms: 'Mac, Windows and Linux', packs: 'Large community library of sound packs, plus rain and campfire ambience', permission: 'Not stated on its site' },
+  { name: 'Keybit', href: 'https://trykeybit.com/', price: '$4.99 once', platforms: 'macOS 14 or later', packs: 'Four sound palettes', permission: 'Input Monitoring' },
+  { name: 'Kiiwi', href: 'https://kiiwi.app/', price: '$6.99', platforms: 'macOS 14 or later', packs: '30+ mechanical keyboard sounds, plus mouse click and scroll sounds', permission: 'Accessibility' },
+  { name: 'Klack', href: 'https://tryklack.com/', price: 'Paid, on the Mac App Store', platforms: 'Mac', packs: 'Switches such as Cherry MX, Gateron and NovelKeys Cream', permission: 'Not stated on its site' },
+  { name: 'Thock', href: 'https://thock.pro/', price: 'On the Mac App Store', platforms: 'Mac', packs: 'Cherry MX and Gateron switch packs', permission: 'Not stated on its site' },
+];
+
+const shortAnswer =
+  'macOS can’t make typing sounds on its own. A keyboard sound app plays a mechanical click for every key you press, on a MacBook’s built-in keyboard too. Mechvibes is the free pick; Keybit, Kiiwi, Klack and Thock are paid Mac apps. Apps like these need permission to see your keypresses, usually Input Monitoring or Accessibility.';
+
+const faqs = [
+  { q: 'Is there a free keyboard sound app for Mac?', a: 'Yes. Mechvibes is free and runs on Mac, Windows and Linux.' },
+  {
+    q: 'Is a keyboard sound app safe?',
+    a: 'It needs permission to see each keypress, so install one only from its own site or the Mac App Store. Kiiwi says it never records what you type and goes silent in password fields; check each app’s privacy page before you allow it.',
+  },
+  { q: 'Do keyboard sound apps work on a MacBook Air?', a: 'Yes. They play sounds for the built-in keyboard on any MacBook that runs the app’s macOS version, such as macOS 14 or later for Keybit and Kiiwi.' },
+  { q: 'How do I turn typing sounds off quickly?', a: 'Use the app’s menu bar icon to pause or quit it. Keybit, for example, lets you pause from its menu bar icon.' },
+];
+
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Keyboard sound apps for Mac',
+  itemListElement: apps.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.name, url: a.href })),
+};
+---
+
+<Base
+  title="Keyboard Sound Apps for Mac (2026): Mechanical Typing Sounds Compared"
+  description={summary}
+  home={false}
+  schema={[
+    organization,
+    article(post),
+    faqSchema(faqs),
+    itemList,
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: headline, path },
+    ]),
+  ]}
+>
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
+    <p><strong>Short answer:</strong> {shortAnswer}</p>
+    <p>
+      We make <a href="/">LidShutter</a>, a lid sound app, not a keyboard sound app, so none of these competes with us.
+      Every fact below comes from each app’s own site, checked on {checked}.
+    </p>
+
+    <h2>Best keyboard sound apps for Mac, by need (December 2026)</h2>
+    <ul>
+      <li><strong>Free, also on Windows and Linux:</strong> Mechvibes.</li>
+      <li><strong>Simple menu bar app, one-time price:</strong> Keybit ($4.99 once).</li>
+      <li><strong>Lots of switches, plus mouse sounds:</strong> Kiiwi ($6.99).</li>
+      <li><strong>From the Mac App Store:</strong> Klack or Thock.</li>
+    </ul>
+
+    <h2>Side by side</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>App</th><th>Price</th><th>Runs on</th><th>Sounds</th><th>Permission it asks for</th></tr>
+        </thead>
+        <tbody>
+          {apps.map((a) => <tr><td><a href={a.href} rel="noopener">{a.name}</a></td><td>{a.price}</td><td>{a.platforms}</td><td>{a.packs}</td><td>{a.permission}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <p>Prices and features change, so check the app’s site before you buy.</p>
+
+    <h2>Is a keyboard sound app safe? What Input Monitoring means</h2>
+    <p>
+      To play a click for each key, the app has to know when you press one. macOS asks you to allow that under System
+      Settings &gt; Privacy &amp; Security, as Input Monitoring (Keybit) or Accessibility (Kiiwi). That access could in
+      principle see what you type, so install from the app’s own site or the Mac App Store, read its privacy page, and
+      remove the permission if you stop using it. Kiiwi, for example, says it never records what you type and goes
+      silent in password fields.
+    </p>
+
+    <h2>Do typing sounds add lag or drain battery?</h2>
+    <p>
+      These apps play a short sample per key, which is light work for a Mac. Kiiwi lists 2 ms before the sound. If you
+      notice a delay, try another sound pack or a lower volume, or pause the app.
+    </p>
+
+    <h2>How to make your MacBook keyboard sound mechanical for free</h2>
+    <ol>
+      <li>Download Mechvibes from <a href="https://mechvibes.com/" rel="noopener">mechvibes.com</a>.</li>
+      <li>Open it and allow the keyboard permission macOS asks for.</li>
+      <li>Pick a sound pack and type in any app.</li>
+    </ol>
+
+    <h2>Want a sound when you open the lid too?</h2>
+    <p>
+      LidShutter plays a sound when you open your MacBook lid and another when you close it, for {formatUsd(regularUsd)}
+      {' '}once. It doesn’t need to see your keypresses: it only listens for the lid. See
+      {' '}<a href="/blog/mac-lid-sound-apps-compared">lid sound apps compared</a>.
+    </p>
+
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p>
+      Know an app we missed, or spotted a mistake? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>.
+    </p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/blog/mac-lid-sound-apps-compared">Mac lid sound apps compared</a></li>
+      <li><a href="/blog/macbook-lid-angle-sensor-apps">Mac apps that use the lid angle sensor</a></li>
+    </ul>
+  </Prose>
+</Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+</style>

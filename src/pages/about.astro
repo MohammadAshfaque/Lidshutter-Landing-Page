@@ -3,10 +3,10 @@ import Base from '../layouts/Base.astro';
 import Prose from '../components/Prose.astro';
 import { totalSoundCount } from '../data/sounds';
 import { formatUsd, pricing, regularUsd, site } from '../data/site';
-import { breadcrumbs, organization } from '../lib/seo';
+import { breadcrumbs, faqSchema, organization } from '../lib/seo';
 
 const path = '/about';
-const modified = '2026-12-15';
+const modified = '2026-12-17';
 const price = formatUsd(regularUsd);
 const twoMacs = pricing.packs[0];
 
@@ -29,6 +29,11 @@ const guides = [
   { href: '/blog/sounds-made-in-code', label: `All ${totalSoundCount} lid sound effects` },
 ];
 
+const disambiguation = {
+  q: 'Is LidShutter the same as LidShift or MacShutter?',
+  a: `No. LidShutter (lidshutter.com) is its own Mac menu bar app, made by ${site.makerName} (@${site.makerHandle}), that plays a sound when you open or close your MacBook lid. It costs ${price} once and works on any MacBook, ${site.processors}. It is not related to apps with similar names.`,
+};
+
 const aboutPage = {
   '@context': 'https://schema.org',
   '@type': 'AboutPage',
@@ -50,6 +55,7 @@ const aboutPage = {
   schema={[
     organization,
     aboutPage,
+    faqSchema([disambiguation]),
     breadcrumbs([
       { name: 'LidShutter', path: '/' },
       { name: 'About', path },
@@ -58,6 +64,9 @@ const aboutPage = {
 >
   <Prose eyebrow="About" title="What is LidShutter?">
     <p><strong>Short answer:</strong> {shortAnswer}</p>
+
+    <h3>{disambiguation.q}</h3>
+    <p>{disambiguation.a}</p>
 
     <h2>Key facts</h2>
     <div class="table-wrap">

@@ -54,11 +54,19 @@ const faqs = [
     q: 'Do I need a lid angle sensor for a lid sound app?',
     a: `Only for apps whose sound follows the lid as it moves, such as Crack or TapNoise. LidShutter works on any MacBook running ${site.requirements}, ${site.processors}; with a sensor, its close sound can start before the lid shuts.`,
   },
+  {
+    q: 'How do I test my MacBook lid angle sensor?',
+    a: 'Open an app that reads the sensor live, such as the free open-source LidAngleSensor app on GitHub, and tilt the screen slowly. A working sensor reports a smooth angle as the lid moves; a frozen or jumping reading, or no sensor found on a model that has one, points to a sensor or cable fault.',
+  },
+  {
+    q: 'Does the MacBook lid angle sensor need calibration after a screen replacement?',
+    a: 'It can. If the angle reading or sleep on lid close went wrong after a display or hinge repair, take it back to the shop that did the repair; calibration is a repair-shop job, not a setting you can change. Lid sound apps like LidShutter that use lid open and close events keep working either way.',
+  },
 ];
 ---
 
 <Base
-  title="Which MacBooks Have a Lid Angle Sensor? M1, M2, M3, M4 Models"
+  title="Does My MacBook Have a Lid Angle Sensor? Air M2, M4 and Pro Checked"
   description={summary}
   home={false}
   schema={[
@@ -145,6 +153,22 @@ const faqs = [
     <p>
       {m1Pro.a} If a sensor app is silent on your Mac, see
       {' '}<a href="/blog/macbook-lid-sound-not-working">why a lid sound app stays silent</a>.
+    </p>
+
+    <h2>How to test your MacBook lid angle sensor (and when it needs calibration)</h2>
+    <p>
+      <strong>Short answer:</strong> open an app that reads the sensor live, such as the free open-source
+      {' '}<a href="https://github.com/samhenrigold/LidAngleSensor" rel="noopener">LidAngleSensor</a> app on GitHub, and
+      tilt the screen slowly. A working sensor reports a smooth angle as the lid moves. If the reading freezes or jumps, or
+      the app finds no sensor on a model that should have one, the sensor or its cable may be at fault.
+    </p>
+    <p>
+      Calibration is a repair-shop job, not a setting. If the reading or sleep on lid close went wrong after a display or
+      hinge repair, go back to the shop that did it.
+    </p>
+    <p>
+      LidShutter does not need a working lid angle sensor. It listens for the lid open and close events every MacBook
+      sends, so it still plays your sounds on a Mac whose sensor is missing or faulty.
     </p>
 
     <h2>What this means for you</h2>
