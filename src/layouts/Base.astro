@@ -1,6 +1,7 @@
 ---
 import '@fontsource-variable/inter';
 import '../styles/global.css';
+import MoreApps from '../components/MoreApps.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
@@ -94,6 +95,7 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
   </head>
   <body>
     <a href="#main" class="skip">Skip to content</a>
+    <MoreApps />
     <Nav home={home} />
     <main id="main">
       <slot />

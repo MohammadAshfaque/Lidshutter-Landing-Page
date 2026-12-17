@@ -1,0 +1,97 @@
+---
+// A slim strip above the nav: our other Mac app. It scrolls away with the page; the nav stays.
+const herdbell = 'https://herdbell.com/?ref=lidshutter';
+---
+
+<aside class="more-apps" aria-label="More apps from us">
+  <a href={herdbell} target="_blank" rel="noopener" data-ml-goal="herdbell_click">
+    <span class="label">More from us</span>
+    <img src="/icons/herdbell.png" width="20" height="20" alt="" loading="eager" decoding="async" />
+    <span class="text"><b>Herdbell</b><span class="tagline"> · the bell for your AI coding agents</span></span>
+    <span class="go">Try it <span aria-hidden="true">→</span></span>
+  </a>
+</aside>
+
+<style>
+  .more-apps {
+    position: relative;
+    z-index: 51;
+    display: flex;
+    justify-content: center;
+    padding: 0 var(--gutter);
+    /* Herdbell's own cream, so the strip reads as "another app", not LidShutter */
+    background: #efe9da;
+    border-bottom: 1px solid rgb(0 0 0 / 0.06);
+  }
+
+  .more-apps a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    height: 38px;
+    font-size: 13px;
+    color: #3a372f;
+  }
+
+  .label {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #6b6450;
+    background: rgb(0 0 0 / 0.06);
+    white-space: nowrap;
+  }
+
+  .more-apps img {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    transition: transform 0.4s var(--spring);
+  }
+
+  .text {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .text b {
+    font-weight: 650;
+    color: #1d1d1f;
+  }
+
+  .go {
+    flex: none;
+    font-weight: 600;
+    color: #1d1d1f;
+    white-space: nowrap;
+  }
+
+  .go span {
+    display: inline-block;
+    transition: transform 0.3s var(--spring);
+  }
+
+  .more-apps a:hover img {
+    transform: rotate(-12deg) scale(1.1);
+  }
+
+  .more-apps a:hover .go span {
+    transform: translateX(3px);
+  }
+
+  .more-apps a:hover .text b {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 560px) {
+    .tagline {
+      display: none;
+    }
+  }
+</style>
