@@ -1,0 +1,132 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { formatUsd, regularUsd, site } from '../../data/site';
+import { totalSoundCount } from '../../data/sounds';
+import { displayDate, posts } from '../../data/posts';
+
+const post = posts.alertSounds;
+const { path, headline, summary } = post;
+
+// The afconvert command was run on macOS on December 18, 2026 (WAV to AIFF, 16-bit big-endian), and macOS's own alert
+// sounds in /System/Library/Sounds are .aiff files. Re-check before changing the command.
+const convert = 'mkdir -p ~/Library/Sounds && afconvert -f AIFF -d BEI16 input.mp3 ~/Library/Sounds/custom.aiff';
+
+const faqs = [
+  {
+    q: 'Why is my custom alert sound not showing up on Mac?',
+    a: 'Usually because it isn’t in your Sounds folder (~/Library/Sounds) or isn’t in a format macOS lists. Convert it to AIFF, the format macOS’s own alert sounds use, with: afconvert -f AIFF -d BEI16 input.mp3 ~/Library/Sounds/custom.aiff. Then quit and reopen System Settings > Sound.',
+  },
+  {
+    q: 'Can you set a different notification sound for each app on Mac?',
+    a: 'macOS has one Alert sound for the system. Some apps have their own sound setting: Mail lets you pick a new-message sound and Messages a message-received sound in each app’s Settings.',
+  },
+  {
+    q: 'Can macOS play a custom sound when you open or close the MacBook lid?',
+    a: `No. macOS has no lid open or close sound setting. LidShutter (${formatUsd(regularUsd)} once) adds ${totalSoundCount} lid sounds on any Intel or Apple silicon MacBook.`,
+  },
+];
+---
+
+<Base
+  title="How to Add Custom Alert & Notification Sounds on Mac (2026)"
+  description={summary}
+  home={false}
+  schema={[
+    organization,
+    article(post),
+    faqSchema(faqs),
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: headline, path },
+    ]),
+  ]}
+>
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
+    <p>
+      <strong>Short answer:</strong> convert your clip to AIFF with macOS’s built-in <code>afconvert</code> command (no
+      converter app needed), save it in <code>~/Library/Sounds</code>, and pick it in System Settings &gt; Sound &gt; Alert
+      sound. One line in Terminal does the first two steps:
+    </p>
+    <pre><code>{convert}</code></pre>
+
+    <h2>Why your MP3 or WAV doesn’t show up in System Settings</h2>
+    <p>
+      System Settings lists the sounds that come with macOS plus the ones in your own Sounds folder,
+      {' '}<code>~/Library/Sounds</code>. macOS’s own alert sounds are AIFF files, so AIFF is the safe format: a file
+      dropped in the wrong folder, or in a format the list skips, won’t appear.
+    </p>
+
+    <h2>Step 1: Convert any clip to AIFF with one Terminal command</h2>
+    <ol>
+      <li>Open Terminal (Applications &gt; Utilities).</li>
+      <li>Type <code>cd</code> and a space, drag the folder with your clip into the window, and press Return.</li>
+      <li>
+        Run the command above, with your file’s name in place of <code>input.mp3</code>. It works for MP3, WAV and M4A,
+        and you can rename <code>custom.aiff</code> to whatever you want to see in the list.
+      </li>
+    </ol>
+    <p>Keep alert sounds short: a second or two is plenty.</p>
+
+    <h2>Step 2: Select your custom sound</h2>
+    <p>
+      Quit System Settings if it’s open, reopen it, go to Sound, and choose your sound under Alert sound. If it isn’t
+      listed, check the file is in <code>~/Library/Sounds</code> (in Finder, Go &gt; Go to Folder and paste the path).
+    </p>
+
+    <h2>Per-app notification sounds</h2>
+    <p>
+      The Alert sound is system-wide. Some apps have their own sound setting: in Mail, Settings &gt; General &gt; New
+      messages sound; in Messages, Settings &gt; General &gt; Message received sound. Other apps may have one in their own
+      settings; check there.
+    </p>
+
+    <h2>The one Mac sound macOS won’t let you set: lid open and close</h2>
+    <p>
+      macOS has no sound for opening or closing the MacBook lid, and no setting to add one. <a href="/">LidShutter</a>
+      {' '}adds it: {totalSoundCount} sounds made in code, one when you open the lid and one when you close it, on any
+      MacBook with {site.requirements}, for {formatUsd(regularUsd)} once.
+    </p>
+
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p>
+      Spotted a mistake? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will correct it.
+    </p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/blog/macbook-charging-sound">Turn off the MacBook charging sound</a></li>
+      <li><a href="/blog/mac-keyboard-sound-apps">Keyboard sound apps for Mac</a></li>
+      <li><a href="/blog/sounds-made-in-code">All {totalSoundCount} lid sound effects</a></li>
+      <li><a href="/">LidShutter: a sound when you open or close the lid</a></li>
+    </ul>
+  </Prose>
+</Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  :global(.body pre) {
+    overflow-x: auto;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.06);
+    font-size: 14px;
+    white-space: pre-wrap;
+  }
+</style>

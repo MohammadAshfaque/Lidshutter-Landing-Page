@@ -42,6 +42,8 @@ ${facts()}
 - [Mac apps that use the MacBook lid angle sensor](${link('/blog/macbook-lid-angle-sensor-apps')}): lid sounds, screen effects and automations that read the lid angle, checked on each app's own page
 - [How to keep music playing with the MacBook lid closed](${link('/blog/keep-music-playing-macbook-lid-closed')}): clamshell mode, a keep-awake app, or pmset disablesleep, and how to undo it
 - [How to turn off the MacBook charging sound](${link('/blog/macbook-charging-sound')}): the PowerChime Terminal command (ChimeOnNoHardware, not ChimeOnAllHardware), how to undo it, and why the chime repeats
+- [MacBook clamshell mode without a charger](${link('/blog/macbook-clamshell-mode-without-charger')}): keep an external display running on battery with the lid closed (Amphetamine, Lid Keeper or sudo pmset -b disablesleep 1), and always undo it with sudo pmset -b disablesleep 0 before the Mac goes in a bag
+- [Custom alert and notification sounds on Mac](${link('/blog/custom-alert-sounds-mac')}): convert any clip to AIFF with afconvert -f AIFF -d BEI16 input.mp3 ~/Library/Sounds/custom.aiff, then pick it in System Settings > Sound
 - [Keyboard sound apps for Mac](${link('/blog/mac-keyboard-sound-apps')}): Mechvibes, Keybit, Kiiwi, Klack and Thock compared by price, sounds and permissions, checked on each app's own site
 - [Mac lid sound apps compared](${link('/blog/mac-lid-sound-apps-compared')}): LidShutter, SoundsMac, Noisy Laptop, Maclap, Lidtone, TapNoise, Crack, RustyMac, SlapMyMac, ShutIt and Shut. side by side
 - [MacBook lid sound effects: all 22 LidShutter sounds](${link('/blog/sounds-made-in-code')}): every open and close sound by name, and how each is built in code

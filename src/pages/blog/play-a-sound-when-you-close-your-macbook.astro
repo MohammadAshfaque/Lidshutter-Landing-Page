@@ -34,7 +34,7 @@ const faqs = [
 ---
 
 <Base
-  title="Play a Sound When You Close Your MacBook Lid (Intel & Apple Silicon)"
+  title="Play a Sound When You Close Your MacBook Lid (2026 Guide)"
   description={summary}
   home={false}
   schema={[
@@ -50,9 +50,10 @@ const faqs = [
 >
   <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
     <p>
-      <strong>Short answer:</strong> macOS plays no sound when you close your MacBook lid, and has no setting for one. To
-      hear a goodbye sound, use a small app: <a href="/">LidShutter</a> plays one on any MacBook with {site.requirements},
-      {' '}{site.processors}, for {formatUsd(regularUsd)} once, and Maclap’s free version plays a close sound too.
+      <strong>Short answer:</strong> macOS has no built-in setting to play a sound when you close your MacBook lid.
+      Because the Mac starts sleeping as the lid shuts, you need a small menu bar app that plays audio on lid close or
+      lid-angle movement. <a href="/">LidShutter</a> ({formatUsd(regularUsd)} once) plays a clean close sound on any
+      MacBook, {site.processors}, with or without a lid angle sensor. Maclap’s free version plays a close sound too.
     </p>
     <p class="buy"><a class="btn btn-primary" href="/#pricing">Get LidShutter: {formatUsd(regularUsd)} once, any MacBook</a></p>
 
@@ -136,6 +137,7 @@ const faqs = [
       <li><a href="/blog/mac-lid-sound-apps-compared">Mac lid sound apps compared</a></li>
       <li><a href="/blog/macbook-lid-angle-sound">Which MacBooks have a lid angle sensor</a></li>
       <li><a href="/blog/sounds-made-in-code">All 22 lid sound effects</a></li>
+      <li><a href="/blog/macbook-clamshell-mode-without-charger">Use clamshell mode without a charger</a></li>
     </ul>
   </Prose>
 </Base>

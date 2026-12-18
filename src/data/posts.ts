@@ -34,9 +34,9 @@ export const posts = {
     path: '/blog/play-a-sound-when-you-close-your-macbook',
     headline: 'How to play a sound when you close your MacBook lid',
     summary:
-      `macOS plays no sound when you close the lid. The apps that add one on Intel and Apple Silicon MacBooks, with or without a lid angle sensor, including LidShutter at ${formatUsd(regularUsd)} once.`,
+      `macOS plays no sound when you close your MacBook lid. Compare the Mac apps that add a close sound on Apple Silicon and Intel, including LidShutter (${formatUsd(regularUsd)}).`,
     published: '2026-12-05',
-    modified: '2026-12-07',
+    modified: '2026-12-18',
   },
   notWorking: {
     path: '/blog/macbook-lid-sound-not-working',
@@ -101,6 +101,22 @@ export const posts = {
       'Make your MacBook keyboard sound like a mechanical keyboard. Free and paid typing sound apps for Mac compared: sound packs, permissions, price and privacy.',
     published: '2026-12-17',
     modified: '2026-12-17',
+  },
+  clamshellBattery: {
+    path: '/blog/macbook-clamshell-mode-without-charger',
+    headline: 'How to use MacBook clamshell mode without a charger',
+    summary:
+      'macOS sleeps when you close the lid on battery. Use clamshell mode without a charger via Amphetamine or pmset, plus how to revert safely before traveling.',
+    published: '2026-12-18',
+    modified: '2026-12-18',
+  },
+  alertSounds: {
+    path: '/blog/custom-alert-sounds-mac',
+    headline: 'How to add custom alert and notification sounds on Mac',
+    summary:
+      'Want your own alert sound on Mac? Convert any clip to AIFF with one built-in Terminal command, drop it in ~/Library/Sounds, and pick it in System Settings.',
+    published: '2026-12-18',
+    modified: '2026-12-18',
   },
 } satisfies Record<string, Post>;
 

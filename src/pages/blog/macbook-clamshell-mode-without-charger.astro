@@ -1,0 +1,145 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { formatUsd, regularUsd, site } from '../../data/site';
+import { displayDate, posts } from '../../data/posts';
+
+const post = posts.clamshellBattery;
+const { path, headline, summary } = post;
+
+// Amphetamine facts come from its own Mac App Store listing (free, macOS 10.13 or later, Closed-Display Mode, Power
+// Protect as a separate download for Apple silicon laptops); Amphetamine Enhancer facts from its own GitHub page
+// (github.com/x74353/Amphetamine-Enhancer); Lid Keeper facts from lidkeeper.com. All read on December 18, 2026.
+// disablesleep is not in the pmset manual page (checked on macOS on December 18, 2026), so the page says so.
+const on = 'sudo pmset -b disablesleep 1';
+const off = 'sudo pmset -b disablesleep 0';
+
+const faqs = [
+  {
+    q: 'Can you use MacBook clamshell mode without a charger?',
+    a: `Not with macOS’s own clamshell mode, which expects the power adapter to be connected. On battery you can keep the Mac awake with the lid closed using a keep-awake app with a closed-lid mode, such as Amphetamine or Lid Keeper, or the Terminal command ${on}. Undo it with ${off}.`,
+  },
+  {
+    q: 'Is sudo pmset -b disablesleep 1 safe on a MacBook?',
+    a: `It is fine on a desk with airflow, but never put your MacBook in a bag while it is set: the Mac will not sleep when you close the lid, so it can get hot and drain the battery. Run ${off} before you pack it.`,
+  },
+  {
+    q: 'Does clamshell mode without a charger work on Apple silicon MacBooks?',
+    a: 'Apps and the pmset setting can keep an Apple silicon MacBook awake with the lid closed. Amphetamine says its Closed-Display Mode on Apple silicon laptops works best with Power Protect, a separate download it offers. Test it at your desk before you rely on it.',
+  },
+];
+---
+
+<Base
+  title="MacBook Clamshell Mode Without Charger (2026): 2 Safe Ways"
+  description={summary}
+  home={false}
+  schema={[
+    organization,
+    article(post),
+    faqSchema(faqs),
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: headline, path },
+    ]),
+  ]}
+>
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
+    <p>
+      <strong>Short answer:</strong> macOS’s built-in clamshell mode needs the power adapter connected. To keep an external
+      display running on battery with the lid closed, use a keep-awake app with a closed-lid mode, such as Amphetamine
+      (free), or run this in Terminal:
+    </p>
+    <pre><code>{on}</code></pre>
+    <p>And always run this before your MacBook goes in a bag:</p>
+    <pre><code>{off}</code></pre>
+
+    <h2>Why macOS wants a charger for clamshell mode</h2>
+    <p>
+      Clamshell mode is Apple’s way to use a closed MacBook with an external display: connect the power adapter, the
+      display, and a keyboard or mouse, then close the lid. On battery, closing the lid puts the Mac to sleep instead, so
+      the external display goes dark.
+    </p>
+
+    <h2>Method 1: A free menu bar app (Amphetamine)</h2>
+    <p>
+      <a href="https://apps.apple.com/us/app/amphetamine/id937984704?mt=12" rel="noopener">Amphetamine</a> is a free
+      keep-awake app on the Mac App Store (macOS 10.13 or later) with a Closed-Display Mode. On Apple silicon laptops its
+      developer offers Power Protect, a separate download, to keep closed-display sessions steady when the power source
+      changes. The free
+      {' '}<a href="https://github.com/x74353/Amphetamine-Enhancer" rel="noopener">Amphetamine Enhancer</a> adds a
+      fail-safe for Closed-Display Mode.
+    </p>
+    <p>
+      Another option is <a href="https://lidkeeper.com/" rel="noopener">Lid Keeper</a> ($2.99 once, macOS 15 or later),
+      which keeps the Mac awake with the lid closed on battery or power and lets it sleep again if it runs hot.
+    </p>
+
+    <h2>Method 2: One Terminal command (pmset)</h2>
+    <p>
+      <code>{on}</code> stops the Mac sleeping while it runs on battery (<code>-b</code> means battery only), so you can
+      close the lid and keep using the external display. It asks for your password. The <code>disablesleep</code> setting
+      isn’t in the pmset manual page, so treat it as unofficial: it works today, but Apple doesn’t document it.
+    </p>
+
+    <h2>How to undo it, and why it matters in a bag</h2>
+    <p>
+      Run <code>{off}</code>. While sleep is off, the MacBook stays fully awake with the lid closed. In a backpack it has no
+      airflow, so it can get hot and run the battery flat. Make undoing it part of unplugging your display.
+    </p>
+
+    <h2>Battery and heat tips</h2>
+    <ul>
+      <li>Keep the closed MacBook on a hard surface or a vertical stand, not on a sofa or bed.</li>
+      <li>Lower the external display’s brightness and quit apps you aren’t using to make the battery last.</li>
+      <li>Watch the battery level: with sleep off, the Mac won’t sleep to save it.</li>
+    </ul>
+
+    <h2>Hear when the lid opens and closes</h2>
+    <p>
+      When you switch in and out of clamshell mode, a sound tells you the lid really moved. <a href="/">LidShutter</a>
+      {' '}plays one sound when you open your MacBook lid and another when you close it, on any MacBook with
+      {' '}{site.requirements}, for {formatUsd(regularUsd)} once.
+    </p>
+
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p>
+      Spotted a mistake? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will correct it.
+    </p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/blog/keep-music-playing-macbook-lid-closed">Keep music playing with the lid closed</a></li>
+      <li><a href="/blog/play-a-sound-when-you-close-your-macbook">Play a sound when you close your MacBook lid</a></li>
+      <li><a href="/">LidShutter: a sound when you open or close the lid</a></li>
+    </ul>
+  </Prose>
+</Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  :global(.body pre) {
+    overflow-x: auto;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.06);
+    font-size: 14px;
+    white-space: pre-wrap;
+  }
+</style>
