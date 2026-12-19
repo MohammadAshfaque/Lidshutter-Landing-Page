@@ -1,0 +1,145 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { formatUsd, regularUsd, site } from '../../data/site';
+import { displayDate, posts } from '../../data/posts';
+
+const post = posts.lidCloseSettings;
+const { path, headline, summary } = post;
+
+// BootPreference commands come from Apple's own article "Prevent a Mac laptop from turning on when opening its lid or
+// connecting to power" (support.apple.com/en-us/120622: Apple silicon, macOS Sequoia 15 or later), read on
+// December 19, 2026. The Battery > Options label was read from macOS's own Battery settings on the same day.
+const appleBootUrl = 'https://support.apple.com/en-us/120622';
+
+const faqs = [
+  {
+    q: 'Does macOS have a “Do nothing when I close the lid” setting?',
+    a: 'No. Unlike Windows, macOS has no setting for what closing the lid does. A MacBook sleeps when you close the lid, unless it is in clamshell mode with power, an external display and a keyboard or mouse, or an app or the pmset command keeps it awake.',
+  },
+  {
+    q: 'Where are the lid close settings in macOS?',
+    a: 'There is no lid close menu. The nearest options are in System Settings > Battery > Options, such as “Prevent automatic sleeping on power adapter when the display is off”, and in System Settings > Lock Screen.',
+  },
+  {
+    q: 'How do I stop my MacBook turning on when I open the lid?',
+    a: 'On an Apple silicon MacBook with macOS Sequoia 15 or later, Apple’s command is sudo nvram BootPreference=%01 in Terminal. Undo it with sudo nvram -d BootPreference.',
+  },
+  {
+    q: 'Can I make my MacBook play a sound when I close the lid?',
+    a: `Not with a macOS setting. A small menu bar app like LidShutter (${formatUsd(regularUsd)} once) plays a sound when you open or close the lid on any Apple silicon or Intel MacBook.`,
+  },
+];
+---
+
+<Base
+  title="MacBook Lid Close Settings: Change What Closing Does (2026)"
+  description={summary}
+  home={false}
+  schema={[
+    organization,
+    article(post),
+    faqSchema(faqs),
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: headline, path },
+    ]),
+  ]}
+>
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
+    <p>
+      <strong>Short answer:</strong> macOS has no “Do nothing when I close the lid” setting like Windows. Closing a MacBook
+      lid puts it to sleep unless it is in clamshell mode (power adapter, external display, and keyboard or mouse). To keep
+      it awake on battery, use a keep-awake app such as Amphetamine or the temporary <code>pmset disablesleep</code>
+      {' '}command, and turn sleep back on before your Mac goes in a bag.
+    </p>
+
+    <h2>Why macOS has no “choose what closing the lid does” menu</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>What you want</th><th>Windows</th><th>macOS</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Choose what closing the lid does</td><td>Power Options setting</td><td>No setting</td></tr>
+          <tr><td>Keep working with the lid closed</td><td>“Do nothing” option</td><td>Clamshell mode, an app, or pmset</td></tr>
+          <tr><td>Stop the laptop turning on when opened</td><td>Depends on the maker</td><td>Apple’s nvram command (Apple silicon)</td></tr>
+          <tr><td>Play a sound when the lid closes</td><td>Not built in</td><td>Not built in; an app adds it</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>What you can change in macOS</h2>
+    <ul>
+      <li>
+        <strong>System Settings &gt; Battery &gt; Options:</strong> “Prevent automatic sleeping on power adapter when the
+        display is off” and other sleep options. These cover idle sleep, not the lid.
+      </li>
+      <li><strong>System Settings &gt; Lock Screen:</strong> when the display turns off and when a password is required.</li>
+      <li>
+        <strong>Clamshell mode:</strong> connect power, an external display, and a keyboard or mouse, then close the lid.
+      </li>
+    </ul>
+
+    <h2>How to keep your MacBook awake with the lid closed</h2>
+    <p>
+      With power and a display, use clamshell mode. On battery, see
+      {' '}<a href="/blog/macbook-clamshell-mode-without-charger">clamshell mode without a charger</a> (Amphetamine, Lid
+      Keeper, or <code>sudo pmset -b disablesleep 1</code>). Just for music? See
+      {' '}<a href="/blog/keep-music-playing-macbook-lid-closed">keep music playing with the lid closed</a>.
+    </p>
+
+    <h2>How to stop your MacBook turning on when you open the lid</h2>
+    <p>
+      On an Apple silicon MacBook with macOS Sequoia 15 or later, Apple gives these Terminal commands
+      (<a href={appleBootUrl} rel="noopener">Apple’s guide</a>). Each asks for your administrator password.
+    </p>
+    <ul>
+      <li>Not on opening the lid or connecting power: <code>sudo nvram BootPreference=%00</code></li>
+      <li>Not on opening the lid only: <code>sudo nvram BootPreference=%01</code></li>
+      <li>Not on connecting power only: <code>sudo nvram BootPreference=%02</code></li>
+      <li>Undo: <code>sudo nvram -d BootPreference</code></li>
+    </ul>
+    <p>You can still turn the Mac on with its keyboard or trackpad.</p>
+
+    <h2>Add the lid sound macOS leaves out</h2>
+    <p>
+      macOS plays nothing when you open or close the lid. <a href="/">LidShutter</a> adds a sound for each, on any
+      MacBook, {site.processors}, for {formatUsd(regularUsd)} once. See
+      {' '}<a href="/blog/play-a-sound-when-you-close-your-macbook">how to play a sound when you close your MacBook lid</a>.
+    </p>
+
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p>
+      Spotted a mistake? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will correct it.
+    </p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/blog/macbook-clamshell-mode-without-charger">Clamshell mode without a charger</a></li>
+      <li><a href="/blog/keep-music-playing-macbook-lid-closed">Keep music playing with the lid closed</a></li>
+      <li><a href="/blog/play-a-sound-when-you-close-your-macbook">Play a sound when you close your MacBook lid</a></li>
+      <li><a href="/blog/macbook-lid-angle-sound">Which MacBooks have a lid angle sensor</a></li>
+    </ul>
+  </Prose>
+</Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+</style>

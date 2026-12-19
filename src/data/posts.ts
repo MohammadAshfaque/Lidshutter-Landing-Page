@@ -74,9 +74,9 @@ export const posts = {
     path: '/blog/keep-music-playing-macbook-lid-closed',
     headline: 'How to keep music playing when your MacBook lid is closed',
     summary:
-      'A MacBook sleeps and stops audio when you close the lid. Three ways to keep music playing with the lid shut: clamshell mode, an awake app, or one Terminal command, and how to undo it.',
+      'Stop Spotify or Apple Music from pausing when you shut your MacBook. 3 working fixes (clamshell, a keep-awake app, or 1 Terminal command) + Bluetooth tips.',
     published: '2026-12-16',
-    modified: '2026-12-16',
+    modified: '2026-12-19',
   },
   sensorApps: {
     path: '/blog/macbook-lid-angle-sensor-apps',
@@ -90,9 +90,9 @@ export const posts = {
     path: '/blog/macbook-charging-sound',
     headline: 'How to turn off (or turn back on) the MacBook charging sound',
     summary:
-      'The chime your MacBook plays when you plug in the charger comes from PowerChime. One Terminal command turns it off (many guides use the wrong setting), how to undo it, and why it repeats.',
+      'Silence the MacBook plug-in chime with 1 working Terminal command (the old guide’s fix no longer works), turn it back on, or stop a repeating charging noise.',
     published: '2026-12-17',
-    modified: '2026-12-17',
+    modified: '2026-12-19',
   },
   keyboardApps: {
     path: '/blog/mac-keyboard-sound-apps',
@@ -117,6 +117,22 @@ export const posts = {
       'Want your own alert sound on Mac? Convert any clip to AIFF with one built-in Terminal command, drop it in ~/Library/Sounds, and pick it in System Settings.',
     published: '2026-12-18',
     modified: '2026-12-18',
+  },
+  screenshotSound: {
+    path: '/blog/turn-off-screenshot-sound-mac',
+    headline: 'How to turn off the screenshot sound on Mac',
+    summary:
+      'Mute the Mac camera shutter sound in 10 seconds: one System Settings switch, or a quick mute for a single screenshot, plus what else that switch silences.',
+    published: '2026-12-19',
+    modified: '2026-12-19',
+  },
+  lidCloseSettings: {
+    path: '/blog/macbook-lid-close-settings',
+    headline: 'MacBook lid close settings: how to change what closing the lid does',
+    summary:
+      'Looking for Windows’ “do nothing when I close the lid” on Mac? See what macOS lets you change, plus safe ways to stay awake or add a lid sound.',
+    published: '2026-12-19',
+    modified: '2026-12-19',
   },
 } satisfies Record<string, Post>;
 

@@ -1,0 +1,112 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { formatUsd, regularUsd, site } from '../../data/site';
+import { displayDate, posts } from '../../data/posts';
+
+const post = posts.screenshotSound;
+const { path, headline, summary } = post;
+
+// "Play user interface sound effects" is the label in macOS's own Sound settings (read from the Sound settings
+// extension on December 19, 2026). We could not confirm a Terminal key for it, so the page doesn't give one.
+
+const faqs = [
+  {
+    q: 'Can I turn off only the screenshot sound on Mac without muting Trash?',
+    a: 'Not with a single switch. The screenshot sound is one of the interface sound effects, which share the “Play user interface sound effects” setting with sounds like emptying the Trash. To silence just one screenshot, press the Mute key before you take it.',
+  },
+  {
+    q: 'Where is the screenshot sound setting on Mac?',
+    a: 'Open System Settings > Sound and turn off “Play user interface sound effects”. There is no separate screenshot sound switch.',
+  },
+  {
+    q: 'Does turning off interface sounds mute music and videos?',
+    a: 'No. It only stops the short system effects. Music, videos, calls and alert sounds keep playing at your normal volume.',
+  },
+];
+---
+
+<Base
+  title="Turn Off Screenshot Sound on Mac (2 Fast Ways, 2026)"
+  description={summary}
+  home={false}
+  schema={[
+    organization,
+    article(post),
+    faqSchema(faqs),
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: headline, path },
+    ]),
+  ]}
+>
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
+    <p>
+      <strong>Short answer:</strong> open System Settings &gt; Sound and turn off “Play user interface sound effects”. That
+      silences the camera shutter sound you hear when you take a screenshot, along with the other short interface sounds.
+      If you only want one silent screenshot without changing settings, press the Mute key first, then
+      Command-Shift-3 or Command-Shift-4.
+    </p>
+
+    <h2>Method 1: Turn off interface sound effects (permanent)</h2>
+    <ol>
+      <li>Open the Apple menu &gt; System Settings.</li>
+      <li>Click Sound in the sidebar.</li>
+      <li>Turn off <strong>Play user interface sound effects</strong>.</li>
+    </ol>
+    <p>Turn it back on the same way whenever you want the shutter sound again.</p>
+
+    <h2>Method 2: Mute for one screenshot</h2>
+    <p>
+      Press the Mute key (or turn the volume all the way down), take your screenshot, then unmute. Nothing in your
+      settings changes, so the shutter sound is back next time.
+    </p>
+
+    <h2>What else goes quiet when you turn off interface sounds?</h2>
+    <p>
+      The same switch covers macOS’s other short interface effects, such as emptying the Trash. Your alert sound, music,
+      videos and calls aren’t affected. To change the alert sound itself, see
+      {' '}<a href="/blog/custom-alert-sounds-mac">custom alert sounds on Mac</a>.
+    </p>
+
+    <h2>Want a real shutter sound on your MacBook lid instead?</h2>
+    <p>
+      If you like the click of a shutter, put it somewhere it makes sense: <a href="/">LidShutter</a> plays a sound when
+      you open your MacBook lid, a rolling shop shutter by default, and another when you close it. It works on any MacBook
+      with {site.requirements}, for {formatUsd(regularUsd)} once.
+    </p>
+
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p>
+      Spotted a mistake? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will correct it.
+    </p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/blog/custom-alert-sounds-mac">Add custom alert sounds on Mac</a></li>
+      <li><a href="/blog/macbook-charging-sound">Turn off the MacBook charging sound</a></li>
+      <li><a href="/blog/mac-keyboard-sound-apps">Keyboard sound apps for Mac</a></li>
+      <li><a href="/">LidShutter: a sound when you open or close the lid</a></li>
+    </ul>
+  </Prose>
+</Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+</style>
