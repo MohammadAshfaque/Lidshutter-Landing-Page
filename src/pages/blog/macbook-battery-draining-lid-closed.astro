@@ -1,0 +1,126 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { formatUsd, regularUsd, site } from '../../data/site';
+import { displayDate, posts } from '../../data/posts';
+
+const post = posts.batteryDrain;
+const { path, headline, summary } = post;
+
+// The log command was run on macOS on December 20, 2026: the pmset log records each wake as "Wake from ..." or
+// "DarkWake from ..." with a "due to" reason (for example lid, or wifibt for Wi-Fi/Bluetooth). Re-check before
+// changing it.
+const wakeLog = 'pmset -g log | grep -E "Wake from|DarkWake from"';
+
+const faqs = [
+  {
+    q: 'Why does my MacBook battery drain with the lid closed?',
+    a: 'A sleeping Mac still wakes now and then. Frequent wakes (DarkWake) for network or Bluetooth activity, or an app keeping the Mac awake, use the battery. Check the wakes with pmset -g log in Terminal.',
+  },
+  {
+    q: 'How do I see what woke my MacBook overnight?',
+    a: `Run ${wakeLog} in Terminal. Each line shows when the Mac woke and, after “due to”, what woke it.`,
+  },
+  {
+    q: 'Should I turn off Wake for network access?',
+    a: 'If you don’t need to reach the Mac over the network while it sleeps, yes. Turn it off in System Settings > Battery > Options to cut background wakes.',
+  },
+];
+---
+
+<Base
+  title="MacBook Battery Draining With Lid Closed? 6 Real Fixes"
+  description={summary}
+  home={false}
+  schema={[
+    organization,
+    article(post),
+    faqSchema(faqs),
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: headline, path },
+    ]),
+  ]}
+>
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
+    <p>
+      <strong>Short answer:</strong> battery drain with the lid closed usually comes from repeated background wakes
+      (DarkWake) for network or Bluetooth activity, or from an app keeping the Mac awake. Run this in Terminal to see every
+      wake and its reason, then turn off Wake for network access and unplug hubs before you shut the lid:
+    </p>
+    <pre><code>{wakeLog}</code></pre>
+
+    <h2>1. Check your wake log</h2>
+    <p>
+      Each line starts with the time. <strong>Wake</strong> means the Mac fully woke; <strong>DarkWake</strong> means it
+      woke in the background with the screen off. The text after “due to” is the reason: <code>lid</code> when you opened
+      it, <code>wifibt</code> for Wi-Fi or Bluetooth, and so on. Lots of DarkWakes overnight point to the fixes below.
+    </p>
+
+    <h2>2. Turn off Wake for network access and Power Nap</h2>
+    <p>
+      In System Settings &gt; Battery &gt; Options, turn off Wake for network access. If your Mac shows Power Nap there,
+      turn it off too.
+    </p>
+
+    <h2>3. Unplug hubs, dongles and adapters</h2>
+    <p>USB-C hubs, Ethernet adapters and other accessories can draw power or wake the Mac. Unplug them before you close the lid.</p>
+
+    <h2>4. Quiet Bluetooth</h2>
+    <p>Turn off Bluetooth devices you aren’t using, or switch Bluetooth off overnight if you don’t need it.</p>
+
+    <h2>5. Find apps that prevent sleep</h2>
+    <p>
+      Open Activity Monitor, click Energy, and look at the Preventing Sleep column. Quit any app that says Yes. In Terminal,
+      {' '}<code>pmset -g assertions</code> shows the same thing.
+    </p>
+
+    <h2>6. Make sure the lid really puts it to sleep</h2>
+    <p>
+      If the Mac never sleeps at all, battery drain is the symptom, not the cause. See
+      {' '}<a href="/blog/macbook-not-sleeping-when-lid-closed">MacBook not sleeping when the lid is closed</a>. If you
+      want to hear the lid register, <a href="/">LidShutter</a> plays a sound when you open or close it, on any MacBook,
+      for {formatUsd(regularUsd)} once.
+    </p>
+
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p>
+      Spotted a mistake? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will correct it.
+    </p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/blog/macbook-not-sleeping-when-lid-closed">MacBook not sleeping when the lid is closed</a></li>
+      <li><a href="/blog/macbook-lid-close-settings">MacBook lid close settings</a></li>
+      <li><a href="/blog/macbook-charging-sound">MacBook charging sound: turn off or fix a repeating chime</a></li>
+    </ul>
+  </Prose>
+</Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  :global(.body pre) {
+    overflow-x: auto;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.06);
+    font-size: 14px;
+    white-space: pre-wrap;
+  }
+</style>

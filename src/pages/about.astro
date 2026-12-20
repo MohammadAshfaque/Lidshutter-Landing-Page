@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Prose from '../components/Prose.astro';
 import { totalSoundCount } from '../data/sounds';
 import { formatUsd, pricing, regularUsd, site } from '../data/site';
-import { breadcrumbs, faqSchema, organization } from '../lib/seo';
+import { breadcrumbs, faqSchema, organization, softwareApplication } from '../lib/seo';
 
 const path = '/about';
 const modified = '2026-12-17';
@@ -55,6 +55,7 @@ const aboutPage = {
   schema={[
     organization,
     aboutPage,
+    softwareApplication,
     faqSchema([disambiguation]),
     breadcrumbs([
       { name: 'LidShutter', path: '/' },

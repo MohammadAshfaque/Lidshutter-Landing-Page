@@ -18,7 +18,9 @@ interface Props {
 }
 
 const { title, description = site.metaDescription, home = true, noindex = false, schema = [] } = Astro.props;
-const fullTitle = title ? `${title} · LidShutter` : site.homeTitle;
+// Blog posts drop the " · LidShutter" suffix so their titles fit in search results; other pages keep it.
+const isPost = Astro.url.pathname.startsWith('/blog/');
+const fullTitle = title ? (isPost ? title : `${title} · LidShutter`) : site.homeTitle;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 ---
 

@@ -50,9 +50,9 @@ export const posts = {
     path: '/blog/macbook-lid-angle-sound',
     headline: 'Which MacBooks have a lid angle sensor, and what it means for lid sounds',
     summary:
-      'MacBook Air M1: no. Air M2, M3, M4: yes. 14/16-inch Pro 2021+: yes. 13-inch Pro M1/M2: no. Check and test yours in a minute, and what it means for lid sounds.',
+      'Air M1: No. Air M2/M3/M4: Yes. 14/16-inch Pro (2021+): Yes. 13-inch Pro M1/M2: No. Check your MacBook’s lid sensor and see which apps use it.',
     published: '2026-10-07',
-    modified: '2026-12-17',
+    modified: '2026-12-20',
   },
   soundsInCode: {
     path: '/blog/sounds-made-in-code',
@@ -74,9 +74,9 @@ export const posts = {
     path: '/blog/keep-music-playing-macbook-lid-closed',
     headline: 'How to keep music playing when your MacBook lid is closed',
     summary:
-      'Stop Spotify or Apple Music from pausing when you shut your MacBook. 3 working fixes (clamshell, a keep-awake app, or 1 Terminal command) + Bluetooth tips.',
+      'Stop Spotify or Apple Music from pausing when you close your MacBook lid. 3 fixes that work in 2026 (clamshell, a keep-awake app, or 1 Terminal command).',
     published: '2026-12-16',
-    modified: '2026-12-19',
+    modified: '2026-12-20',
   },
   sensorApps: {
     path: '/blog/macbook-lid-angle-sensor-apps',
@@ -90,9 +90,9 @@ export const posts = {
     path: '/blog/macbook-charging-sound',
     headline: 'How to turn off (or turn back on) the MacBook charging sound',
     summary:
-      'Silence the MacBook plug-in chime with 1 working Terminal command (the old guide’s fix no longer works), turn it back on, or stop a repeating charging noise.',
+      'Stop a MacBook repeating the charging sound, or mute the plug-in chime with 1 working Terminal command. Plus checks for a loose USB-C or MagSafe charger.',
     published: '2026-12-17',
-    modified: '2026-12-19',
+    modified: '2026-12-20',
   },
   keyboardApps: {
     path: '/blog/mac-keyboard-sound-apps',
@@ -132,7 +132,23 @@ export const posts = {
     summary:
       'Looking for Windows’ “do nothing when I close the lid” on Mac? See what macOS lets you change, plus safe ways to stay awake or add a lid sound.',
     published: '2026-12-19',
-    modified: '2026-12-19',
+    modified: '2026-12-20',
+  },
+  notSleeping: {
+    path: '/blog/macbook-not-sleeping-when-lid-closed',
+    headline: 'MacBook not sleeping when the lid is closed: 7 fixes that work',
+    summary:
+      'MacBook stays warm or awake after you shut the lid? Find the app or device blocking sleep in 30 seconds with pmset, and fix it for good.',
+    published: '2026-12-20',
+    modified: '2026-12-20',
+  },
+  batteryDrain: {
+    path: '/blog/macbook-battery-draining-lid-closed',
+    headline: 'MacBook battery draining with the lid closed: find what woke it and stop it',
+    summary:
+      'Losing battery overnight with your MacBook lid shut? Run one pmset command to see what woke it, turn off hidden wake triggers, and stop the drain.',
+    published: '2026-12-20',
+    modified: '2026-12-20',
   },
 } satisfies Record<string, Post>;
 
