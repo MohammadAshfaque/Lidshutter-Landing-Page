@@ -2,9 +2,20 @@
 import Base from '../layouts/Base.astro';
 import Prose from '../components/Prose.astro';
 import { site } from '../data/site';
+import { breadcrumbs, organization } from '../lib/seo';
+
+const privacyPage = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${site.url}/privacy#webpage`,
+  url: `${site.url}/privacy`,
+  name: 'Privacy Policy',
+  isPartOf: { '@id': `${site.url}/#website` },
+  about: { '@id': `${site.url}/#organization` },
+};
 ---
 
-<Base title="Privacy Policy" description="LidShutter collects no personal data. After you activate it, it works offline apart from update checks, with no account, analytics or tracking." home={false}>
+<Base title="Privacy Policy" description="LidShutter collects no personal data. After you activate it, it works offline apart from update checks, with no account, analytics or tracking." home={false} schema={[organization, privacyPage, breadcrumbs([{ name: 'LidShutter', path: '/' }, { name: 'Privacy Policy', path: '/privacy' }])]}>
   <Prose eyebrow="Privacy" title="Privacy Policy" updated="October 7, 2026">
     <p class="callout"><strong>The short version:</strong> the LidShutter app collects nothing about you. It checks your license key with our payment provider when you activate it, looks for new versions on lidshutter.com, and otherwise works offline. Everything else it knows stays on your Mac.</p>
 
