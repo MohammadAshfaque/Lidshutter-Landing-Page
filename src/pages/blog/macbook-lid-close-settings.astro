@@ -30,6 +30,10 @@ const faqs = [
     q: 'Can I make my MacBook play a sound when I close the lid?',
     a: `Not with a macOS setting. A small menu bar app like LidShutter (${formatUsd(regularUsd)} once) plays a sound when you open or close the lid on any Apple silicon or Intel MacBook.`,
   },
+  {
+    q: 'How do I set my MacBook to lock when closing the lid?',
+    a: 'Open System Settings > Lock Screen and set “Require password after screen saver begins or display is turned off” to Immediately. Closing the lid turns off the display, so the Mac asks for your password or Touch ID when you open it.',
+  },
 ];
 ---
 
@@ -91,6 +95,29 @@ const faqs = [
       {' '}<a href="/blog/keep-music-playing-macbook-lid-closed">keep music playing with the lid closed</a>.
     </p>
 
+    <h2>How to set your MacBook to lock when you close the lid (or stop it)</h2>
+    <p>
+      <strong>Short answer:</strong> macOS locks your MacBook when you close the lid if System Settings &gt; Lock Screen &gt;
+      “Require password after screen saver begins or display is turned off” is set to Immediately. Pick a longer delay in
+      the same menu to get a grace period.
+    </p>
+    <h3>Lock right away</h3>
+    <ol>
+      <li>Open System Settings &gt; Lock Screen.</li>
+      <li>Set “Require password after screen saver begins or display is turned off” to Immediately.</li>
+      <li>Close the lid for a few seconds and open it: the Mac asks for your password or Touch ID.</li>
+    </ol>
+    <h3>Stop it locking after a quick close</h3>
+    <p>
+      In the same setting, choose a longer delay instead of Immediately. To keep the Mac awake with the lid closed, for
+      music or a download, see <a href="/blog/keep-music-playing-macbook-lid-closed">keep music playing with the lid closed</a>.
+    </p>
+    <h3>Hear the lid close</h3>
+    <p>
+      Want a sound that confirms the lid shut? <a href="/">LidShutter</a> plays one when you close the lid and another when
+      you open it, on any Apple silicon or Intel MacBook, for {formatUsd(regularUsd)} once.
+    </p>
+
     <h2>How to stop your MacBook turning on when you open the lid</h2>
     <p>
       On an Apple silicon MacBook with macOS Sequoia 15 or later, Apple gives these Terminal commands
@@ -129,6 +156,7 @@ const faqs = [
     <ul>
       <li><a href="/blog/macbook-not-sleeping-when-lid-closed">MacBook not sleeping when you close the lid</a></li>
       <li><a href="/blog/macbook-battery-draining-lid-closed">MacBook battery draining with the lid closed</a></li>
+      <li><a href="/blog/macbook-black-screen-when-opening-lid">MacBook black screen when opening the lid</a></li>
       <li><a href="/blog/macbook-clamshell-mode-without-charger">Clamshell mode without a charger</a></li>
       <li><a href="/blog/keep-music-playing-macbook-lid-closed">Keep music playing with the lid closed</a></li>
       <li><a href="/blog/play-a-sound-when-you-close-your-macbook">Play a sound when you close your MacBook lid</a></li>

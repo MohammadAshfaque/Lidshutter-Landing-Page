@@ -1,0 +1,114 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { formatUsd, regularUsd, site } from '../../data/site';
+import { displayDate, posts } from '../../data/posts';
+
+const post = posts.volumeSound;
+const { path, headline, summary } = post;
+
+// Setting labels checked in macOS's own Sound settings extension (Sound.appex) on December 21, 2026:
+// "Play feedback when volume is changed", "Play user interface sound effects" and "Alert sound". No Terminal method
+// is given because the preference key could not be confirmed on macOS. Re-check before changing.
+
+const faqs = [
+  {
+    q: 'How do I turn off the sound when changing volume on Mac?',
+    a: 'Open System Settings > Sound and switch off “Play feedback when volume is changed”. The Mac stops playing the pop when you press the volume keys.',
+  },
+  {
+    q: 'Does turning off volume feedback mute other Mac sounds?',
+    a: 'No. Alert sounds and interface sounds such as the screenshot shutter have their own settings in System Settings > Sound. Only the volume pop stops.',
+  },
+  {
+    q: 'Can I change the Mac volume pop to a different sound?',
+    a: 'macOS has no setting for that. You can pick a different alert sound in System Settings > Sound, add your own alert sound, or add lid open and close sounds with an app like LidShutter.',
+  },
+];
+---
+
+<Base
+  title="Turn Off the Mac Volume Change Sound Effect (2026)"
+  description={summary}
+  home={false}
+  schema={[
+    organization,
+    article(post),
+    faqSchema(faqs),
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: headline, path },
+    ]),
+  ]}
+>
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
+    <p>
+      <strong>Short answer:</strong> open System Settings &gt; Sound and switch off “Play feedback when volume is changed”.
+      Your Mac stops playing the pop each time you press Volume Up or Volume Down.
+    </p>
+
+    <h2>Turn off the volume sound in System Settings</h2>
+    <ol>
+      <li>Open the Apple menu &gt; System Settings.</li>
+      <li>Click Sound in the sidebar.</li>
+      <li>Switch off <strong>Play feedback when volume is changed</strong>.</li>
+    </ol>
+    <p>The change takes effect right away. Switch it back on the same way.</p>
+
+    <h2>What this switch does and doesn’t silence</h2>
+    <p>
+      It only stops the volume pop. The Sound settings have separate controls for the rest:
+    </p>
+    <ul>
+      <li><strong>Alert sound:</strong> the sound for alerts and errors. Pick another, or <a href="/blog/custom-alert-sounds-mac">add your own</a>.</li>
+      <li>
+        <strong>Play user interface sound effects:</strong> sounds like the screenshot shutter. See
+        {' '}<a href="/blog/turn-off-screenshot-sound-mac">turn off the screenshot sound</a>.
+      </li>
+      <li>
+        The plug-in chime when you connect a charger isn’t in Sound settings at all. See
+        {' '}<a href="/blog/macbook-charging-sound">turn off the MacBook charging sound</a>.
+      </li>
+    </ul>
+
+    <h2>Can you change the volume pop to another sound?</h2>
+    <p>
+      Not with a macOS setting. You can choose the alert sound, but the volume pop is fixed. If you’d rather add sounds you
+      like than remove ones you don’t, <a href="/">LidShutter</a> plays a sound when you open your MacBook lid and another
+      when you close it, with 22 sounds to pick from, for {formatUsd(regularUsd)} once.
+    </p>
+
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p>
+      Spotted a mistake? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will correct it.
+    </p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/blog/custom-alert-sounds-mac">Add custom alert sounds on Mac</a></li>
+      <li><a href="/blog/turn-off-screenshot-sound-mac">Turn off the screenshot sound on Mac</a></li>
+      <li><a href="/blog/macbook-charging-sound">Turn off the MacBook charging sound</a></li>
+      <li><a href="/">LidShutter: a sound when you open or close the lid</a></li>
+    </ul>
+  </Prose>
+</Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+</style>

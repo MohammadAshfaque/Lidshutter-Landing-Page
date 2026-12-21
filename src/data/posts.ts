@@ -132,7 +132,7 @@ export const posts = {
     summary:
       'Looking for Windows’ “do nothing when I close the lid” on Mac? See what macOS lets you change, plus safe ways to stay awake or add a lid sound.',
     published: '2026-12-19',
-    modified: '2026-12-20',
+    modified: '2026-12-21',
   },
   notSleeping: {
     path: '/blog/macbook-not-sleeping-when-lid-closed',
@@ -141,6 +141,22 @@ export const posts = {
       'MacBook stays warm or awake after you shut the lid? Find the app or device blocking sleep in 30 seconds with pmset, and fix it for good.',
     published: '2026-12-20',
     modified: '2026-12-20',
+  },
+  volumeSound: {
+    path: '/blog/mac-volume-change-sound',
+    headline: 'How to turn off the Mac volume change sound',
+    summary:
+      'Stop the pop your Mac plays when you change the volume: one switch in System Settings > Sound. What it silences, and what it leaves on.',
+    published: '2026-12-21',
+    modified: '2026-12-21',
+  },
+  blackScreen: {
+    path: '/blog/macbook-black-screen-when-opening-lid',
+    headline: 'MacBook screen stays black when you open the lid: 6 fixes',
+    summary:
+      'MacBook stays black after you open the lid even though it is on? Try these 6 fixes in order, from brightness and accessories to a force restart.',
+    published: '2026-12-21',
+    modified: '2026-12-21',
   },
   batteryDrain: {
     path: '/blog/macbook-battery-draining-lid-closed',

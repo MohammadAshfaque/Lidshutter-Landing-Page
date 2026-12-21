@@ -1,0 +1,141 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { formatUsd, regularUsd, site } from '../../data/site';
+import { displayDate, posts } from '../../data/posts';
+
+const post = posts.blackScreen;
+const { path, headline, summary } = post;
+
+// The log command was run on macOS on December 21, 2026: a lid-open wake is logged as "Wake from ... due to ... lid".
+// No pmset setting changes are suggested here on purpose (hibernatemode is marked "Please use caution" in the pmset
+// manual). Re-check before changing a command.
+const wakeLog = 'pmset -g log | grep -E "Wake from|DarkWake from" | tail -5';
+
+const faqs = [
+  {
+    q: 'Why is my MacBook screen black when I open the lid?',
+    a: 'Usually the brightness is turned all the way down, the Mac is still waking or is sending the picture to an external display, or an app or macOS froze while it slept. Press Brightness Up, unplug displays and hubs, and if nothing helps, force restart.',
+  },
+  {
+    q: 'How do I force restart a MacBook with a black screen?',
+    a: 'Press and hold the power button (Touch ID on newer MacBooks) for about 10 seconds until the Mac turns off, then press it again to start up. Unsaved work in open apps may be lost.',
+  },
+  {
+    q: 'Can a magnetic case stop my MacBook screen turning on?',
+    a: 'It can. MacBooks use a magnet to sense the lid is closed, so a magnetic case, sleeve or accessory near the edge of the lid can make the Mac think the lid is still shut. Remove it and open the lid again.',
+  },
+];
+---
+
+<Base
+  title="MacBook Black Screen When Opening Lid? 6 Fixes (2026)"
+  description={summary}
+  home={false}
+  schema={[
+    organization,
+    article(post),
+    faqSchema(faqs),
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: headline, path },
+    ]),
+  ]}
+>
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
+    <p>
+      <strong>Short answer:</strong> if your MacBook stays black when you open the lid, press Brightness Up first, then
+      unplug external displays and hubs and press a key. If the keyboard lights up but the screen stays dark, force restart
+      by holding the power button for about 10 seconds.
+    </p>
+
+    <h2>1. Check the brightness and press a key</h2>
+    <p>
+      Press Brightness Up a few times, then press any key or click the trackpad. A screen at zero brightness looks exactly
+      like one that is off.
+    </p>
+
+    <h2>2. Unplug external displays, docks and hubs</h2>
+    <p>
+      With a display connected, the Mac may wake into that screen and leave the built-in one dark. Unplug displays, docks
+      and USB-C hubs, then close the lid and open it again.
+    </p>
+
+    <h2>3. Remove magnetic cases and accessories</h2>
+    <p>
+      The Mac senses a closed lid with a magnet. A magnetic case, sleeve, or anything magnetic near the lid can make it
+      think the lid is still shut. Take it off and open the lid again.
+    </p>
+
+    <h2>4. Check whether the Mac actually woke</h2>
+    <p>Once you can see the screen, run this in Terminal to see the last few wakes and what caused them:</p>
+    <pre><code>{wakeLog}</code></pre>
+    <p>
+      A wake from opening the lid includes <code>lid</code> after “due to”. If your lid opens don’t show up, the Mac stayed
+      asleep, which points back to step 3 or to a hardware problem. If it doesn’t sleep in the first place, see
+      {' '}<a href="/blog/macbook-not-sleeping-when-lid-closed">MacBook not sleeping when the lid is closed</a>.
+    </p>
+
+    <h2>5. Force restart</h2>
+    <p>
+      Press and hold the power button (Touch ID on newer MacBooks) for about 10 seconds until the Mac turns off. Wait a few
+      seconds, then press it again to start up. Unsaved work may be lost.
+    </p>
+
+    <h2>6. Start up in safe mode</h2>
+    <p>
+      If the black screen keeps coming back, start up in safe mode to rule out software that loads at startup. On an Apple
+      silicon Mac, shut down, press and hold the power button until you see the startup options, select your disk, then
+      hold Shift and click Continue in Safe Mode. On an Intel Mac, hold Shift as it starts up. If it still happens, contact
+      Apple or a repair shop.
+    </p>
+
+    <h2>Know the moment your Mac wakes</h2>
+    <p>
+      <a href="/">LidShutter</a> plays a sound when you open the lid and another when you close it, so you hear that the Mac
+      noticed the lid even before the screen lights up. It works on any Apple silicon or Intel MacBook, for
+      {' '}{formatUsd(regularUsd)} once.
+    </p>
+
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p>
+      Spotted a mistake? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will correct it.
+    </p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/blog/macbook-not-sleeping-when-lid-closed">MacBook not sleeping when the lid is closed</a></li>
+      <li><a href="/blog/macbook-lid-angle-sound">Which MacBooks have a lid angle sensor</a></li>
+      <li><a href="/blog/macbook-lid-close-settings">MacBook lid close settings</a></li>
+      <li><a href="/">LidShutter: a sound when you open or close the lid</a></li>
+    </ul>
+  </Prose>
+</Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  :global(.body pre) {
+    overflow-x: auto;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.06);
+    font-size: 14px;
+    white-space: pre-wrap;
+  }
+</style>
