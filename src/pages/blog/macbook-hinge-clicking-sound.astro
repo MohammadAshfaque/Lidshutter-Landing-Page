@@ -1,0 +1,144 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { formatUsd, regularUsd, site } from '../../data/site';
+import { totalSoundCount } from '../../data/sounds';
+import { displayDate, posts } from '../../data/posts';
+
+const post = posts.hingeClick;
+const { path, headline, summary } = post;
+
+// Cleaning advice follows Apple's own pages, read on December 22, 2026: support.apple.com/en-us/103258 (no moisture in
+// openings, no aerosol sprays, soft lint-free cloth), 102177 (camera covers can damage the display) and 102365 (compressed
+// air on keyboards: don't invert the can). We found no Apple page that explains hinge clicks, so causes are worded as
+// possible, not certain.
+const faqs = [
+  {
+    q: 'Why does my MacBook hinge make a clicking or popping sound when I open it?',
+    a: 'Things worth checking are a hard case or cover catching on the lid, grit in the hinge gap, and a hinge that is worn or was knocked. Take off any case first and listen again. If the click stays, have the hinge checked.',
+  },
+  {
+    q: 'Is a clicking MacBook Air M2 or M4 hinge a sign the screen will break?',
+    a: 'A click alone doesn’t mean the screen is about to fail. If the lid also feels stiff, loose or uneven, the click is loud every time, or the picture flickers as you move the lid, stop forcing it and book a repair.',
+  },
+  {
+    q: 'Can I lubricate a creaking MacBook hinge myself?',
+    a: 'No. Don’t spray oil, WD-40 or cleaner into the hinge. Apple says to keep moisture out of openings and not to use aerosol sprays on a MacBook.',
+  },
+];
+---
+
+<Base
+  title="MacBook Hinge Clicking When Opening Lid? 5 Causes & Fixes"
+  description={summary}
+  home={false}
+  schema={[
+    organization,
+    article(post),
+    faqSchema(faqs),
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: headline, path },
+    ]),
+  ]}
+>
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
+    <p>
+      <strong>Short answer: a click or pop when you open a MacBook lid can come from a hard case, a cover, grit in the hinge
+      gap, or a worn hinge.</strong> Take off any case and covers first and listen again. If the lid wobbles, sticks or clicks
+      loudly every time, have Apple or a repair shop check the hinge.
+    </p>
+
+    <h2>Quick check: harmless noise or failing hinge?</h2>
+    <p>Open and close the lid slowly a few times in a quiet room.</p>
+    <ul>
+      <li><strong>Probably fine to watch:</strong> a faint click now and then, and the lid moves smoothly and stays where you leave it.</li>
+      <li>
+        <strong>Get it checked:</strong> the lid wobbles, drops or feels stiff on one side, the click is loud every time, or
+        the picture flickers or cuts out as the lid moves.
+      </li>
+    </ul>
+
+    <h2>1. A hard case</h2>
+    <p>
+      A snap-on shell can rub or catch near the hinge as the lid turns. Take both halves off and open the lid a few times. If
+      the noise is gone, the case was the cause.
+    </p>
+
+    <h2>2. A keyboard, palm rest or camera cover</h2>
+    <p>
+      Anything between the screen and the keyboard can press on the lid. Remove it and listen again. Apple warns that
+      {' '}<a href="https://support.apple.com/en-us/102177" rel="noopener">closing a MacBook with a camera cover on might damage the display</a>.
+    </p>
+
+    <h2>3. Dust or grit in the hinge gap</h2>
+    <p>
+      Shut down, unplug the charger, and wipe along the hinge with a soft, dry, lint-free cloth. Don’t push anything into the
+      gap. If you use compressed air, use short bursts and don’t turn the can upside down. Apple’s
+      {' '}<a href="https://support.apple.com/en-us/103258" rel="noopener">cleaning guide</a> says to keep moisture out of
+      openings and not to use aerosol sprays.
+    </p>
+
+    <h2>4. A noise that comes and goes</h2>
+    <p>
+      Some owners say their MacBook pops only on the first open of the day, or after it has been in use for a while. We
+      found no Apple explanation for this. Note when it happens and take a short video with sound: it helps a technician if
+      the noise is missing on the day of your appointment.
+    </p>
+
+    <h2>5. A worn or damaged hinge</h2>
+    <p>
+      If the click started after a drop, or the lid feels loose, stiff or uneven, stop forcing it and
+      {' '}<a href="https://support.apple.com/mac/repair" rel="noopener">contact Apple</a> or a repair shop. If the screen also
+      stays dark, see <a href="/blog/macbook-black-screen-when-opening-lid">MacBook screen stays black when opening the lid</a>.
+    </p>
+
+    <h2>Want a sound on purpose when your MacBook opens?</h2>
+    <p>
+      Once the hinge is quiet, <a href="/">LidShutter</a> can <a href="/blog/play-a-sound-when-you-open-your-macbook">play a
+      sound when you open your MacBook</a> and another when you close it. It has {totalSoundCount} sounds, needs no lid angle
+      sensor, and costs {formatUsd(regularUsd)} once.
+    </p>
+
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p>
+      Spotted a mistake? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will correct it.
+    </p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/blog/macbook-lid-angle-sound">Check if your MacBook has a lid angle sensor</a></li>
+      <li><a href="/blog/macbook-black-screen-when-opening-lid">MacBook screen stays black when opening the lid</a></li>
+      <li><a href="/blog/play-a-sound-when-you-open-your-macbook">Play a sound when you open your MacBook</a></li>
+      <li><a href="/">LidShutter: a sound when you open or close the lid</a></li>
+    </ul>
+  </Prose>
+</Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  :global(.body pre) {
+    overflow-x: auto;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.06);
+    font-size: 14px;
+    white-space: pre-wrap;
+  }
+</style>

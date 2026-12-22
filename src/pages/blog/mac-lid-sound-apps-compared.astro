@@ -48,6 +48,18 @@ const apps = [
     custom: 'Yes',
   },
   {
+    // From its own Mac App Store listing (it links no website), read on December 22, 2026.
+    name: 'Lidio',
+    href: 'https://apps.apple.com/us/app/lidio/id6760827494?mt=12',
+    price: '$1.99 once',
+    open: 'Yes',
+    close: 'Yes',
+    sensor: 'Not stated (you pick the lid angle that plays it)',
+    intel: 'Not stated',
+    macos: '13',
+    custom: 'Yes',
+  },
+  {
     name: 'Noisy Laptop',
     href: 'https://noisylaptop.com/',
     price: 'Free; lid sounds need Pro ($6.99 once, launch price)',
@@ -230,6 +242,7 @@ const faqs = [
         <li><strong>Free close sound that follows the lid, Apple silicon:</strong> Shut.</li>
         <li><strong>One free sound when you close the lid:</strong> Maclap.</li>
         <li><strong>Sounds for every Mac event, with your own files:</strong> SoundsMac ($5) or Noisy Laptop.</li>
+        <li><strong>Lid, battery and USB sounds with your own files, from the Mac App Store:</strong> Lidio ($1.99).</li>
         <li><strong>Any MP3 on close, older macOS (10.15+):</strong> ShutIt.</li>
         <li><strong>A free joke sound that follows the lid (needs a lid angle sensor):</strong> FartScrollLid.</li>
         <li><strong>Joke reactions instead of a lid sound:</strong> SlapMyMac.</li>
@@ -238,7 +251,7 @@ const faqs = [
     <p class="buy"><a class="btn btn-primary" href="/#pricing">Get LidShutter: {formatUsd(regularUsd)} once, any MacBook</a></p>
     <p>
       We make LidShutter, so we have kept its row honest, including what it does not do. Every other fact below comes from
-      each app’s own website, checked on {checked} (RustyMac on December 9, SlapMyMac on December 10 and FartScrollLid on December 14, 2026). Prices and features change, so check the app’s site before you buy.
+      each app’s own website, checked on {checked} (RustyMac on December 9, SlapMyMac on December 10, FartScrollLid on December 14 and Lidio, from its Mac App Store listing, on December 22, 2026). Prices and features change, so check the app’s site before you buy.
     </p>
 
     <div class="table-wrap">
@@ -323,6 +336,14 @@ const faqs = [
       <a href="https://github.com/iannuttall/fartscroll-lid" rel="noopener">FartScrollLid</a> is a free, open-source joke
       app: on a MacBook with a lid angle sensor it plays fart sounds whose pitch rises as the lid opens and stops when the
       lid stops moving. It runs on macOS 11.5 or later and you build it from source or download it from its GitHub releases.
+    </p>
+
+    <h2>If you want lid sounds from the Mac App Store</h2>
+    <p>
+      <a href="https://apps.apple.com/us/app/lidio/id6760827494?mt=12" rel="noopener">Lidio</a> ($1.99, macOS 13 or later)
+      plays a sound when you open the lid and another when you close it, plus battery level and USB alerts. You can import
+      your own audio and pick the lid angle that plays a sound. Its listing doesn’t say whether it needs a lid angle sensor or
+      which MacBooks it supports, so ask the developer first if yours has no sensor.
     </p>
 
     <h2>If you want sounds for every system event</h2>

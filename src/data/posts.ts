@@ -68,7 +68,7 @@ export const posts = {
     summary:
       'Lidtone, LidShutter, SoundsMac, Noisy Laptop, Maclap, TapNoise, Crack, ShutIt and Shut. compared: price, open and close sounds, Intel support and which need a lid angle sensor.',
     published: '2026-12-03',
-    modified: '2026-12-16',
+    modified: '2026-12-22',
   },
   musicLidClosed: {
     path: '/blog/keep-music-playing-macbook-lid-closed',
@@ -130,9 +130,9 @@ export const posts = {
     path: '/blog/macbook-lid-close-settings',
     headline: 'MacBook lid close settings: how to change what closing the lid does',
     summary:
-      'Looking for Windows’ “do nothing when I close the lid” on Mac? See what macOS lets you change, plus safe ways to stay awake or add a lid sound.',
+      'What closing your MacBook lid does on macOS, and what you can change: lock with a password, stay awake with the lid shut, or add a lid sound.',
     published: '2026-12-19',
-    modified: '2026-12-21',
+    modified: '2026-12-22',
   },
   notSleeping: {
     path: '/blog/macbook-not-sleeping-when-lid-closed',
@@ -158,13 +158,29 @@ export const posts = {
     published: '2026-12-21',
     modified: '2026-12-21',
   },
+  hingeClick: {
+    path: '/blog/macbook-hinge-clicking-sound',
+    headline: 'MacBook hinge clicking or popping when opening the lid: 5 causes and fixes',
+    summary:
+      'MacBook Air or Pro clicking, creaking or popping when you open the lid? Check 5 likely causes, what is safe to try yourself, and when to book a repair.',
+    published: '2026-12-22',
+    modified: '2026-12-22',
+  },
+  wifiLidClosed: {
+    path: '/blog/macbook-wifi-disconnects-lid-closed',
+    headline: 'MacBook Wi-Fi disconnects when the lid is closed: 5 ways to fix it',
+    summary:
+      'MacBook dropping Wi-Fi or stopping downloads when you shut the lid? See why sleep pauses your connection and 5 ways to stay online or reconnect faster.',
+    published: '2026-12-22',
+    modified: '2026-12-22',
+  },
   batteryDrain: {
     path: '/blog/macbook-battery-draining-lid-closed',
     headline: 'MacBook battery draining with the lid closed: find what woke it and stop it',
     summary:
       'Losing battery overnight with your MacBook lid shut? Run one pmset command to see what woke it, turn off hidden wake triggers, and stop the drain.',
     published: '2026-12-20',
-    modified: '2026-12-20',
+    modified: '2026-12-22',
   },
 } satisfies Record<string, Post>;
 

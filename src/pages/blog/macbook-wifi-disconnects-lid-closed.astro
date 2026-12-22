@@ -1,0 +1,147 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { formatUsd, regularUsd, site } from '../../data/site';
+import { displayDate, posts } from '../../data/posts';
+
+const post = posts.wifiLidClosed;
+const { path, headline, summary } = post;
+
+// Checked on December 22, 2026: Wake for network access is described in Apple's Mac User Guide
+// (support.apple.com/guide/mac-help/mh27905/mac). KeepingYouAwake is left out: its own README says it does not work with the
+// lid closed. Amphetamine and disablesleep facts match the clamshell guide; keep the two pages in step.
+const on = 'sudo pmset -b disablesleep 1';
+const off = 'sudo pmset -b disablesleep 0';
+
+const faqs = [
+  {
+    q: 'Why does my MacBook disconnect from Wi-Fi when I close the lid?',
+    a: 'Closing the lid puts the Mac to sleep, and sleep pauses normal network use, so downloads, calls and SSH sessions stop. The Mac may still wake briefly for background tasks, but not enough to keep a download going.',
+  },
+  {
+    q: 'How do I keep downloads running with my MacBook lid closed?',
+    a: 'Keep the Mac awake: connect power, an external display and a keyboard or mouse (clamshell mode), or use a keep-awake app with a closed-lid mode such as Amphetamine. Keep the Mac on a hard surface with air around it, not in a bag.',
+  },
+  {
+    q: 'Does Wake for network access keep Wi-Fi on when the lid is closed?',
+    a: 'Not all the time. It lets a sleeping Mac wake when another device wants something it shares, such as a printer or a music library. It doesn’t keep downloads or SSH sessions running.',
+  },
+];
+---
+
+<Base
+  title="MacBook Wi-Fi Disconnects When Lid Closed? 5 Fixes (2026)"
+  description={summary}
+  home={false}
+  schema={[
+    organization,
+    article(post),
+    faqSchema(faqs),
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: headline, path },
+    ]),
+  ]}
+>
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
+    <p>
+      <strong>Short answer: your MacBook goes offline when you close the lid because closing it puts the Mac to sleep.</strong>
+      {' '}To keep Wi-Fi, downloads or SSH going, keep the Mac awake: use clamshell mode with power and an external display, a
+      keep-awake app such as Amphetamine, or a temporary Terminal command.
+    </p>
+
+    <h2>Why Wi-Fi stops when you close the lid</h2>
+    <p>
+      It is normally sleep, not a Wi-Fi fault. A sleeping Mac still wakes for moments to do background work, but apps are
+      paused, so a download or remote session stalls. If Wi-Fi also drops while the lid is open, the problem is your network,
+      not the lid.
+    </p>
+
+    <h2>1. Use clamshell mode</h2>
+    <p>
+      Connect the power adapter, an external display, and a keyboard or mouse, then close the lid. The Mac stays awake and
+      online. No charger? See <a href="/blog/macbook-clamshell-mode-without-charger">clamshell mode without a charger</a>.
+    </p>
+
+    <h2>2. Use a keep-awake app with a closed-lid mode</h2>
+    <p>
+      <a href="https://apps.apple.com/us/app/amphetamine/id937984704?mt=12" rel="noopener">Amphetamine</a> is free on the Mac
+      App Store and has a Closed-Display Mode. Check for that feature before you pick another app: some keep-awake apps only
+      work with the lid open.
+    </p>
+
+    <h2>3. Turn sleep off with one Terminal command</h2>
+    <p>This keeps the Mac awake on battery with the lid closed. It asks for your password:</p>
+    <pre><code>{on}</code></pre>
+    <p>Turn sleep back on as soon as the download is done:</p>
+    <pre><code>{off}</code></pre>
+    <p>
+      The setting isn’t in Apple’s pmset manual, so treat it as temporary. Never put the Mac in a bag while it is on: it stays
+      awake, gets warm and uses the battery.
+    </p>
+
+    <h2>4. Turn on Wake for network access</h2>
+    <p>
+      In System Settings &gt; Battery &gt; Options, choose when to allow Wake for network access. It lets
+      {' '}<a href="https://support.apple.com/guide/mac-help/mh27905/mac" rel="noopener">other devices wake your Mac to reach
+      things it shares</a>. It won’t keep a download running, and it can
+      {' '}<a href="/blog/macbook-battery-draining-lid-closed">use battery with the lid closed</a>.
+    </p>
+
+    <h2>5. Fix Wi-Fi that won’t come back when you open the lid</h2>
+    <ol>
+      <li>Turn Wi-Fi off and on from the menu bar.</li>
+      <li>Install any macOS update in System Settings &gt; General &gt; Software Update.</li>
+      <li>Forget the network in System Settings &gt; Wi-Fi &gt; Advanced, then join it again. Have the password ready.</li>
+      <li>Restart the router if other devices are slow to connect too.</li>
+    </ol>
+
+    <h2>Hear when the lid opens and closes</h2>
+    <p>
+      <a href="/">LidShutter</a> plays one sound when you open the lid and another when you close it, from the menu bar, for
+      {' '}{formatUsd(regularUsd)} once. It doesn’t keep the Mac awake or change sleep. To check whether the Mac really slept,
+      see <a href="/blog/macbook-not-sleeping-when-lid-closed">MacBook not sleeping when the lid is closed</a>.
+    </p>
+
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p>
+      Spotted a mistake? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will correct it.
+    </p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/blog/keep-music-playing-macbook-lid-closed">Keep music playing with your MacBook lid closed</a></li>
+      <li><a href="/blog/macbook-lid-close-settings">MacBook lid close settings</a></li>
+      <li><a href="/blog/macbook-clamshell-mode-without-charger">Clamshell mode without a charger</a></li>
+      <li><a href="/blog/macbook-battery-draining-lid-closed">MacBook battery draining with the lid closed</a></li>
+    </ul>
+  </Prose>
+</Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  :global(.body pre) {
+    overflow-x: auto;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.06);
+    font-size: 14px;
+    white-space: pre-wrap;
+  }
+</style>
