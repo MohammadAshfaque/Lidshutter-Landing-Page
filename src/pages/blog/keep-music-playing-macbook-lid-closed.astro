@@ -8,11 +8,17 @@ import { displayDate, posts } from '../../data/posts';
 const post = posts.musicLidClosed;
 const { path, headline, summary } = post;
 
+// Amphetamine facts match the clamshell guide (its own Mac App Store listing); keep the two pages in step.
+// caffeinate: its manual page only promises to stop idle sleep, so it is not offered as a fix here.
 // Lid Keeper facts come from its own page, https://lidkeeper.com, read on December 16, 2026.
 const faqs = [
   {
     q: 'Can a MacBook play music with the lid closed?',
     a: 'Not by default. macOS puts a MacBook to sleep when the lid closes, which stops audio. It keeps playing in clamshell mode (power plus an external display and a keyboard or mouse), with a keep-awake app that supports a closed lid, or when sleep is turned off with sudo pmset -a disablesleep 1.',
+  },
+  {
+    q: 'Does caffeinate keep music playing with the lid closed?',
+    a: 'Don’t count on it. Its manual says caffeinate stops the Mac from sleeping when it is idle; closing the lid is a separate trigger, and people report the Mac still sleeps. Use one of the three methods on this page instead.',
   },
   {
     q: 'How do I turn sleep back on after disablesleep?',
@@ -26,7 +32,7 @@ const faqs = [
 ---
 
 <Base
-  title="Keep Music Playing With Your MacBook Lid Closed (Spotify)"
+  title="Keep Music Playing With MacBook Lid Closed (3 Free Fixes)"
   description={summary}
   home={false}
   schema={[
@@ -47,6 +53,18 @@ const faqs = [
       keep-awake app that supports a closed lid, or turn sleep off with one Terminal command and turn it back on when you
       are done.
     </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Method</th><th>Works on battery?</th><th>Free?</th><th>Best for</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="#app">Amphetamine (keep-awake app)</a></td><td>Yes</td><td>Yes</td><td>Music with no external display</td></tr>
+          <tr><td><a href="#pmset">pmset command in Terminal</a></td><td>Yes</td><td>Yes, built in</td><td>A one-off, with nothing to install</td></tr>
+          <tr><td><a href="#clamshell">Clamshell mode</a></td><td>No, needs the power adapter</td><td>Yes, if you own a display</td><td>A desk with a monitor</td></tr>
+        </tbody>
+      </table>
+    </div>
 
     <h2>Why does music stop when I close my MacBook lid?</h2>
     <p>
@@ -56,22 +74,25 @@ const faqs = [
       the Mac has to stay awake.
     </p>
 
-    <h2>Option 1: Clamshell mode with an external display</h2>
+    <h2 id="clamshell">Option 1: Clamshell mode with an external display</h2>
     <p>
       Apple’s built-in way. Connect the power adapter, an external display, and a keyboard or mouse, then close the lid.
       The Mac stays awake and uses the external display as its screen, so music keeps playing. It doesn’t work on battery
       or without a display; for that, see <a href="/blog/macbook-clamshell-mode-without-charger">clamshell mode without a charger</a>.
     </p>
 
-    <h2>Option 2: A keep-awake app with closed-lid support</h2>
+    <h2 id="app">Option 2: A keep-awake app with closed-lid support</h2>
     <p>
-      Some apps keep the Mac awake with the lid shut and no display. One example is
+      Some apps keep the Mac awake with the lid shut and no display.
+      {' '}<a href="https://apps.apple.com/us/app/amphetamine/id937984704?mt=12" rel="noopener">Amphetamine</a> is free on
+      the Mac App Store and can keep a MacBook awake while its lid is closed; on Apple silicon laptops it recommends adding
+      Power Protect, a separate download it offers. A paid one is
       {' '}<a href="https://lidkeeper.com/" rel="noopener">Lid Keeper</a> ($2.99 once, macOS 15 or later, Apple silicon and
       Intel), which works on battery or power, watches the temperature, and lets the Mac sleep again if it runs hot or the
       battery drops to 5%. Check the app’s own page for which macOS versions it supports.
     </p>
 
-    <h2>Option 3: Turn sleep off with pmset (and how to undo it)</h2>
+    <h2 id="pmset">Option 3: Turn sleep off with pmset (and how to undo it)</h2>
     <p>Open Terminal (Applications &gt; Utilities) and run:</p>
     <pre><code>sudo pmset -a disablesleep 1</code></pre>
     <p>Enter your Mac password when asked. When you are done, turn sleep back on:</p>
@@ -82,7 +103,7 @@ const faqs = [
     </p>
 
     <h2>Does Bluetooth audio keep playing with the lid closed?</h2>
-    <p>{faqs[2].a}</p>
+    <p>{faqs[3].a}</p>
 
     <h2>Is it safe? Heat, battery and bags</h2>
     <p>

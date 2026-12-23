@@ -1,0 +1,141 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { formatUsd, regularUsd, site } from '../../data/site';
+import { displayDate, posts } from '../../data/posts';
+import { totalSoundCount } from '../../data/sounds';
+
+const post = posts.trackpadClick;
+const { path, headline, summary } = post;
+
+// Checked on December 23, 2026: the setting names and "you'll see only some of the options" come from Apple's macOS 27
+// guide (mchlp1226), and Force Touch vs mechanical trackpads from Apple's support page 102309. Apple publishes no list of
+// Macs with Quiet Click, and owners' reports conflict, so this page names no models. Re-check before changing.
+
+const faqs = [
+  {
+    q: 'Can you turn off the MacBook trackpad click sound?',
+    a: 'Yes, if your trackpad has the Quiet Click option: turn it on in System Settings > Trackpad > Point & Click. If it isn’t there, turn on Tap to click and tap instead of pressing, which makes no click.',
+  },
+  {
+    q: 'Why is Quiet Click missing in my MacBook Trackpad settings?',
+    a: 'Apple says you see only some trackpad options, depending on your Mac or trackpad, so a missing Quiet Click usually means yours doesn’t offer it. Use Tap to click for silent clicks, and set Click to Light for an easier press.',
+  },
+  {
+    q: 'Is the MacBook trackpad click real?',
+    a: 'On a Force Touch trackpad, the click you feel is haptic feedback, not a button moving. Apple says trackpads without Force Touch have a mechanical click instead.',
+  },
+  {
+    q: 'Does the Mac’s volume or Mute key change the trackpad click?',
+    a: 'No. The click comes from the trackpad itself, not the speakers, so muting the Mac doesn’t silence it. Use Quiet Click or Tap to click.',
+  },
+];
+---
+
+<Base
+  title="MacBook Trackpad Click Sound: Turn Off or Fix Quiet Click"
+  description={summary}
+  home={false}
+  schema={[
+    organization,
+    article(post),
+    faqSchema(faqs),
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: headline, path },
+    ]),
+  ]}
+>
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
+    <p>
+      <strong>Short answer:</strong> open System Settings &gt; Trackpad &gt; Point &amp; Click and turn on “Quiet Click” if
+      your Mac shows it. If it doesn’t, turn on “Tap to click” and tap instead of pressing: a tap makes no click at all.
+      Setting “Click” to Light also means you don’t have to press as hard.
+    </p>
+
+    <h2>Where the trackpad click sound comes from</h2>
+    <p>
+      Most modern MacBooks have a Force Touch trackpad. It senses how hard you press, and the click you feel is haptic
+      feedback rather than a button moving down. Trackpads without Force Touch have a real mechanical click
+      (<a href="https://support.apple.com/en-us/102309" rel="noopener">Apple explains the difference</a>). To check yours,
+      look for “Force Click and haptic feedback” in Trackpad settings: it only appears with a Force Touch trackpad.
+    </p>
+
+    <h2>How to turn on Quiet Click or a lighter click</h2>
+    <ol>
+      <li>Open the Apple menu &gt; System Settings.</li>
+      <li>Click Trackpad in the sidebar (you may need to scroll down), then Point &amp; Click.</li>
+      <li>Turn on <strong>Quiet Click</strong>, if it’s listed.</li>
+      <li>Set <strong>Click</strong> to Light, so a softer press is enough.</li>
+    </ol>
+
+    <h2>How to click silently with Tap to click</h2>
+    <p>
+      In the same Point &amp; Click pane, turn on <strong>Tap to click</strong>. A light tap with one finger now clicks, and
+      a two-finger tap can do a secondary click. Nothing is pressed, so there is no click to hear. Pressing the trackpad
+      still works, and still clicks.
+    </p>
+
+    <h2>Why is Quiet Click missing on my MacBook?</h2>
+    <p>
+      Apple’s guide still lists Quiet Click, but says you see only some of the options depending on the Mac or trackpad
+      you’re using (<a href="https://support.apple.com/guide/mac-help/change-trackpad-settings-mchlp1226/mac" rel="noopener">Apple’s
+      trackpad settings</a>). Apple doesn’t publish which models have it, and owners of several newer MacBook Pros say
+      theirs doesn’t. No setting brings it back, so Tap to click is the quiet option there.
+    </p>
+
+    <h2>Trackpad clicking too loudly, or clicking on its own?</h2>
+    <ul>
+      <li><strong>Clicks you didn’t mean:</strong> turn Tap to click off for a while. A resting palm or thumb can count as a tap.</li>
+      <li><strong>Clicks with nobody touching it:</strong> disconnect other mice and trackpads, then restart the Mac.</li>
+      <li><strong>Sticky or uneven clicks:</strong> shut down, wipe the trackpad with a soft, slightly damp cloth, and take off any case or trackpad cover.</li>
+      <li>
+        <strong>A trackpad that is raised, tilted or suddenly hard to press:</strong> stop using the Mac and have Apple or a
+        repair shop look at it. A swollen battery can push the trackpad up.
+      </li>
+    </ul>
+    <p>
+      Noise from the screen end instead? See <a href="/blog/macbook-hinge-clicking-sound">MacBook hinge clicking</a>.
+    </p>
+
+    <h2>Want sound and vibration on purpose?</h2>
+    <p>
+      <a href="/">LidShutter</a> plays one of {totalSoundCount} original sounds when you open your MacBook lid and another
+      when you close it. On a Force Touch trackpad it can also buzz along with the sound while your finger rests there, and
+      you can turn that off. It works on any MacBook with {site.requirements}, for {formatUsd(regularUsd)} once.
+    </p>
+
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p>
+      Spotted a mistake? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will correct it.
+    </p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/blog/mac-keyboard-sound-apps">Keyboard sound apps for Mac</a></li>
+      <li><a href="/blog/mac-volume-change-sound">Turn off the Mac volume change sound</a></li>
+      <li><a href="/blog/turn-off-screenshot-sound-mac">Turn off the screenshot sound on Mac</a></li>
+      <li><a href="/blog/change-mac-startup-sound">Turn the Mac startup sound on or off</a></li>
+    </ul>
+  </Prose>
+</Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+</style>

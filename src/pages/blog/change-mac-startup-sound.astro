@@ -1,0 +1,145 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { formatUsd, regularUsd, site } from '../../data/site';
+import { displayDate, posts } from '../../data/posts';
+import { totalSoundCount } from '../../data/sounds';
+
+const post = posts.startupSound;
+const { path, headline, summary } = post;
+
+// Steps by macOS version come from Apple's support page 102230, read on December 23, 2026. The label "Play sound on
+// startup" and the StartupMute setting (any value but 0 mutes) were both read in macOS 27.3's own Sound settings
+// extension (Sound.appex) the same day. Apple doesn't say where the chime is stored, so this page doesn't either.
+const off = 'sudo nvram StartupMute=%01';
+const on = 'sudo nvram StartupMute=%00';
+
+const faqs = [
+  {
+    q: 'Can you change the MacBook startup sound to a custom sound?',
+    a: 'No. macOS has no setting to replace the startup chime with your own audio file; you can only turn it on or off in System Settings > Sound. To hear a sound of your choice when you open your MacBook, use a lid-open sound app such as LidShutter instead.',
+  },
+  {
+    q: 'How do I turn off the Mac startup sound?',
+    a: `On macOS Ventura 13 or later, open System Settings > Sound and turn off “Play sound on startup”. On Big Sur 11 or Monterey 12, it is in System Preferences > Sound > Sound Effects. In Terminal, ${off} does the same.`,
+  },
+  {
+    q: 'Why doesn’t my MacBook play the startup sound when I open the lid?',
+    a: 'Because opening the lid usually wakes the Mac from sleep, and the chime only plays when the Mac starts up. macOS wakes silently unless an app or a script adds a sound.',
+  },
+  {
+    q: 'How do I turn the Mac startup sound back on?',
+    a: `Turn on “Play sound on startup” in System Settings > Sound, or run ${on} in Terminal. Restart the Mac to hear it.`,
+  },
+];
+---
+
+<Base
+  title="Can You Change the Mac Startup Sound? Turn On/Off (2026)"
+  description={summary}
+  home={false}
+  schema={[
+    organization,
+    article(post),
+    faqSchema(faqs),
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: headline, path },
+    ]),
+  ]}
+>
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
+    <p>
+      <strong>Short answer:</strong> no, macOS has no setting to replace the startup chime with another sound. You can only
+      turn it on or off, in System Settings &gt; Sound &gt; “Play sound on startup”. If you want your Mac to greet you with
+      a sound you picked, add one for when you open the lid instead.
+    </p>
+
+    <h2>Turn the Mac startup sound on or off in System Settings</h2>
+    <p>On macOS Ventura 13 or later:</p>
+    <ol>
+      <li>Open the Apple menu &gt; System Settings.</li>
+      <li>Click Sound in the sidebar.</li>
+      <li>Turn <strong>Play sound on startup</strong> on or off.</li>
+    </ol>
+    <p>
+      On Big Sur 11 or Monterey 12, go to System Preferences &gt; Sound &gt; Sound Effects and use the same setting. Apple
+      says earlier versions of macOS have no setting for it
+      (<a href="https://support.apple.com/en-us/102230" rel="noopener">Apple’s steps</a>).
+    </p>
+
+    <h2>Mute or unmute the startup chime in Terminal</h2>
+    <p>The switch in System Settings uses a stored value called <code>StartupMute</code>. To mute the chime, run:</p>
+    <pre><code>{off}</code></pre>
+    <p>To bring it back:</p>
+    <pre><code>{on}</code></pre>
+    <p>
+      Enter your Mac password when asked. The switch is the easier way; the command helps if you set up Macs from a script.
+    </p>
+
+    <h2>Why your Mac startup sound isn’t playing</h2>
+    <ul>
+      <li><strong>The setting is off.</strong> Check “Play sound on startup” first.</li>
+      <li>
+        <strong>The Mac woke up, it didn’t start up.</strong> Opening the lid of a sleeping MacBook wakes it, and waking is
+        silent. Choose Apple menu &gt; Restart to test the chime.
+      </li>
+      <li>
+        <strong>Your Mac or macOS version.</strong> Apple says whether you hear a chime depends on which Mac and which macOS
+        you use.
+      </li>
+    </ul>
+
+    <h2>Startup chime or wake sound: which one do you want?</h2>
+    <p>
+      The chime plays when the Mac starts up. Most days a MacBook only sleeps and wakes, so you rarely hear it. A sound for
+      each time you open the lid is a different thing, and macOS doesn’t have one.
+    </p>
+    <p>
+      <a href="/">LidShutter</a> adds it: pick one of {totalSoundCount} original sounds for opening the lid and another for
+      closing it. It plays on every lid open, with no restart, on any MacBook with {site.requirements},
+      {' '}{site.processors}, for {formatUsd(regularUsd)} once. Prefer free and don’t mind Terminal? See the
+      {' '}<a href="/blog/play-a-sound-when-you-open-your-macbook#free-method">free wake sound script</a>.
+    </p>
+
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p>
+      Spotted a mistake? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will correct it.
+    </p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/blog/play-a-sound-when-you-open-your-macbook">Play a sound when you open your MacBook</a></li>
+      <li><a href="/blog/custom-alert-sounds-mac">Add custom alert sounds on Mac</a></li>
+      <li><a href="/blog/macbook-charging-sound">Turn off the MacBook charging sound</a></li>
+      <li><a href="/blog/mac-volume-change-sound">Turn off the Mac volume change sound</a></li>
+    </ul>
+  </Prose>
+</Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  :global(.body pre) {
+    overflow-x: auto;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.06);
+    font-size: 14px;
+  }
+</style>

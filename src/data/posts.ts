@@ -20,7 +20,7 @@ export const posts = {
     summary:
       `No. macOS plays nothing when you open a MacBook lid, and the startup chime only plays at boot. How to add a lid-open sound: a free script or LidShutter, ${formatUsd(regularUsd)} once.`,
     published: '2026-10-07',
-    modified: '2026-12-11',
+    modified: '2026-12-23',
   },
   vsLidtone: {
     path: '/blog/lidshutter-vs-lidtone',
@@ -50,9 +50,9 @@ export const posts = {
     path: '/blog/macbook-lid-angle-sound',
     headline: 'Which MacBooks have a lid angle sensor, and what it means for lid sounds',
     summary:
-      'Air M1: No. Air M2/M3/M4: Yes. 14/16-inch Pro (2021+): Yes. 13-inch Pro M1/M2: No. Check your MacBook’s lid sensor and see which apps use it.',
+      'Which MacBooks have a lid angle sensor, how apps read the hinge angle in real time, and how to play a sound on lid open or close even without the sensor.',
     published: '2026-10-07',
-    modified: '2026-12-20',
+    modified: '2026-12-23',
   },
   soundsInCode: {
     path: '/blog/sounds-made-in-code',
@@ -68,15 +68,15 @@ export const posts = {
     summary:
       'Lidtone, LidShutter, SoundsMac, Noisy Laptop, Maclap, TapNoise, Crack, ShutIt and Shut. compared: price, open and close sounds, Intel support and which need a lid angle sensor.',
     published: '2026-12-03',
-    modified: '2026-12-22',
+    modified: '2026-12-23',
   },
   musicLidClosed: {
     path: '/blog/keep-music-playing-macbook-lid-closed',
     headline: 'How to keep music playing when your MacBook lid is closed',
     summary:
-      'Stop Spotify or Apple Music from pausing when you close your MacBook lid. 3 fixes that work in 2026 (clamshell, a keep-awake app, or 1 Terminal command).',
+      'Keep Spotify or Apple Music playing when your MacBook lid is closed, with or without an external monitor. 3 free fixes: an app, a command, or clamshell mode.',
     published: '2026-12-16',
-    modified: '2026-12-20',
+    modified: '2026-12-23',
   },
   sensorApps: {
     path: '/blog/macbook-lid-angle-sensor-apps',
@@ -84,7 +84,7 @@ export const posts = {
     summary:
       'Mac apps that read the MacBook lid angle sensor: lid sounds, creaks, screen effects and automations. Which Macs have the sensor, and what works without one.',
     published: '2026-12-16',
-    modified: '2026-12-16',
+    modified: '2026-12-23',
   },
   chargingSound: {
     path: '/blog/macbook-charging-sound',
@@ -92,7 +92,7 @@ export const posts = {
     summary:
       'Stop a MacBook repeating the charging sound, or mute the plug-in chime with 1 working Terminal command. Plus checks for a loose USB-C or MagSafe charger.',
     published: '2026-12-17',
-    modified: '2026-12-20',
+    modified: '2026-12-23',
   },
   keyboardApps: {
     path: '/blog/mac-keyboard-sound-apps',
@@ -100,7 +100,7 @@ export const posts = {
     summary:
       'Make your MacBook keyboard sound like a mechanical keyboard. Free and paid typing sound apps for Mac compared: sound packs, permissions, price and privacy.',
     published: '2026-12-17',
-    modified: '2026-12-17',
+    modified: '2026-12-23',
   },
   clamshellBattery: {
     path: '/blog/macbook-clamshell-mode-without-charger',
@@ -116,7 +116,7 @@ export const posts = {
     summary:
       'Want your own alert sound on Mac? Convert any clip to AIFF with one built-in Terminal command, drop it in ~/Library/Sounds, and pick it in System Settings.',
     published: '2026-12-18',
-    modified: '2026-12-18',
+    modified: '2026-12-23',
   },
   screenshotSound: {
     path: '/blog/turn-off-screenshot-sound-mac',
@@ -124,7 +124,7 @@ export const posts = {
     summary:
       'Mute the Mac camera shutter sound in 10 seconds: one System Settings switch, or a quick mute for a single screenshot, plus what else that switch silences.',
     published: '2026-12-19',
-    modified: '2026-12-19',
+    modified: '2026-12-23',
   },
   lidCloseSettings: {
     path: '/blog/macbook-lid-close-settings',
@@ -148,7 +148,7 @@ export const posts = {
     summary:
       'Stop the pop your Mac plays when you change the volume: one switch in System Settings > Sound. What it silences, and what it leaves on.',
     published: '2026-12-21',
-    modified: '2026-12-21',
+    modified: '2026-12-23',
   },
   blackScreen: {
     path: '/blog/macbook-black-screen-when-opening-lid',
@@ -173,6 +173,22 @@ export const posts = {
       'MacBook dropping Wi-Fi or stopping downloads when you shut the lid? See why sleep pauses your connection and 5 ways to stay online or reconnect faster.',
     published: '2026-12-22',
     modified: '2026-12-22',
+  },
+  startupSound: {
+    path: '/blog/change-mac-startup-sound',
+    headline: 'Can you change the Mac startup sound? What macOS allows, and how to get a custom open sound',
+    summary:
+      'Can you change the Mac startup sound? No, macOS only lets you turn the chime on or off. Here is how to do both, plus a custom sound when you open the lid.',
+    published: '2026-12-23',
+    modified: '2026-12-23',
+  },
+  trackpadClick: {
+    path: '/blog/macbook-trackpad-click-sound',
+    headline: 'MacBook trackpad click sound: how to make it quiet, or fix a loud click',
+    summary:
+      'Make your MacBook trackpad quieter or fix a loud click. Exact System Settings steps for Quiet Click, a lighter press and silent Tap to click.',
+    published: '2026-12-23',
+    modified: '2026-12-23',
   },
   batteryDrain: {
     path: '/blog/macbook-battery-draining-lid-closed',
