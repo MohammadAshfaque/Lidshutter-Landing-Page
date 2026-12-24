@@ -1,0 +1,167 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { formatUsd, regularUsd, site } from '../../data/site';
+import { totalSoundCount } from '../../data/sounds';
+import { displayDate, posts } from '../../data/posts';
+
+const post = posts.speakerPopping;
+const { path, headline, summary } = post;
+
+// Checked on December 24, 2026. Apple has no page about popping built-in speakers that we could find. Restarting coreaudiod
+// and setting 48,000 Hz are fixes Mac owners report in Apple Community threads, so they are worded as worth trying, not as
+// certain. From Apple: Audio MIDI Setup's Format menu (guide/audio-midi-setup/ams59f301fda), Bluetooth headphones popping
+// while their microphone is in use (en-us/102217) and Apple Diagnostics steps (en-us/102550).
+const restartAudio = 'sudo killall coreaudiod';
+
+const faqs = [
+  {
+    q: 'Why is my MacBook speaker making a popping or crackling sound?',
+    a: `It can be macOS audio software, one app, or the speaker itself. Restart Core Audio with ${restartAudio}, then set the speakers to 48,000 Hz in Audio MIDI Setup. If the noise stays in every app, test the hardware.`,
+  },
+  {
+    q: 'How do I tell if my MacBook speaker is blown or if it is a software bug?',
+    a: 'Play the same audio through headphones. If they pop too, look at the app, the file or macOS. If headphones are clean and the MacBook speakers still distort after a restart and in safe mode, the speakers may need service.',
+  },
+  {
+    q: 'Is it safe to run sudo killall coreaudiod?',
+    a: 'It stops the macOS audio service, and macOS starts it again by itself. Sound cuts out for a moment, so finish calls and recordings first. Restarting the Mac does the same job without Terminal.',
+  },
+  {
+    q: 'Can a MacBook play a sound when you open or close the lid?',
+    a: `macOS has no lid sound setting. LidShutter (${formatUsd(regularUsd)} once) plays one of ${totalSoundCount} sounds when you open or close the lid of any Apple silicon or Intel MacBook.`,
+  },
+];
+---
+
+<Base
+  title="MacBook Speaker Popping or Crackling? 6 Fast Fixes (2026)"
+  description={summary}
+  home={false}
+  schema={[
+    organization,
+    article(post),
+    faqSchema(faqs),
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: headline, path },
+    ]),
+  ]}
+>
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
+    <p>
+      <strong>Short answer: restart the Mac’s audio service first.</strong> Run <code>{restartAudio}</code> in Terminal, then
+      open Audio MIDI Setup and set your MacBook speakers to 48,000 Hz. If the popping is gone, it was software. If headphones
+      sound clean but the speakers still crackle in every app, the speakers may need a repair.
+    </p>
+
+    <h2>Quick check: software glitch or blown speaker?</h2>
+    <p>Play the same song through the MacBook speakers, then through headphones.</p>
+    <ul>
+      <li><strong>Both pop:</strong> it is probably the app, the file or macOS, not the speakers. Start with fix 1.</li>
+      <li><strong>Only the speakers pop:</strong> try fixes 1 to 5, then check the hardware in fix 6.</li>
+      <li><strong>Only one app pops:</strong> update or reinstall that app, and turn off any equalizer in it.</li>
+      <li>
+        <strong>Only Bluetooth headphones pop:</strong> quit apps that use their microphone. Apple says you
+        {' '}<a href="https://support.apple.com/en-us/102217" rel="noopener">might hear static or popping</a> while it is in use.
+      </li>
+    </ul>
+
+    <h2>1. Restart Core Audio with one Terminal command</h2>
+    <p>Core Audio is the part of macOS that plays sound. This restarts it, and asks for your password:</p>
+    <pre><code>{restartAudio}</code></pre>
+    <p>
+      Sound stops for a moment and comes back by itself. Quit and reopen the app you were listening in. Prefer not to use
+      Terminal? Restart the Mac instead. Some owners say the noise returns later, so go on to fix 2 if it does.
+    </p>
+
+    <h2>2. Set the speakers to 48,000 Hz in Audio MIDI Setup</h2>
+    <ol>
+      <li>Open Audio MIDI Setup (Applications &gt; Utilities).</li>
+      <li>Select your MacBook speakers in the sidebar.</li>
+      <li>Open the <a href="https://support.apple.com/guide/audio-midi-setup/set-up-audio-devices-ams59f301fda/mac" rel="noopener">Format menu</a> and choose 48,000 Hz.</li>
+    </ol>
+    <p>Already on 48,000 Hz? Pick another rate, then switch back.</p>
+
+    <h2>3. Close busy tabs and audio apps</h2>
+    <p>
+      Audio can stutter when the Mac is overloaded. Open Activity Monitor, click CPU, and quit what is at the top. Then quit
+      apps that handle sound, such as Zoom, Discord, equalizers and virtual audio devices, one at a time.
+    </p>
+
+    <h2>4. Check Sound settings and update macOS</h2>
+    <p>
+      A single pop each time you press a volume key is normal: it is a macOS sound you can
+      {' '}<a href="/blog/mac-volume-change-sound">turn off</a>. A chime that repeats while charging is
+      {' '}<a href="/blog/macbook-charging-sound">the charging sound</a>. For anything else, check in System Settings &gt; Sound
+      that the output is your MacBook speakers and Balance is centered, then install any update in General &gt; Software Update.
+    </p>
+
+    <h2>5. Test in safe mode</h2>
+    <p>
+      Safe mode starts the Mac without your login items and extra software. On Apple silicon: shut down, hold the power button
+      until startup options appear, select your disk, then hold Shift and click Continue in Safe Mode. If the popping stops
+      there, something you installed is the likely cause.
+    </p>
+
+    <h2>6. Check the speakers themselves</h2>
+    <p>
+      Look at the speaker grilles for dust, and brush them gently with a soft, dry brush. Don’t push anything into the holes.
+      Then run <a href="https://support.apple.com/en-us/102550" rel="noopener">Apple Diagnostics</a>, which looks for hardware
+      faults. If the crackle stays, or it began after a spill or a drop, contact Apple or a repair shop.
+    </p>
+    <p>
+      Does the noise come only when you move the screen? That is the hinge, not the speakers. See
+      {' '}<a href="/blog/macbook-hinge-clicking-sound">MacBook hinge clicking when opening the lid</a>.
+    </p>
+
+    <h2>Want a sound on purpose?</h2>
+    <p>
+      Once your speakers are clean, <a href="/">LidShutter</a> plays a sound when you open your MacBook and another when you
+      close it. It has {totalSoundCount} sounds, <a href="/blog/sounds-made-in-code">all made in code</a>, for
+      {' '}{formatUsd(regularUsd)} once. It won’t fix crackling speakers. Already use a lid sound app and hear nothing? See
+      {' '}<a href="/blog/macbook-lid-sound-not-working">lid sound not working</a>.
+    </p>
+
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p>
+      Spotted a mistake? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will correct it.
+    </p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/blog/macbook-hinge-clicking-sound">MacBook hinge clicking when opening the lid</a></li>
+      <li><a href="/blog/mac-volume-change-sound">Turn off the Mac volume change sound</a></li>
+      <li><a href="/blog/macbook-charging-sound">Turn off the MacBook charging sound</a></li>
+      <li><a href="/blog/macbook-lid-sound-not-working">MacBook lid sound not working</a></li>
+    </ul>
+  </Prose>
+</Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  :global(.body pre) {
+    overflow-x: auto;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.06);
+    font-size: 14px;
+    white-space: pre-wrap;
+  }
+</style>

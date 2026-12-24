@@ -66,9 +66,9 @@ export const posts = {
     path: '/blog/mac-lid-sound-apps-compared',
     headline: 'Mac apps that play a sound when you open or close the lid, compared',
     summary:
-      'Lidtone, LidShutter, SoundsMac, Noisy Laptop, Maclap, TapNoise, Crack, ShutIt and Shut. compared: price, open and close sounds, Intel support and which need a lid angle sensor.',
+      'Compare 13 Mac lid sound apps in 2026: LidShutter, Lidtone, Lidio, SoundsMac, RustyMac and more. Price, open/close sounds, Intel and sensor support.',
     published: '2026-12-03',
-    modified: '2026-12-23',
+    modified: '2026-12-24',
   },
   musicLidClosed: {
     path: '/blog/keep-music-playing-macbook-lid-closed',
@@ -92,7 +92,7 @@ export const posts = {
     summary:
       'Stop a MacBook repeating the charging sound, or mute the plug-in chime with 1 working Terminal command. Plus checks for a loose USB-C or MagSafe charger.',
     published: '2026-12-17',
-    modified: '2026-12-23',
+    modified: '2026-12-24',
   },
   keyboardApps: {
     path: '/blog/mac-keyboard-sound-apps',
@@ -130,9 +130,9 @@ export const posts = {
     path: '/blog/macbook-lid-close-settings',
     headline: 'MacBook lid close settings: how to change what closing the lid does',
     summary:
-      'What closing your MacBook lid does on macOS, and what you can change: lock with a password, stay awake with the lid shut, or add a lid sound.',
+      'Change what happens when you close your MacBook lid: lock instantly, keep it awake, or add a lid close sound. Exact 2026 steps.',
     published: '2026-12-19',
-    modified: '2026-12-22',
+    modified: '2026-12-24',
   },
   notSleeping: {
     path: '/blog/macbook-not-sleeping-when-lid-closed',
@@ -140,7 +140,7 @@ export const posts = {
     summary:
       'MacBook stays warm or awake after you shut the lid? Find the app or device blocking sleep in 30 seconds with pmset, and fix it for good.',
     published: '2026-12-20',
-    modified: '2026-12-20',
+    modified: '2026-12-24',
   },
   volumeSound: {
     path: '/blog/mac-volume-change-sound',
@@ -148,7 +148,7 @@ export const posts = {
     summary:
       'Stop the pop your Mac plays when you change the volume: one switch in System Settings > Sound. What it silences, and what it leaves on.',
     published: '2026-12-21',
-    modified: '2026-12-23',
+    modified: '2026-12-24',
   },
   blackScreen: {
     path: '/blog/macbook-black-screen-when-opening-lid',
@@ -164,7 +164,7 @@ export const posts = {
     summary:
       'MacBook Air or Pro clicking, creaking or popping when you open the lid? Check 5 likely causes, what is safe to try yourself, and when to book a repair.',
     published: '2026-12-22',
-    modified: '2026-12-22',
+    modified: '2026-12-24',
   },
   wifiLidClosed: {
     path: '/blog/macbook-wifi-disconnects-lid-closed',
@@ -172,7 +172,7 @@ export const posts = {
     summary:
       'MacBook dropping Wi-Fi or stopping downloads when you shut the lid? See why sleep pauses your connection and 5 ways to stay online or reconnect faster.',
     published: '2026-12-22',
-    modified: '2026-12-22',
+    modified: '2026-12-24',
   },
   startupSound: {
     path: '/blog/change-mac-startup-sound',
@@ -197,6 +197,22 @@ export const posts = {
       'Losing battery overnight with your MacBook lid shut? Run one pmset command to see what woke it, turn off hidden wake triggers, and stop the drain.',
     published: '2026-12-20',
     modified: '2026-12-22',
+  },
+  speakerPopping: {
+    path: '/blog/macbook-speaker-popping-sound',
+    headline: 'MacBook speaker popping or crackling sound: 6 fast fixes',
+    summary:
+      'MacBook speaker popping or crackling? Restart Core Audio, set 48,000 Hz in Audio MIDI Setup, and check if it is macOS or a blown speaker.',
+    published: '2026-12-24',
+    modified: '2026-12-24',
+  },
+  bluetoothLidClosed: {
+    path: '/blog/macbook-bluetooth-when-lid-closed',
+    headline: 'Stop MacBook Bluetooth staying connected when the lid is closed',
+    summary:
+      'Stop your closed MacBook from hijacking AirPods or Bluetooth speakers: fix AirPods switching, cut background wakes, or turn Bluetooth off on sleep.',
+    published: '2026-12-24',
+    modified: '2026-12-24',
   },
 } satisfies Record<string, Post>;
 

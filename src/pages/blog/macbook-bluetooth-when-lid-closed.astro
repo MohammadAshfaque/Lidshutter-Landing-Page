@@ -1,0 +1,167 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { formatUsd, regularUsd, site } from '../../data/site';
+import { displayDate, posts } from '../../data/posts';
+
+const post = posts.bluetoothLidClosed;
+const { path, headline, summary } = post;
+
+// Checked on December 24, 2026. AirPods steps: Apple's support.apple.com/en-us/104988, labels also read in macOS 27.3.
+// Bluesnooze and blueutil facts come from their own GitHub READMEs, the ~/.sleep and ~/.wakeup files from Homebrew's
+// SleepWatcher notes. macOS 27.3's Bluetooth settings have no "Allow Bluetooth devices to wake this computer" option.
+// We haven't run the SleepWatcher script on a sleeping Mac ourselves; the page says to test it.
+const install = 'brew install blueutil sleepwatcher';
+const scripts = `printf '#!/bin/sh\\n%s --power 0\\n' "$(which blueutil)" > ~/.sleep
+printf '#!/bin/sh\\n%s --power 1\\n' "$(which blueutil)" > ~/.wakeup
+chmod 755 ~/.sleep ~/.wakeup
+brew services start sleepwatcher`;
+const undo = `brew services stop sleepwatcher
+rm ~/.sleep ~/.wakeup`;
+
+const faqs = [
+  {
+    q: 'Does Bluetooth stay on when a MacBook lid is closed?',
+    a: 'It can. Closing the lid puts the Mac to sleep but doesn’t switch Bluetooth off, and the Mac wakes briefly in the background with the screen dark. During those moments it can connect to headphones or speakers nearby.',
+  },
+  {
+    q: 'How do I stop AirPods connecting to my closed MacBook?',
+    a: 'With the AirPods in your ears and connected to the Mac, open System Settings > Bluetooth, click the Info button next to them, and set Connect to This Mac to When Last Connected to This Mac.',
+  },
+  {
+    q: 'Can macOS turn Bluetooth off automatically when I close the lid?',
+    a: 'There is no setting for it. The free app Bluesnooze turns Bluetooth off when the Mac sleeps and on when it wakes. You can also build it yourself with blueutil and SleepWatcher.',
+  },
+];
+---
+
+<Base
+  title="Stop MacBook Bluetooth Staying Connected When Lid Closed"
+  description={summary}
+  home={false}
+  schema={[
+    organization,
+    article(post),
+    faqSchema(faqs),
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: headline, path },
+    ]),
+  ]}
+>
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
+    <p>
+      <strong>Short answer: closing the lid puts your MacBook to sleep, but it doesn’t turn Bluetooth off, so it can still grab
+      your AirPods or speaker.</strong> For AirPods, set Connect to This Mac to “When Last Connected to This Mac”. For
+      everything else, use the free app Bluesnooze to switch Bluetooth off whenever the Mac sleeps.
+    </p>
+
+    <h2>Why your MacBook stays connected with the lid shut</h2>
+    <p>
+      A sleeping Mac wakes for short moments with the screen off, called DarkWake, to do background work such as Power Nap.
+      Bluetooth is available then, so headphones or a speaker paired with both your phone and your Mac can jump to the Mac. To
+      see these wakes, read <a href="/blog/macbook-battery-draining-lid-closed">what woke your MacBook with the lid closed</a>.
+    </p>
+
+    <h2>1. Stop AirPods switching to a closed MacBook</h2>
+    <ol>
+      <li>Put your AirPods in your ears and connect them to the Mac.</li>
+      <li>Open System Settings &gt; Bluetooth and click the Info button next to them.</li>
+      <li>Select Audio &amp; Routing, if you see it.</li>
+      <li>Set <strong>Connect to This Mac</strong> to <strong>When Last Connected to This Mac</strong>.</li>
+    </ol>
+    <p>
+      These are <a href="https://support.apple.com/en-us/104988" rel="noopener">Apple’s steps</a>. Do the same on your iPhone if
+      it takes the AirPods from your Mac.
+    </p>
+
+    <h2>2. Cut down background wakes</h2>
+    <p>
+      In System Settings &gt; Battery &gt; Options, set Wake for network access to Never, and turn off Power Nap if your Mac
+      shows it. The Mac wakes less often, so it has fewer chances to connect. This doesn’t switch Bluetooth off, so use fix 3 or
+      4 if a speaker still gets taken.
+    </p>
+
+    <h2>3. Disconnect the speaker before you close the lid</h2>
+    <p>
+      Click Control Center &gt; Bluetooth in the menu bar and click the device to disconnect it, or turn Bluetooth off. If you
+      no longer use it with the Mac, forget it in Bluetooth settings. Older guides mention “Allow Bluetooth devices to wake this
+      computer”; that option isn’t in the Bluetooth settings of macOS 27.
+    </p>
+
+    <h2>4. Turn Bluetooth off automatically when the Mac sleeps</h2>
+    <h3>The easy way: Bluesnooze</h3>
+    <p>
+      <a href="https://github.com/odlp/bluesnooze" rel="noopener">Bluesnooze</a> is a free, open source menu bar app for macOS
+      12 or later. It switches Bluetooth off when the Mac sleeps and on when it wakes. Its developer says it doesn’t work with
+      unlocking your Mac with Apple Watch.
+    </p>
+    <h3>The Terminal way: blueutil and SleepWatcher</h3>
+    <p>
+      With <a href="https://brew.sh" rel="noopener">Homebrew</a>, <a href="https://github.com/toy/blueutil" rel="noopener">blueutil</a>
+      {' '}switches Bluetooth and SleepWatcher runs a script on sleep and wake. Install both:
+    </p>
+    <pre><code>{install}</code></pre>
+    <p>
+      Then create the two scripts and start SleepWatcher. This replaces any <code>~/.sleep</code> and <code>~/.wakeup</code>
+      {' '}files you already have:
+    </p>
+    <pre><code>{scripts}</code></pre>
+    <p>
+      Close the lid for a minute and check that your headphones stay with your phone. If nothing changes, see whether macOS is
+      blocking Bluetooth access in System Settings &gt; Privacy &amp; Security &gt; Bluetooth. To undo it:
+    </p>
+    <pre><code>{undo}</code></pre>
+    <p>
+      With Bluetooth off, a Bluetooth keyboard or mouse can’t wake the Mac, so open the lid to wake it.
+    </p>
+
+    <h2>Hear when your MacBook closes and opens</h2>
+    <p>
+      <a href="/">LidShutter</a> plays one sound when you close the lid and another when you open it, on any Apple silicon or
+      Intel MacBook, for {formatUsd(regularUsd)} once. It doesn’t change Bluetooth or sleep. Losing your connection rather than
+      keeping it? See <a href="/blog/macbook-wifi-disconnects-lid-closed">MacBook Wi-Fi disconnects when the lid is closed</a>.
+    </p>
+
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p>
+      Spotted a mistake? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will correct it.
+    </p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/blog/macbook-wifi-disconnects-lid-closed">MacBook Wi-Fi disconnects when the lid is closed</a></li>
+      <li><a href="/blog/macbook-battery-draining-lid-closed">MacBook battery draining with the lid closed</a></li>
+      <li><a href="/blog/macbook-not-sleeping-when-lid-closed">MacBook not sleeping when the lid is closed</a></li>
+      <li><a href="/blog/macbook-lid-close-settings">MacBook lid close settings</a></li>
+    </ul>
+  </Prose>
+</Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  :global(.body pre) {
+    overflow-x: auto;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.06);
+    font-size: 14px;
+    white-space: pre-wrap;
+  }
+</style>

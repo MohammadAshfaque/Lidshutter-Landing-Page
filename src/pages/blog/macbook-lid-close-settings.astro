@@ -54,10 +54,14 @@ const faqs = [
 >
   <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
     <p>
-      <strong>Short answer:</strong> macOS has no “Do nothing when I close the lid” setting like Windows. Closing a MacBook
-      lid puts it to sleep unless it is in clamshell mode (power adapter, external display, and keyboard or mouse). To keep
-      it awake on battery, use a keep-awake app such as Amphetamine or the temporary <code>pmset disablesleep</code>
-      {' '}command, and turn sleep back on before your Mac goes in a bag.
+      <strong>Quick answer:</strong> macOS has no “choose what closing the lid does” menu like Windows. Use
+      {' '}<strong>System Settings &gt; Lock Screen</strong> to set when it asks for a password, an app like
+      {' '}<strong>Amphetamine</strong> to keep it awake, or <strong>LidShutter</strong> to play a sound when the lid closes.
+    </p>
+    <p>
+      Otherwise, closing the lid puts a MacBook to sleep, unless it is in clamshell mode (power adapter, external display, and
+      keyboard or mouse). On battery you can also use the temporary <code>pmset disablesleep</code> command. Turn sleep back on
+      before your Mac goes in a bag.
     </p>
 
     <h2>Why macOS has no “choose what closing the lid does” menu</h2>
@@ -162,6 +166,7 @@ const faqs = [
       <li><a href="/blog/macbook-battery-draining-lid-closed">MacBook battery draining with the lid closed</a></li>
       <li><a href="/blog/macbook-black-screen-when-opening-lid">MacBook black screen when opening the lid</a></li>
       <li><a href="/blog/macbook-wifi-disconnects-lid-closed">MacBook Wi-Fi disconnects when the lid is closed</a></li>
+      <li><a href="/blog/macbook-bluetooth-when-lid-closed">Stop Bluetooth staying connected when the lid is closed</a></li>
       <li><a href="/blog/macbook-clamshell-mode-without-charger">Clamshell mode without a charger</a></li>
       <li><a href="/blog/keep-music-playing-macbook-lid-closed">Keep music playing with the lid closed</a></li>
       <li><a href="/blog/play-a-sound-when-you-close-your-macbook">Play a sound when you close your MacBook lid</a></li>
