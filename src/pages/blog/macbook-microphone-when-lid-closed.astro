@@ -1,0 +1,164 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { formatUsd, regularUsd, site } from '../../data/site';
+import { totalSoundCount } from '../../data/sounds';
+import { displayDate, posts } from '../../data/posts';
+
+const post = posts.micLidClosed;
+const { path, headline, summary } = post;
+
+// Checked on December 25, 2026. The cut-off, which Macs have it, and that software can't override it come from Apple's Platform
+// Security guide (guide/security/secbbd20b00b). Apple says "lid sensors", such as a Hall effect or hinge angle sensor, so the
+// page doesn't call it a switch in the hinge. Input steps: guide/mac-help/mchlp2567. iPhone microphone: guide/mac-help/mchl77879b8a.
+
+const faqs = [
+  {
+    q: 'Can I use my MacBook microphone with the lid closed?',
+    a: 'Not the built-in one on a MacBook with Apple silicon or an Apple T2 chip. Apple turns it off in hardware whenever the lid is closed. Use a USB microphone, a headset, a display or webcam with a microphone, or your iPhone.',
+  },
+  {
+    q: 'Can a Terminal command or app turn the MacBook microphone on with the lid closed?',
+    a: 'No. Apple says the hardware disconnect is designed to stop any software, even with root or kernel privileges, from using the microphone while the lid is closed.',
+  },
+  {
+    q: 'Does the MacBook camera work with the lid closed?',
+    a: 'No, it can’t see anything. Apple doesn’t disconnect the camera in hardware, because the closed lid blocks its view completely. Use an external webcam or your iPhone.',
+  },
+];
+---
+
+<Base
+  title="MacBook Microphone Not Working With Lid Closed? Why & Fix"
+  description={summary}
+  home={false}
+  schema={[
+    organization,
+    article(post),
+    faqSchema(faqs),
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: headline, path },
+    ]),
+  ]}
+>
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
+    <p>
+      <strong>Short answer: this isn’t a fault.</strong> On every MacBook with Apple silicon or an Apple T2 chip, hardware turns the
+      built-in microphone off whenever the lid is closed, and no setting or command can turn it back on. To talk with the lid
+      closed, use a USB microphone, AirPods or a headset, a display or webcam with a microphone, or your iPhone.
+    </p>
+
+    <h2>Why closing the lid turns the microphone off</h2>
+    <p>
+      It is a privacy feature. A lid sensor detects that the lid is closed, and simple hardware logic cuts the microphone off
+      within about half a second. Apple explains it in its
+      {' '}<a href="https://support.apple.com/guide/security/hardware-microphone-disconnect-secbbd20b00b/web" rel="noopener">Platform Security guide</a>.
+      Open the lid and the microphone is available again.
+    </p>
+
+    <h2>Which MacBooks have the microphone cut-off?</h2>
+    <ul>
+      <li><strong>Apple silicon:</strong> every MacBook with an Apple chip.</li>
+      <li><strong>Intel with the Apple T2 chip:</strong> MacBook Air and MacBook Pro models from 2018 to 2020.</li>
+      <li>
+        <strong>Older Intel models:</strong> Apple doesn’t list this cut-off for them. The microphone is still under a closed lid,
+        so expect poor sound.
+      </li>
+    </ul>
+    <p>
+      To check an Intel Mac, hold Option, choose Apple menu &gt; System Information, and look for the T2 chip under Controller or iBridge.
+    </p>
+
+    <h2>Why no app or Terminal command can bypass it</h2>
+    <p>
+      The disconnect doesn’t depend on macOS. Apple says it is designed to stop any software, even with root or kernel privileges,
+      from using the microphone while the lid is closed. Be careful with any app that promises to switch it back on.
+    </p>
+
+    <h2>4 ways to use a microphone with the lid closed</h2>
+    <p>
+      The Mac has to stay awake first. Connect power, a display, and a keyboard or mouse, or see this
+      {' '}<a href="/blog/macbook-clamshell-mode-without-charger">clamshell mode setup</a> for running on battery.
+    </p>
+    <h3>1. A USB microphone or wired headset</h3>
+    <p>The simplest choice for a desk. Plug it into the Mac or your hub, then select it under Input.</p>
+    <h3>2. AirPods or a Bluetooth headset</h3>
+    <p>
+      Connect it to the Mac, then select it for both Input and Output. If it jumps to another device, see
+      {' '}<a href="/blog/macbook-bluetooth-when-lid-closed">MacBook Bluetooth behavior when the lid is closed</a>.
+    </p>
+    <h3>3. A display or webcam with a microphone</h3>
+    <p>Apple’s Studio Display has one, and so do many webcams. Most plain monitors don’t, even if they have speakers.</p>
+    <h3>4. Your iPhone</h3>
+    <p>
+      With Continuity Camera, a Mac can use a nearby iPhone as its webcam or microphone. Both need the same Apple Account, with
+      Wi-Fi and Bluetooth on. Here are <a href="https://support.apple.com/guide/mac-help/use-iphone-as-a-webcam-mchl77879b8a/mac" rel="noopener">Apple’s steps</a>.
+    </p>
+
+    <h2>Fix: the Mac still uses the built-in microphone</h2>
+    <ol>
+      <li>Open System Settings &gt; Sound and click Input.</li>
+      <li>Select your external microphone, speak, and watch the input level move.</li>
+      <li>In Zoom, Teams or your browser, choose the same microphone in the app’s own audio settings.</li>
+      <li>
+        Still nothing? In System Settings &gt; Privacy &amp; Security &gt; Microphone, check that the app is allowed, then quit and
+        reopen it.
+      </li>
+    </ol>
+    <p>
+      No sound from the display either? See
+      {' '}<a href="/blog/macbook-no-sound-when-connected-to-monitor">MacBook has no sound when connected to a monitor</a>. For what
+      else the lid controls, see <a href="/blog/macbook-lid-close-settings">MacBook lid close settings</a>.
+    </p>
+
+    <h2>Hear when the lid closes</h2>
+    <p>
+      The lid sensors that cut the microphone work silently. If you want to hear the lid open and close,
+      {' '}<a href="/">LidShutter</a> plays a sound for each, with {totalSoundCount} to choose from, on any Apple silicon or Intel
+      MacBook, for {formatUsd(regularUsd)} once. It doesn’t use or change the microphone. Hearing a noise you didn’t ask for? Check your
+      {' '}<a href="/blog/macbook-hinge-clicking-sound">MacBook lid hinge hardware</a>.
+    </p>
+
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p>
+      Spotted a mistake? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will correct it.
+    </p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/blog/macbook-no-sound-when-connected-to-monitor">MacBook has no sound when connected to a monitor or HDMI</a></li>
+      <li><a href="/blog/macbook-clamshell-mode-without-charger">Use clamshell mode without a charger</a></li>
+      <li><a href="/blog/macbook-bluetooth-when-lid-closed">Stop Bluetooth staying connected with the lid closed</a></li>
+      <li><a href="/blog/macbook-lid-close-settings">MacBook lid close settings</a></li>
+    </ul>
+  </Prose>
+</Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  :global(.body pre) {
+    overflow-x: auto;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.06);
+    font-size: 14px;
+    white-space: pre-wrap;
+  }
+</style>

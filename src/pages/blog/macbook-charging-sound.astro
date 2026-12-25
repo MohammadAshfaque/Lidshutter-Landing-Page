@@ -51,7 +51,9 @@ const faqs = [
 >
   <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
     <p>
-      <strong>Short answer:</strong> macOS has no System Settings switch for the charging sound. Open Terminal and run:
+      <strong>Short answer: if the charging sound keeps repeating, power is probably dropping and reconnecting.</strong> Look
+      for a loose USB-C or MagSafe cable, lint in the port or a failing charger, and try another cable and port. If you just
+      want to mute the plug-in chime, there is no switch in System Settings, so open Terminal and run:
     </p>
     <pre><code>{off}</code></pre>
     <p>To bring the sound back:</p>
@@ -94,7 +96,8 @@ const faqs = [
     <h2>Why does my MacBook charging sound keep repeating?</h2>
     <p>
       The chime plays every time macOS sees power connect, so a repeating chime usually means the connection is dropping
-      in and out. Try another cable, another port and the charger’s own plug, and look for lint in the port. If it keeps
+      in and out. Try another cable, another port and the charger’s own plug, and look for lint in the port. The battery
+      icon in the menu bar shows whether the Mac is getting power. If it keeps
       happening with a known-good charger, ask Apple or a repair shop to check the port. Turning the chime off silences it
       but doesn’t fix a loose connection. Battery dropping while the lid is shut instead? See
       {' '}<a href="/blog/macbook-battery-draining-lid-closed">MacBook battery draining with the lid closed</a>. Want the volume pop gone too? See

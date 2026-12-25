@@ -74,9 +74,9 @@ export const posts = {
     path: '/blog/keep-music-playing-macbook-lid-closed',
     headline: 'How to keep music playing when your MacBook lid is closed',
     summary:
-      'Keep Spotify or Apple Music playing when your MacBook lid is closed, with or without an external monitor. 3 free fixes: an app, a command, or clamshell mode.',
+      'Keep Spotify or Apple Music playing with your MacBook lid closed, even with no monitor. 3 free fixes: Amphetamine, Terminal or clamshell.',
     published: '2026-12-16',
-    modified: '2026-12-23',
+    modified: '2026-12-25',
   },
   sensorApps: {
     path: '/blog/macbook-lid-angle-sensor-apps',
@@ -88,11 +88,11 @@ export const posts = {
   },
   chargingSound: {
     path: '/blog/macbook-charging-sound',
-    headline: 'How to turn off (or turn back on) the MacBook charging sound',
+    headline: 'MacBook keeps making the charging sound? How to fix it or turn it off',
     summary:
       'Stop a MacBook repeating the charging sound, or mute the plug-in chime with 1 working Terminal command. Plus checks for a loose USB-C or MagSafe charger.',
     published: '2026-12-17',
-    modified: '2026-12-24',
+    modified: '2026-12-25',
   },
   keyboardApps: {
     path: '/blog/mac-keyboard-sound-apps',
@@ -108,7 +108,7 @@ export const posts = {
     summary:
       'macOS sleeps when you close the lid on battery. Use clamshell mode without a charger via Amphetamine or pmset, plus how to revert safely before traveling.',
     published: '2026-12-18',
-    modified: '2026-12-18',
+    modified: '2026-12-25',
   },
   alertSounds: {
     path: '/blog/custom-alert-sounds-mac',
@@ -132,7 +132,7 @@ export const posts = {
     summary:
       'Change what happens when you close your MacBook lid: lock instantly, keep it awake, or add a lid close sound. Exact 2026 steps.',
     published: '2026-12-19',
-    modified: '2026-12-24',
+    modified: '2026-12-25',
   },
   notSleeping: {
     path: '/blog/macbook-not-sleeping-when-lid-closed',
@@ -148,7 +148,7 @@ export const posts = {
     summary:
       'Stop the pop your Mac plays when you change the volume: one switch in System Settings > Sound. What it silences, and what it leaves on.',
     published: '2026-12-21',
-    modified: '2026-12-24',
+    modified: '2026-12-25',
   },
   blackScreen: {
     path: '/blog/macbook-black-screen-when-opening-lid',
@@ -204,7 +204,7 @@ export const posts = {
     summary:
       'MacBook speaker popping or crackling? Restart Core Audio, set 48,000 Hz in Audio MIDI Setup, and check if it is macOS or a blown speaker.',
     published: '2026-12-24',
-    modified: '2026-12-24',
+    modified: '2026-12-25',
   },
   bluetoothLidClosed: {
     path: '/blog/macbook-bluetooth-when-lid-closed',
@@ -212,7 +212,23 @@ export const posts = {
     summary:
       'Stop your closed MacBook from hijacking AirPods or Bluetooth speakers: fix AirPods switching, cut background wakes, or turn Bluetooth off on sleep.',
     published: '2026-12-24',
-    modified: '2026-12-24',
+    modified: '2026-12-25',
+  },
+  monitorNoSound: {
+    path: '/blog/macbook-no-sound-when-connected-to-monitor',
+    headline: 'MacBook has no sound when connected to a monitor or HDMI: 7 fixes',
+    summary:
+      'No sound when your MacBook is connected to a monitor or TV? Switch the Sound output, check Audio MIDI Setup, and test the HDMI or USB-C cable.',
+    published: '2026-12-25',
+    modified: '2026-12-25',
+  },
+  micLidClosed: {
+    path: '/blog/macbook-microphone-when-lid-closed',
+    headline: 'Why your MacBook microphone stops working when the lid is closed, and 4 fixes',
+    summary:
+      'Your MacBook turns its built-in microphone off in hardware when you close the lid. Here is why, and 4 ways to talk with the lid closed.',
+    published: '2026-12-25',
+    modified: '2026-12-25',
   },
 } satisfies Record<string, Post>;
 

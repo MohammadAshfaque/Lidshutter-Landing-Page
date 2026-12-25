@@ -1,0 +1,173 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { formatUsd, regularUsd, site } from '../../data/site';
+import { displayDate, posts } from '../../data/posts';
+
+const post = posts.monitorNoSound;
+const { path, headline, summary } = post;
+
+// Checked on December 25, 2026. From Apple: choosing the TV or display under Sound > Output (guide/mac-help/mchlp1206 and
+// en-us/108928), which Macs have HDMI-CEC and that it wakes and sleeps the display (en-us/108928). The greyed-out volume
+// slider is described in Apple's developer forums (thread 848578). MonitorControl facts come from its GitHub README.
+// 48,000 Hz and restarting coreaudiod are fixes Mac owners report, so they are worded as worth trying.
+const restartAudio = 'sudo killall coreaudiod';
+
+const faqs = [
+  {
+    q: 'Why is there no sound when I connect my MacBook to a monitor via HDMI?',
+    a: 'Usually the Mac is sending sound to the wrong place: to a monitor with no speakers, or still to the MacBook when you want the TV. Open System Settings > Sound > Output and select the device you want to hear.',
+  },
+  {
+    q: 'Why are my MacBook volume keys greyed out on HDMI?',
+    a: 'Many monitors and TVs get sound over HDMI or DisplayPort at a fixed level, so macOS has no volume to change. Use the buttons or remote of the display. The free app MonitorControl can control the volume of many monitors from the keyboard.',
+  },
+  {
+    q: 'How do I fix HDMI audio not working on a Mac without restarting?',
+    a: `Select the display in System Settings > Sound > Output, then unplug the cable and plug it back in. If it is still silent, run ${restartAudio} in Terminal to restart the Mac’s audio service, and set the display to 48,000 Hz in Audio MIDI Setup.`,
+  },
+];
+---
+
+<Base
+  title="MacBook No Sound Connected to Monitor or HDMI? 7 Fixes"
+  description={summary}
+  home={false}
+  schema={[
+    organization,
+    article(post),
+    faqSchema(faqs),
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: headline, path },
+    ]),
+  ]}
+>
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
+    <p>
+      <strong>Short answer: check where your Mac is sending the sound.</strong> Open System Settings &gt; Sound &gt; Output.
+      Select the monitor or TV if it has speakers, or your MacBook speakers if it doesn’t. If the display is selected but
+      silent, turn up its own volume, set it to 48,000 Hz in Audio MIDI Setup, then restart the Mac’s audio service.
+    </p>
+
+    <h2>Why your MacBook goes silent when you plug in a display</h2>
+    <p>
+      HDMI, DisplayPort and USB-C can carry sound as well as picture, so your Mac may treat the display as a speaker. Sound can
+      then go to a monitor that has no speakers, or stay on the MacBook when you wanted the TV. Start with fix 1.
+    </p>
+
+    <h2>1. Pick the right output, and check the monitor has speakers</h2>
+    <ol>
+      <li>Open System Settings &gt; Sound and click Output.</li>
+      <li>
+        To hear the display, select it in the list. These are
+        {' '}<a href="https://support.apple.com/guide/mac-help/use-your-tv-as-a-display-mchlp1206/mac" rel="noopener">Apple’s steps for a TV</a>.
+      </li>
+      <li>If your monitor has no speakers, select your MacBook speakers, headphones or an external speaker.</li>
+    </ol>
+    <p>
+      Not sure about the monitor? Look up “speakers” in its specifications. Some monitors only have a headphone socket, so you
+      need to plug a speaker into it.
+    </p>
+
+    <h2>2. Turn up the display’s own volume</h2>
+    <p>
+      Use the monitor’s buttons or the TV remote: unmute it, raise the volume, and check that its audio input is set to HDMI,
+      DisplayPort or USB-C. On the Mac, make sure Mute isn’t selected under Output.
+    </p>
+    <h3>Why the Mac volume slider is greyed out</h3>
+    <p>
+      Many displays get sound over HDMI or DisplayPort at a fixed level, so macOS leaves the volume to them. Some newer Macs
+      support HDMI-CEC, but <a href="https://support.apple.com/en-us/108928" rel="noopener">Apple describes it</a> as waking and
+      sleeping the display, not changing its volume. To use your keyboard’s volume keys, try
+      {' '}<a href="https://github.com/MonitorControl/MonitorControl" rel="noopener">MonitorControl</a>, a free app that works with
+      many monitors. It says most TVs aren’t supported, and neither is the built-in HDMI port of M1 Macs.
+    </p>
+
+    <h2>3. Set the display to 48,000 Hz in Audio MIDI Setup</h2>
+    <ol>
+      <li>Open Audio MIDI Setup (Applications &gt; Utilities).</li>
+      <li>Select your monitor or TV in the sidebar.</li>
+      <li>In the Format menu, choose a 2-channel option at 48,000 Hz.</li>
+    </ol>
+    <p>If it is already set, pick another format, then switch back.</p>
+
+    <h2>4. Restart Core Audio</h2>
+    <p>This restarts the part of macOS that plays sound, without a reboot. It asks for your password:</p>
+    <pre><code>{restartAudio}</code></pre>
+    <p>
+      Sound cuts out for a moment in every app, so finish calls first. The same command can help when you need to
+      {' '}<a href="/blog/macbook-speaker-popping-sound">restart Core Audio when Mac speakers crackle</a>.
+    </p>
+
+    <h2>5. Check the cable, adapter or hub</h2>
+    <p>
+      Connect the display straight to the Mac, without the hub. If sound works, the hub or adapter is the problem, so check that
+      its specifications list audio. VGA carries no sound at all, so a VGA adapter needs a separate speaker. Then try another cable
+      and another input on the display.
+    </p>
+
+    <h2>6. Check the output again after you close the lid</h2>
+    <p>
+      If you are <a href="/blog/macbook-clamshell-mode-without-charger">using your MacBook in clamshell mode</a>, close the lid
+      with the display connected, then open Sound settings on the external screen and check Output again. Select the display or
+      your speakers there. On calls, check Input too: the
+      {' '}<a href="/blog/macbook-microphone-when-lid-closed">MacBook’s own microphone is off when the lid is closed</a>.
+    </p>
+
+    <h2>7. Test another app, then restart everything</h2>
+    <p>
+      Play a video in Safari and a song in Music. If only one app is silent, look for an output setting inside that app, as
+      call and music software often has its own. If everything is silent, turn the display off, restart the Mac, connect again, and install any
+      update in System Settings &gt; General &gt; Software Update.
+    </p>
+
+    <h2>Want a sound when you close the lid?</h2>
+    <p>
+      If you dock your MacBook every day, <a href="/">LidShutter</a> plays one sound when you close the lid and another when you
+      open it, for {formatUsd(regularUsd)} once. It doesn’t fix or change your audio output. Only want to silence the pop when you
+      press a volume key? See the <a href="/blog/mac-volume-change-sound">macOS volume feedback sound</a>.
+    </p>
+
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p>
+      Spotted a mistake? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will correct it.
+    </p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/blog/macbook-speaker-popping-sound">MacBook speaker popping or crackling</a></li>
+      <li><a href="/blog/macbook-microphone-when-lid-closed">MacBook microphone not working with the lid closed</a></li>
+      <li><a href="/blog/macbook-clamshell-mode-without-charger">Use clamshell mode without a charger</a></li>
+      <li><a href="/blog/mac-volume-change-sound">Turn off the Mac volume change sound</a></li>
+    </ul>
+  </Prose>
+</Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  :global(.body pre) {
+    overflow-x: auto;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.06);
+    font-size: 14px;
+    white-space: pre-wrap;
+  }
+</style>
