@@ -1,0 +1,161 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { formatUsd, regularUsd, site } from '../../data/site';
+import { displayDate, posts } from '../../data/posts';
+
+const post = posts.volumeGreyed;
+const { path, headline, summary } = post;
+
+// Checked on December 26, 2026. Apple has no page about a dimmed volume slider that we could find; owners and Apple's developer
+// forums (thread 848578) describe it for HDMI and DisplayPort. From Apple: Audio MIDI Setup shows blue Volume sliders when a device
+// has software volume control (guide/audio-midi-setup/ams59f301fda), and NVRAM reset is for Intel Macs only (en-us/102539).
+const restartAudio = 'sudo killall coreaudiod';
+
+const faqs = [
+  {
+    q: 'Why is my MacBook volume greyed out when connected to an external monitor?',
+    a: 'Many monitors and TVs get sound over HDMI or DisplayPort at a fixed level, so macOS leaves the volume to them. Use the buttons or remote of the display, or switch Output back to your MacBook speakers in System Settings > Sound.',
+  },
+  {
+    q: 'How do I restart Core Audio on a Mac without rebooting?',
+    a: `Open Terminal, run ${restartAudio} and enter your password. Sound stops for a moment, then macOS starts the audio service again by itself.`,
+  },
+  {
+    q: 'Why does the volume icon show a crossed-out speaker on my MacBook?',
+    a: 'Usually the sound is muted or turned all the way down, so press the volume up key. If that does nothing, check which output is selected: a monitor or audio device may not let the Mac change its volume.',
+  },
+];
+---
+
+<Base
+  title="MacBook Volume Greyed Out? 7 Fixes That Work (macOS)"
+  description={summary}
+  home={false}
+  schema={[
+    organization,
+    article(post),
+    faqSchema(faqs),
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: headline, path },
+    ]),
+  ]}
+>
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
+    <p>
+      <strong>Short answer: your Mac is probably sending sound to a device that sets its own volume.</strong> That is common with
+      HDMI and DisplayPort monitors, and some USB docks. Open System Settings &gt; Sound &gt; Output and select your MacBook
+      speakers. If the slider is still greyed out, run <code>{restartAudio}</code> in Terminal to restart the audio service.
+    </p>
+
+    <h2>Why the volume slider gets greyed out</h2>
+    <p>
+      macOS can only change the volume of a device that lets it. Many monitors and TVs take sound at a fixed level and use their own
+      buttons, so the slider and volume keys stop working while they are selected. That is normal. If it happens on the MacBook’s own
+      speakers, the audio service may be stuck, and fixes 3 to 7 are for you.
+    </p>
+
+    <h2>1. Switch Output back to your MacBook speakers</h2>
+    <ol>
+      <li>Open System Settings &gt; Sound.</li>
+      <li>Click Output and select your MacBook speakers.</li>
+      <li>Drag the Output volume slider to check that it moves.</li>
+    </ol>
+    <p>
+      Want to keep the sound on the monitor? Use its buttons or remote. To use your Mac’s volume keys, try
+      {' '}<a href="https://github.com/MonitorControl/MonitorControl" rel="noopener">MonitorControl</a>, a free app that works with
+      many monitors. If the monitor plays nothing at all, see
+      {' '}<a href="/blog/macbook-no-sound-when-connected-to-monitor">MacBook has no sound when connected to a monitor</a>.
+    </p>
+
+    <h2>2. Unplug displays, docks and adapters</h2>
+    <p>
+      Unplug HDMI cables, USB-C docks and anything in the headphone jack, then look at the slider. If it works again, plug things back
+      in one at a time to find the one that locks it. If Output still shows headphones with nothing plugged in, plug a pair in and
+      take them out again.
+    </p>
+
+    <h2>3. Restart Core Audio</h2>
+    <p>This restarts the part of macOS that handles sound, and asks for your password:</p>
+    <pre><code>{restartAudio}</code></pre>
+    <p>Sound cuts out for a moment in every app, so finish calls and recordings first.</p>
+
+    <h2>4. Check Audio MIDI Setup</h2>
+    <p>
+      Open Audio MIDI Setup (Applications &gt; Utilities) and select your output device. Apple says the
+      {' '}<a href="https://support.apple.com/guide/audio-midi-setup/set-up-audio-devices-ams59f301fda/mac" rel="noopener">Volume sliders
+      appear blue</a> when the Mac can control that device. If they do, drag them up. If they don’t, the device sets its own volume.
+      For the MacBook speakers, also pick another option in the Format menu, then switch back.
+    </p>
+
+    <h2>5. Disconnect Bluetooth and AirPlay devices</h2>
+    <p>
+      Click Control Center &gt; Sound and check that no headphones, speaker or TV is selected. Disconnect the device in System
+      Settings &gt; Bluetooth, choose the MacBook speakers, and try the volume keys again.
+    </p>
+
+    <h2>6. Check Mute and the alert volume</h2>
+    <p>
+      In System Settings &gt; Sound, make sure Mute isn’t selected under Output. The Alert volume slider is separate: it only sets how
+      loud alerts are. If the volume works but you no longer hear a pop when you change it, that is a
+      {' '}<a href="/blog/mac-volume-change-sound">different setting for the volume change sound</a>.
+    </p>
+
+    <h2>7. Restart the Mac, or reset NVRAM on Intel</h2>
+    <p>
+      Disconnect everything and restart. On an Intel MacBook you can also
+      {' '}<a href="https://support.apple.com/en-us/102539" rel="noopener">reset NVRAM</a>, which stores the sound volume: shut down,
+      turn the Mac on and hold Option, Command, P and R for about 20 seconds. Apple says Macs with Apple silicon don’t need this.
+      Then install any update in System Settings &gt; General &gt; Software Update.
+    </p>
+
+    <h2>Volume back? Give your lid a sound</h2>
+    <p>
+      <a href="/">LidShutter</a> plays one sound when you open your MacBook and another when you close it. It has its own volume slider,
+      up to 200%, and costs {formatUsd(regularUsd)} once. It can’t unlock a greyed-out Mac volume. Here is
+      {' '}<a href="/blog/play-a-sound-when-you-open-your-macbook">how to play a sound when you open your MacBook</a>.
+    </p>
+
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p>
+      Spotted a mistake? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will correct it.
+    </p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/blog/macbook-no-sound-when-connected-to-monitor">MacBook has no sound when connected to a monitor or HDMI</a></li>
+      <li><a href="/blog/macbook-speakers-sound-muffled">MacBook speakers sound muffled</a></li>
+      <li><a href="/blog/mac-volume-change-sound">Turn off the Mac volume change sound</a></li>
+      <li><a href="/blog/macbook-speaker-popping-sound">MacBook speaker popping or crackling</a></li>
+    </ul>
+  </Prose>
+</Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  :global(.body pre) {
+    overflow-x: auto;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.06);
+    font-size: 14px;
+    white-space: pre-wrap;
+  }
+</style>

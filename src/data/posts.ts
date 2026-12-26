@@ -68,7 +68,7 @@ export const posts = {
     summary:
       'Compare 13 Mac lid sound apps in 2026: LidShutter, Lidtone, Lidio, SoundsMac, RustyMac and more. Price, open/close sounds, Intel and sensor support.',
     published: '2026-12-03',
-    modified: '2026-12-24',
+    modified: '2026-12-26',
   },
   musicLidClosed: {
     path: '/blog/keep-music-playing-macbook-lid-closed',
@@ -122,9 +122,9 @@ export const posts = {
     path: '/blog/turn-off-screenshot-sound-mac',
     headline: 'How to turn off the screenshot sound on Mac',
     summary:
-      'Mute the Mac camera shutter sound in 10 seconds: one System Settings switch, or a quick mute for a single screenshot, plus what else that switch silences.',
+      'Silence the Mac screenshot sound: in System Settings > Sound, turn off “Play user interface sound effects”, or mute it just once.',
     published: '2026-12-19',
-    modified: '2026-12-23',
+    modified: '2026-12-26',
   },
   lidCloseSettings: {
     path: '/blog/macbook-lid-close-settings',
@@ -138,9 +138,9 @@ export const posts = {
     path: '/blog/macbook-not-sleeping-when-lid-closed',
     headline: 'MacBook not sleeping when the lid is closed: 7 fixes that work',
     summary:
-      'MacBook stays warm or awake after you shut the lid? Find the app or device blocking sleep in 30 seconds with pmset, and fix it for good.',
+      'MacBook staying hot or awake with the lid shut? Run one pmset command to see what is blocking sleep, then stop it with 7 fixes.',
     published: '2026-12-20',
-    modified: '2026-12-24',
+    modified: '2026-12-26',
   },
   volumeSound: {
     path: '/blog/mac-volume-change-sound',
@@ -148,7 +148,7 @@ export const posts = {
     summary:
       'Stop the pop your Mac plays when you change the volume: one switch in System Settings > Sound. What it silences, and what it leaves on.',
     published: '2026-12-21',
-    modified: '2026-12-25',
+    modified: '2026-12-26',
   },
   blackScreen: {
     path: '/blog/macbook-black-screen-when-opening-lid',
@@ -204,7 +204,7 @@ export const posts = {
     summary:
       'MacBook speaker popping or crackling? Restart Core Audio, set 48,000 Hz in Audio MIDI Setup, and check if it is macOS or a blown speaker.',
     published: '2026-12-24',
-    modified: '2026-12-25',
+    modified: '2026-12-26',
   },
   bluetoothLidClosed: {
     path: '/blog/macbook-bluetooth-when-lid-closed',
@@ -220,7 +220,7 @@ export const posts = {
     summary:
       'No sound when your MacBook is connected to a monitor or TV? Switch the Sound output, check Audio MIDI Setup, and test the HDMI or USB-C cable.',
     published: '2026-12-25',
-    modified: '2026-12-25',
+    modified: '2026-12-26',
   },
   micLidClosed: {
     path: '/blog/macbook-microphone-when-lid-closed',
@@ -229,6 +229,22 @@ export const posts = {
       'Your MacBook turns its built-in microphone off in hardware when you close the lid. Here is why, and 4 ways to talk with the lid closed.',
     published: '2026-12-25',
     modified: '2026-12-25',
+  },
+  volumeGreyed: {
+    path: '/blog/macbook-volume-greyed-out',
+    headline: 'MacBook volume greyed out? 7 fixes to get sound control back',
+    summary:
+      'Volume slider or keys greyed out on your MacBook? See why HDMI monitors lock it, then get control back with 7 fixes, from Output to Core Audio.',
+    published: '2026-12-26',
+    modified: '2026-12-26',
+  },
+  speakersMuffled: {
+    path: '/blog/macbook-speakers-sound-muffled',
+    headline: 'MacBook speakers sound muffled? 7 fixes for MacBook Air and Pro',
+    summary:
+      'MacBook sound muffled, quiet or tinny? Check for a Bluetooth mic, center Balance, set 48,000 Hz in Audio MIDI Setup and restart Core Audio.',
+    published: '2026-12-26',
+    modified: '2026-12-26',
   },
 } satisfies Record<string, Post>;
 

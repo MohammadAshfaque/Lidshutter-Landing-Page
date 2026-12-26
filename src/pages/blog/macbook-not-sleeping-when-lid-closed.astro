@@ -33,7 +33,7 @@ const faqs = [
 ---
 
 <Base
-  title="MacBook Not Sleeping When Lid Closed? 7 Fixes (2026)"
+  title="MacBook Won’t Sleep When Lid Closed? 7 Fixes (pmset)"
   description={summary}
   home={false}
   schema={[
@@ -49,9 +49,9 @@ const faqs = [
 >
   <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
     <p>
-      <strong>Short answer:</strong> when a MacBook won’t sleep with the lid closed, an app or device is usually holding a
-      sleep assertion. Open Terminal and run <code>pmset -g assertions</code> to see exactly which process is blocking
-      sleep, quit it, and turn off Wake for network access in System Settings &gt; Battery &gt; Options.
+      <strong>Short answer: open Terminal and run <code>pmset -g assertions</code> to see which app is blocking sleep.</strong>
+      {' '}Look for <code>PreventUserIdleSystemSleep</code>, then quit the app named on that line. Other common causes are a
+      keep-awake app such as Amphetamine, a connected display or dock, Bluetooth devices, Power Nap and Wake for network access.
     </p>
 
     <h2>1. See what is blocking sleep</h2>

@@ -1,0 +1,170 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { formatUsd, regularUsd, site } from '../../data/site';
+import { totalSoundCount } from '../../data/sounds';
+import { displayDate, posts } from '../../data/posts';
+
+const post = posts.speakersMuffled;
+const { path, headline, summary } = post;
+
+// Checked on December 26, 2026. From Apple: Bluetooth headphones lose quality while their microphone is in use (en-us/102217), and
+// cleaning rules (en-us/103258: no moisture in openings, no aerosol sprays). That Bluetooth mode changes the headphones, not the
+// MacBook's own speakers, so the page says so. 48,000 Hz and restarting coreaudiod are owner-reported fixes, worded as worth trying.
+const restartAudio = 'sudo killall coreaudiod';
+
+const faqs = [
+  {
+    q: 'Why do my MacBook speakers suddenly sound muffled?',
+    a: 'Common reasons are an equalizer or sound effect in one app, a Balance slider that moved, a stuck audio service, or covered or dusty speaker openings. If only Bluetooth headphones sound muffled, an app is probably using their microphone.',
+  },
+  {
+    q: 'Why does Mac sound get muffled when I join a call with Bluetooth headphones?',
+    a: 'Bluetooth headphones switch to a lower-quality mode while their microphone is in use. In System Settings > Sound > Input, select the MacBook microphone instead, and the sound should improve.',
+  },
+  {
+    q: 'How do I know if my MacBook speakers are damaged?',
+    a: 'Test in safe mode, then run Apple Diagnostics. If the speakers stay muffled in every app, but headphones sound clear, or it began after a spill or drop, contact Apple or a repair shop.',
+  },
+];
+---
+
+<Base
+  title="MacBook Speakers Sound Muffled? 7 Fixes (Air & Pro)"
+  description={summary}
+  home={false}
+  schema={[
+    organization,
+    article(post),
+    faqSchema(faqs),
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: headline, path },
+    ]),
+  ]}
+>
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
+    <p>
+      <strong>Short answer: first check what you are listening through.</strong> Bluetooth headphones sound muffled while an app uses
+      their microphone, so set System Settings &gt; Sound &gt; Input to your MacBook microphone. If it is the MacBook’s own speakers,
+      center the Balance slider, set them to 48,000 Hz in Audio MIDI Setup, and restart the audio service.
+    </p>
+
+    <h2>Quick test: software or speakers?</h2>
+    <p>Play the same song through the MacBook speakers, then through wired headphones.</p>
+    <ul>
+      <li><strong>Both sound muffled:</strong> it is probably the app, the file or a macOS setting. Start with fix 2.</li>
+      <li><strong>Only Bluetooth headphones sound muffled:</strong> go to fix 1.</li>
+      <li><strong>Only the MacBook speakers sound muffled:</strong> try fixes 2 to 5, then check the speaker openings in fix 6.</li>
+      <li>
+        <strong>It crackles or pops instead:</strong> see
+        {' '}<a href="/blog/macbook-speaker-popping-sound">MacBook speaker popping or crackling</a>.
+      </li>
+    </ul>
+
+    <h2>1. Stop using your Bluetooth headphones’ microphone</h2>
+    <p>
+      Bluetooth has one mode for good sound and another for sound plus microphone. Apple says
+      {' '}<a href="https://support.apple.com/en-us/102217" rel="noopener">quality and volume drop</a> until the microphone is no
+      longer in use.
+    </p>
+    <ol>
+      <li>Quit call and chat apps that use the microphone.</li>
+      <li>In System Settings &gt; Sound &gt; Input, select your MacBook microphone.</li>
+      <li>Close System Settings, because showing Sound settings can keep the microphone on.</li>
+    </ol>
+    <p>This changes how the headphones sound, not the MacBook’s own speakers.</p>
+
+    <h2>2. Set the speakers to 48,000 Hz</h2>
+    <p>
+      Open Audio MIDI Setup (Applications &gt; Utilities), select your MacBook speakers, and choose 48,000 Hz in the Format menu. If it
+      is already set, pick another rate, then switch back.
+    </p>
+
+    <h2>3. Center the Balance slider</h2>
+    <p>
+      In System Settings &gt; Sound &gt; Output, select your MacBook speakers and drag Balance to the middle. If it is far to one side,
+      you mostly hear one speaker, which can sound thin or dull. If the volume slider there can’t be moved, see
+      {' '}<a href="/blog/macbook-volume-greyed-out">MacBook volume greyed out</a>.
+    </p>
+
+    <h2>4. Restart Core Audio</h2>
+    <p>This restarts the part of macOS that plays sound, and asks for your password:</p>
+    <pre><code>{restartAudio}</code></pre>
+    <p>Sound stops in every app for a moment. Quit and reopen the app you were listening in.</p>
+
+    <h2>5. Turn off equalizers and sound effects</h2>
+    <p>
+      In the Music app, choose Window &gt; Equalizer and turn it off, then check Sound Enhancer and Dolby Atmos in Music &gt; Settings
+      &gt; Playback. Look for an equalizer in Spotify and your browser extensions too. Quit any app that changes sound for the whole
+      Mac. During a call, Voice Isolation changes how others hear you, not how your speakers sound.
+    </p>
+
+    <h2>6. Uncover and clean the speaker openings</h2>
+    <p>
+      Put the MacBook on a hard, flat surface and take off any case, since a bed or cover can block the sound. Then shut it down,
+      unplug it, and brush the openings gently with a soft, dry brush. Don’t blow compressed air into them or push anything in.
+      Apple’s <a href="https://support.apple.com/en-us/103258" rel="noopener">cleaning advice</a> is to keep moisture out of openings
+      and not to use aerosol sprays.
+    </p>
+
+    <h2>7. Test in safe mode</h2>
+    <p>
+      Safe mode starts the Mac without extra software. On Apple silicon: shut down, hold the power button until startup options
+      appear, select your disk, then hold Shift and click Continue in Safe Mode. If the sound is clear there, remove audio apps you
+      installed recently. If not, run <a href="https://support.apple.com/en-us/102550" rel="noopener">Apple Diagnostics</a>.
+    </p>
+    <p>
+      Muffled only with a display connected? The sound may be coming from the monitor. See
+      {' '}<a href="/blog/macbook-no-sound-when-connected-to-monitor">fixing sound on a monitor or HDMI</a>.
+    </p>
+
+    <h2>Clear speakers? Try a sound for your lid</h2>
+    <p>
+      <a href="/">LidShutter</a> plays a sound when you open your MacBook and another when you close it. It has {totalSoundCount}
+      {' '}sounds, <a href="/blog/sounds-made-in-code">all made in code</a>, for {formatUsd(regularUsd)} once. It won’t fix muffled
+      speakers.
+    </p>
+
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p>
+      Spotted a mistake? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will correct it.
+    </p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/blog/macbook-speaker-popping-sound">MacBook speaker popping or crackling</a></li>
+      <li><a href="/blog/macbook-volume-greyed-out">MacBook volume greyed out</a></li>
+      <li><a href="/blog/macbook-no-sound-when-connected-to-monitor">MacBook has no sound when connected to a monitor or HDMI</a></li>
+      <li><a href="/blog/macbook-bluetooth-when-lid-closed">Stop Bluetooth staying connected with the lid closed</a></li>
+    </ul>
+  </Prose>
+</Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  :global(.body pre) {
+    overflow-x: auto;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.06);
+    font-size: 14px;
+    white-space: pre-wrap;
+  }
+</style>

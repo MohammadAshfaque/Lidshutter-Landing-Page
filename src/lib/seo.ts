@@ -55,6 +55,7 @@ export const softwareApplication = {
     'Reads the lid angle so the close sound lands as the lid shuts',
     'Works on Apple silicon and Intel MacBooks, with or without a lid angle sensor',
     'Optional Force Touch trackpad vibration that follows each sound',
+    'Its own volume control, up to 200%',
     'Works offline after activation',
     'No account and no analytics in the app',
     `${formatUsd(lowestUsd)} once for one Mac, no subscription`,
