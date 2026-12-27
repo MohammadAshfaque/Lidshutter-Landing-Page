@@ -32,6 +32,22 @@ const faqs = [
     a: `Run: ${on}. The chime plays again the next time you plug in.`,
   },
 ];
+
+// Follow-up questions people type after reading the fix. Shown after the last fix and included in the FAQ schema.
+const followUps = [
+  {
+    q: 'The charging sound plays non-stop. Why?',
+    a: 'A chime that repeats every few seconds usually means the Mac is losing power and reconnecting, so the sound setting isn’t the cause. Try a different cable, charger and port, take off any hub, and check the port for lint. If it stops with another cable, the old one is probably failing.',
+  },
+  {
+    q: 'Can I turn the charging sound off in System Settings?',
+    a: 'No. macOS has no switch for the charging chime in System Settings > Sound. Use the Terminal command at the top of this page.',
+  },
+  {
+    q: 'I ran the command and it did not work',
+    a: 'Run it in your own user account, without sudo, because sudo saves the setting for a different user. Then log out and back in, or restart. Also check that you used ChimeOnNoHardware set to true, not ChimeOnAllHardware set to false.',
+  },
+];
 ---
 
 <Base
@@ -41,7 +57,7 @@ const faqs = [
   schema={[
     organization,
     article(post),
-    faqSchema(faqs),
+    faqSchema([...followUps, ...faqs]),
     breadcrumbs([
       { name: 'LidShutter', path: '/' },
       { name: 'Blog', path: '/blog' },
@@ -105,6 +121,16 @@ const faqs = [
       {' '}<a href="/blog/change-mac-startup-sound">change or turn off the Mac startup sound</a>. Crackling instead of a chime? See
       {' '}<a href="/blog/macbook-speaker-popping-sound">MacBook speaker popping or crackling</a>.
     </p>
+
+    <h2>Still hearing the charging sound? Quick answers</h2>
+    {
+      followUps.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
 
     <h2>Can you change the MacBook charging sound?</h2>
     <p>

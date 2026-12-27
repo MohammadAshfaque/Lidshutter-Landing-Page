@@ -1,0 +1,176 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { formatUsd, regularUsd, site } from '../../data/site';
+import { displayDate, posts } from '../../data/posts';
+
+const post = posts.oneSpeaker;
+const { path, headline, summary } = post;
+
+// Checked on December 27, 2026. From Apple: "Play stereo audio as mono" plays the same audio left and right (guide/mac-help/unac611),
+// so it can hide a dead side in a test but doesn't cause one; liquid damage isn't covered by the one-year warranty (en-us/102249);
+// AppleCare+ covers accidental damage for a fee (apple.com/applecare). No figures here, because fees change.
+const restartAudio = 'sudo killall coreaudiod';
+
+const faqs = [
+  {
+    q: 'Why is my MacBook left speaker quieter than the right?',
+    a: 'First check that Balance is in the middle in System Settings > Sound > Output. If it is, look for dust or a cover over the left side, then test in safe mode. A side that stays quieter in every app may have a worn speaker.',
+  },
+  {
+    q: 'Can liquid damage kill one speaker?',
+    a: 'Yes, a spill can reach one side and leave the other working. Shut the Mac down, unplug it and have it checked. Apple says liquid damage isn’t covered by its one-year limited warranty.',
+  },
+  {
+    q: 'Does AppleCare cover one dead speaker?',
+    a: 'A speaker that fails by itself should be covered while your warranty or AppleCare plan is active. AppleCare+ also covers accidental damage such as spills, for a service fee. Apple decides after checking the Mac.',
+  },
+  {
+    q: 'Is my MacBook speaker blown or just quiet?',
+    a: 'A blown speaker usually buzzes, rattles or stays silent in every app, even in safe mode. If it sounds clear but soft, check Balance, the volume and the speaker openings first.',
+  },
+];
+---
+
+<Base
+  title="MacBook One Speaker Not Working? Fix Left or Right Side"
+  description={summary}
+  home={false}
+  schema={[
+    organization,
+    article(post),
+    faqSchema(faqs),
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: headline, path },
+    ]),
+  ]}
+>
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
+    <p>
+      <strong>Short answer: open System Settings &gt; Sound &gt; Output, select your MacBook speakers and drag Balance to the
+      middle.</strong> Then play a left and right stereo test. If one side is still silent in every app and in safe mode, that
+      speaker has probably failed and needs a repair.
+    </p>
+
+    <h2>1. Center the Balance slider</h2>
+    <ol>
+      <li>Open System Settings &gt; Sound and click Output.</li>
+      <li>Select your MacBook speakers.</li>
+      <li>Drag Balance to the middle, between Left and Right.</li>
+    </ol>
+    <p>
+      This is the quickest thing to rule out: with Balance at one end, the other speaker is silent. If the sliders can’t be moved, see
+      {' '}<a href="/blog/macbook-volume-greyed-out">MacBook volume greyed out</a>.
+    </p>
+
+    <h2>2. Turn off “Play stereo audio as mono” before you test</h2>
+    <p>
+      Open System Settings &gt; Accessibility &gt; Audio. Apple says
+      {' '}<a href="https://support.apple.com/guide/mac-help/change-audio-settings-for-accessibility-unac611/mac" rel="noopener">this
+      setting</a> plays the same sound on both sides. It won’t silence a speaker, but it makes a left and right test useless, so
+      turn it off for now.
+    </p>
+
+    <h2>3. Run a left and right stereo test</h2>
+    <p>
+      Search YouTube for “left right stereo test” and play one through the MacBook speakers, then through headphones.
+    </p>
+    <ul>
+      <li><strong>Both sides play:</strong> your speakers are fine. The song or video you tried first only has sound on one side.</li>
+      <li><strong>One side is silent on both:</strong> it is a setting or an app. Continue with fix 4.</li>
+      <li><strong>Only a MacBook speaker is silent:</strong> try fixes 4 to 6, then see fix 7.</li>
+      <li>
+        <strong>One side is silent only in headphones:</strong> check the
+        {' '}<a href="/blog/macbook-headphone-jack-not-working">headphone jack</a> and the plug.
+      </li>
+    </ul>
+
+    <h2>4. Check Audio MIDI Setup and restart Core Audio</h2>
+    <p>
+      Open Audio MIDI Setup (Applications &gt; Utilities), select your MacBook speakers and make sure no channel is muted or turned
+      down. Then restart the part of macOS that handles sound. It asks for your password:
+    </p>
+    <pre><code>{restartAudio}</code></pre>
+    <p>Sound stops in every app for a moment, then comes back.</p>
+
+    <h2>5. Look for an app that changes the balance</h2>
+    <p>
+      Equalizers, volume boosters and virtual audio devices can move sound to one side. Quit them one at a time and test again. If
+      only one app plays on one side, check its own audio settings.
+    </p>
+
+    <h2>6. Test in safe mode and in a new user account</h2>
+    <p>
+      Safe mode starts the Mac without extra software. On Apple silicon: shut down, hold the power button until startup options
+      appear, select your disk, then hold Shift and click Continue in Safe Mode. You can also add a user in System Settings &gt; Users
+      &amp; Groups and test there. If both speakers work, the cause is in your own account or apps.
+    </p>
+
+    <h2>7. Signs the speaker itself has failed</h2>
+    <ul>
+      <li>The same side is silent in every app, in safe mode and in another account.</li>
+      <li>It buzzes or rattles at any volume. For crackling, see <a href="/blog/macbook-speaker-popping-sound">MacBook speaker popping</a>.</li>
+      <li>It stopped after a spill, a drop or a repair.</li>
+    </ul>
+    <p>
+      Brush the speaker openings gently with a soft, dry brush, then run
+      {' '}<a href="https://support.apple.com/en-us/102550" rel="noopener">Apple Diagnostics</a>. If nothing changes, contact Apple or a
+      repair shop. Apple says <a href="https://support.apple.com/en-us/102249" rel="noopener">liquid damage</a> isn’t covered by the
+      one-year warranty.
+    </p>
+    <p>
+      Are both sides dull rather than one silent? See
+      {' '}<a href="/blog/macbook-speakers-sound-muffled">MacBook speakers sound muffled</a>.
+    </p>
+
+    <h2>Both speakers back?</h2>
+    <p>
+      Make your Mac a bit more fun: <a href="/">LidShutter</a> plays a sound every time you open or close your MacBook lid, for
+      {' '}{formatUsd(regularUsd)} once. It won’t repair a speaker. You can also
+      {' '}<a href="/blog/change-mac-startup-sound">turn the Mac startup sound on or off</a>.
+    </p>
+
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p>
+      Spotted a mistake? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will correct it.
+    </p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/blog/macbook-speakers-sound-muffled">MacBook speakers sound muffled</a></li>
+      <li><a href="/blog/macbook-speaker-popping-sound">MacBook speaker popping or crackling</a></li>
+      <li><a href="/blog/macbook-headphone-jack-not-working">MacBook headphone jack not working</a></li>
+      <li><a href="/blog/macbook-volume-greyed-out">MacBook volume greyed out</a></li>
+      <li><a href="/blog/change-mac-startup-sound">Turn the Mac startup sound on or off</a></li>
+    </ul>
+  </Prose>
+</Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  :global(.body pre) {
+    overflow-x: auto;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.06);
+    font-size: 14px;
+    white-space: pre-wrap;
+  }
+</style>

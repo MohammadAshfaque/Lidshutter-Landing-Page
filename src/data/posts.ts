@@ -92,7 +92,7 @@ export const posts = {
     summary:
       'Stop a MacBook repeating the charging sound, or mute the plug-in chime with 1 working Terminal command. Plus checks for a loose USB-C or MagSafe charger.',
     published: '2026-12-17',
-    modified: '2026-12-25',
+    modified: '2026-12-27',
   },
   keyboardApps: {
     path: '/blog/mac-keyboard-sound-apps',
@@ -186,9 +186,9 @@ export const posts = {
     path: '/blog/macbook-trackpad-click-sound',
     headline: 'MacBook trackpad click sound: how to make it quiet, or fix a loud click',
     summary:
-      'Make your MacBook trackpad quieter or fix a loud click. Exact System Settings steps for Quiet Click, a lighter press and silent Tap to click.',
+      'MacBook trackpad clicking too loudly, or on its own? Turn on Quiet Click, switch to silent Tap to click, and spot a repair issue.',
     published: '2026-12-23',
-    modified: '2026-12-23',
+    modified: '2026-12-27',
   },
   batteryDrain: {
     path: '/blog/macbook-battery-draining-lid-closed',
@@ -204,7 +204,7 @@ export const posts = {
     summary:
       'MacBook speaker popping or crackling? Restart Core Audio, set 48,000 Hz in Audio MIDI Setup, and check if it is macOS or a blown speaker.',
     published: '2026-12-24',
-    modified: '2026-12-26',
+    modified: '2026-12-27',
   },
   bluetoothLidClosed: {
     path: '/blog/macbook-bluetooth-when-lid-closed',
@@ -216,11 +216,11 @@ export const posts = {
   },
   monitorNoSound: {
     path: '/blog/macbook-no-sound-when-connected-to-monitor',
-    headline: 'MacBook has no sound when connected to a monitor or HDMI: 7 fixes',
+    headline: 'MacBook has no sound on a TV or monitor over HDMI: 7 fixes',
     summary:
-      'No sound when your MacBook is connected to a monitor or TV? Switch the Sound output, check Audio MIDI Setup, and test the HDMI or USB-C cable.',
+      'MacBook on a TV or monitor by HDMI or USB-C but no sound? Pick the right Output, check Audio MIDI Setup and restart Core Audio. 7 fixes.',
     published: '2026-12-25',
-    modified: '2026-12-26',
+    modified: '2026-12-27',
   },
   micLidClosed: {
     path: '/blog/macbook-microphone-when-lid-closed',
@@ -236,7 +236,7 @@ export const posts = {
     summary:
       'Volume slider or keys greyed out on your MacBook? See why HDMI monitors lock it, then get control back with 7 fixes, from Output to Core Audio.',
     published: '2026-12-26',
-    modified: '2026-12-26',
+    modified: '2026-12-27',
   },
   speakersMuffled: {
     path: '/blog/macbook-speakers-sound-muffled',
@@ -244,7 +244,23 @@ export const posts = {
     summary:
       'MacBook sound muffled, quiet or tinny? Check for a Bluetooth mic, center Balance, set 48,000 Hz in Audio MIDI Setup and restart Core Audio.',
     published: '2026-12-26',
-    modified: '2026-12-26',
+    modified: '2026-12-27',
+  },
+  headphoneJack: {
+    path: '/blog/macbook-headphone-jack-not-working',
+    headline: 'MacBook headphone jack not working? 8 fixes for MacBook Air and Pro',
+    summary:
+      'Headphones not detected or no sound from your MacBook’s 3.5 mm jack? Check Output, clean the port, restart Core Audio and try 8 fixes.',
+    published: '2026-12-27',
+    modified: '2026-12-27',
+  },
+  oneSpeaker: {
+    path: '/blog/macbook-one-speaker-not-working',
+    headline: 'Only one MacBook speaker working? How to fix the left or right side',
+    summary:
+      'Only one MacBook speaker playing? Center the Balance slider, run a left and right test and restart Core Audio before booking a repair.',
+    published: '2026-12-27',
+    modified: '2026-12-27',
   },
 } satisfies Record<string, Post>;
 

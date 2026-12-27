@@ -1,0 +1,175 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { formatUsd, regularUsd, site } from '../../data/site';
+import { displayDate, posts } from '../../data/posts';
+
+const post = posts.headphoneJack;
+const { path, headline, summary } = post;
+
+// Checked on December 27, 2026. From Apple: which Macs drive high-impedance headphones (en-us/108351) and Apple Diagnostics
+// (en-us/102550). The red light, the plug that isn't fully in and dirt in the port come from owners on Apple Community
+// (threads 6337476, 6759280, 256103898), so they are worded as reports. Re-check before changing.
+const restartAudio = 'sudo killall coreaudiod';
+
+const faqs = [
+  {
+    q: 'Why does my Mac say no output devices found?',
+    a: 'It means macOS can’t find any sound device, not even its own speakers. Restart the Mac, then restart the audio service and test in safe mode. If the message stays, run Apple Diagnostics or ask Apple to check the Mac.',
+  },
+  {
+    q: 'Does the MacBook Air M4 or M5 headphone jack support high-impedance headphones?',
+    a: 'Yes. Apple lists MacBook Air models introduced in 2022 or later, and MacBook Pro models introduced in 2021 or later. The jack adapts its output to headphones of up to 1,000 ohms.',
+  },
+  {
+    q: 'Why is there a red light in my MacBook headphone jack?',
+    a: 'Some older MacBooks have an optical digital output inside the jack, and the red light means it is on. Owners report that a small switch in the port gets stuck, and that plugging headphones in and out a few times can free it.',
+  },
+  {
+    q: 'Can I use a USB-C to 3.5 mm adapter instead?',
+    a: 'Yes, an adapter made for audio lets you use wired headphones through a USB-C port. Plug it in, then select it in System Settings > Sound > Output. It is a handy workaround if the jack itself is broken.',
+  },
+];
+---
+
+<Base
+  title="MacBook Headphone Jack Not Working? 8 Fixes (Air & Pro)"
+  description={summary}
+  home={false}
+  schema={[
+    organization,
+    article(post),
+    faqSchema(faqs),
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: headline, path },
+    ]),
+  ]}
+>
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
+    <p>
+      <strong>Short answer: push the plug all the way in, then open System Settings &gt; Sound &gt; Output and select your
+      headphones.</strong> They usually show up as External Headphones. If they never appear, the Mac isn’t detecting the plug: try
+      another pair, look for lint in the port, and restart. A red light inside the port of an older Mac means its optical output is on.
+    </p>
+
+    <h2>1. Check that the Mac sees your headphones</h2>
+    <ol>
+      <li>Plug the headphones in.</li>
+      <li>Open System Settings &gt; Sound and click Output.</li>
+      <li>Select your headphones, make sure Mute is off, and raise the volume.</li>
+    </ol>
+    <p>
+      If they are listed but silent, go to fix 4. If they aren’t listed, start with fix 2. If the slider can’t be moved, see
+      {' '}<a href="/blog/macbook-volume-greyed-out">MacBook volume greyed out</a>.
+    </p>
+
+    <h2>2. Push the plug in fully and try another pair</h2>
+    <p>
+      A plug that is almost in can give you no sound, or sound in one ear. Take off any case that keeps it from sitting flush, and
+      push until it clicks. Then try the headphones on another device, and another pair on the Mac. If only one pair fails, its
+      cable or plug is the problem.
+    </p>
+
+    <h2>3. Clean lint out of the port</h2>
+    <p>
+      Shut the Mac down and look into the port with a flashlight. Loosen lint gently with a soft, dry brush or a wooden toothpick,
+      without pushing hard. Never use metal or liquid. Apple’s
+      {' '}<a href="https://support.apple.com/en-us/103258" rel="noopener">cleaning advice</a> is to keep moisture out of openings and
+      not to use aerosol sprays.
+    </p>
+    <p>
+      See a red light in there? On some older MacBooks that is the optical output. Owners report that plugging headphones in and out
+      a few times can switch it off.
+    </p>
+
+    <h2>4. Restart Core Audio</h2>
+    <p>This restarts the part of macOS that handles sound, and asks for your password:</p>
+    <pre><code>{restartAudio}</code></pre>
+    <p>Sound stops in every app for a moment. Unplug the headphones first, then plug them back in.</p>
+
+    <h2>5. Check Audio MIDI Setup</h2>
+    <p>
+      Open Audio MIDI Setup (Applications &gt; Utilities) and select your headphones. Make sure they aren’t muted and the volume
+      sliders are up. In the Format menu, choose 48,000 Hz. If it is already set, pick another rate, then switch back.
+    </p>
+
+    <h2>6. Turn off Bluetooth for a moment</h2>
+    <p>
+      AirPods or a Bluetooth speaker nearby can be the selected output while your wired headphones stay silent. Turn Bluetooth off in
+      Control Center and test again. Headphones that stay connected after you shut the Mac are a separate problem: see
+      {' '}<a href="/blog/macbook-bluetooth-when-lid-closed">Bluetooth staying connected with the lid closed</a>.
+    </p>
+
+    <h2>7. Update macOS and test in safe mode</h2>
+    <p>
+      Install any update in System Settings &gt; General &gt; Software Update. Then try safe mode, which starts the Mac without extra
+      software. On Apple silicon: shut down, hold the power button until startup options appear, select your disk, then hold Shift and
+      click Continue in Safe Mode. If the jack works there, an app you installed is the likely cause.
+    </p>
+
+    <h2>8. Signs the jack needs a repair</h2>
+    <ul>
+      <li>No pair of headphones is ever listed under Output, even in safe mode.</li>
+      <li>Sound cuts out when you touch or turn the plug.</li>
+      <li>The Mac still shows headphones when nothing is plugged in.</li>
+      <li>It started after a spill, or part of a plug broke off inside.</li>
+    </ul>
+    <p>
+      Run <a href="https://support.apple.com/en-us/102550" rel="noopener">Apple Diagnostics</a>, then contact Apple or a repair shop.
+      Until then, use a USB-C to 3.5 mm adapter.
+    </p>
+    <p>
+      Is it not the jack after all? See <a href="/blog/macbook-no-sound-when-connected-to-monitor">no sound on a TV or monitor</a> or
+      {' '}<a href="/blog/macbook-speakers-sound-muffled">MacBook speakers sound muffled</a>.
+    </p>
+
+    <h2>Audio working again?</h2>
+    <p>
+      Make it fun: <a href="/">LidShutter</a> plays a sound of your choice when you open your MacBook lid and another when you close it,
+      for {formatUsd(regularUsd)} once. It won’t fix a headphone jack.
+    </p>
+
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p>
+      Spotted a mistake? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will correct it.
+    </p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/blog/macbook-one-speaker-not-working">Only one MacBook speaker working</a></li>
+      <li><a href="/blog/macbook-volume-greyed-out">MacBook volume greyed out</a></li>
+      <li><a href="/blog/macbook-speakers-sound-muffled">MacBook speakers sound muffled</a></li>
+      <li><a href="/blog/macbook-no-sound-when-connected-to-monitor">MacBook has no sound on a TV or monitor</a></li>
+      <li><a href="/blog/macbook-bluetooth-when-lid-closed">Stop Bluetooth staying connected with the lid closed</a></li>
+    </ul>
+  </Prose>
+</Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  :global(.body pre) {
+    overflow-x: auto;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.06);
+    font-size: 14px;
+    white-space: pre-wrap;
+  }
+</style>

@@ -28,16 +28,28 @@ const faqs = [
     a: `Select the display in System Settings > Sound > Output, then unplug the cable and plug it back in. If it is still silent, run ${restartAudio} in Terminal to restart the Mac’s audio service, and set the display to 48,000 Hz in Audio MIDI Setup.`,
   },
 ];
+
+// Follow-up questions people type after reading the fixes. Shown after fix 7 and included in the FAQ schema.
+const followUps = [
+  {
+    q: 'None of the fixes worked. What next?',
+    a: 'Swap the cable or adapter first, because some USB-C to HDMI adapters carry the picture but no sound. On the TV, set the sound output to its own speakers and try PCM or Auto as the audio format. Then unplug the cable, restart the Mac, and plug it back in while the TV is on.',
+  },
+  {
+    q: 'Why does my MacBook show a picture on the TV but play no sound?',
+    a: 'macOS sends sound to the device selected in System Settings > Sound > Output. If the TV isn’t listed there, the cable, adapter or hub probably isn’t passing sound. If it is selected but silent, check the volume, mute and input settings on the TV.',
+  },
+];
 ---
 
 <Base
-  title="MacBook No Sound Connected to Monitor or HDMI? 7 Fixes"
+  title="MacBook HDMI No Sound on TV or Monitor? 7 Fixes (2026)"
   description={summary}
   home={false}
   schema={[
     organization,
     article(post),
-    faqSchema(faqs),
+    faqSchema([...followUps, ...faqs]),
     breadcrumbs([
       { name: 'LidShutter', path: '/' },
       { name: 'Blog', path: '/blog' },
@@ -124,6 +136,20 @@ const faqs = [
       update in System Settings &gt; General &gt; Software Update.
     </p>
 
+    <h2>Still no sound on your TV or monitor?</h2>
+    {
+      followUps.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p>
+      Wired headphones silent too? See <a href="/blog/macbook-headphone-jack-not-working">headphone jack not working</a>.
+    </p>
+
     <h2>Want a sound when you close the lid?</h2>
     <p>
       If you dock your MacBook every day, <a href="/">LidShutter</a> plays one sound when you close the lid and another when you
@@ -147,6 +173,7 @@ const faqs = [
 
     <h2>Related</h2>
     <ul>
+      <li><a href="/blog/macbook-headphone-jack-not-working">MacBook headphone jack not working</a></li>
       <li><a href="/blog/macbook-volume-greyed-out">MacBook volume greyed out</a></li>
       <li><a href="/blog/macbook-speakers-sound-muffled">MacBook speakers sound muffled</a></li>
       <li><a href="/blog/macbook-speaker-popping-sound">MacBook speaker popping or crackling</a></li>
