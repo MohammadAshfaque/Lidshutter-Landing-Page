@@ -1,0 +1,173 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { formatUsd, regularUsd, site } from '../../data/site';
+import { displayDate, posts } from '../../data/posts';
+
+const post = posts.bluetoothDelay;
+const { path, headline, summary } = post;
+
+// Checked on December 29, 2026. Bluetooth's two modes: Apple's support page 102217. Bluetooth and Sound setting names read from macOS 27.3.
+// VLC's Mac keys (F lowers the audio delay, G raises it) come from VLC's own source, src/libvlc-module.c. We haven't measured the delay
+// of any headphones, so there are no figures here.
+const restartAudio = 'sudo killall coreaudiod';
+
+const faqs = [
+  {
+    q: 'Why is my MacBook Bluetooth audio behind the video?',
+    a: 'Bluetooth headphones and speakers need time to receive and decode sound, so it can arrive after the picture. Many video players allow for this, but some apps, browsers and games don’t.',
+  },
+  {
+    q: 'How do I stop AirPods audio delay on a Mac?',
+    a: 'Disconnect and reconnect the AirPods, select them again in System Settings > Sound > Output, and set Input to your MacBook microphone. If the delay stays, forget them in Bluetooth settings and pair them again.',
+  },
+  {
+    q: 'How can I sync Bluetooth audio in VLC on a Mac?',
+    a: 'If the sound is late, press F while the video plays to move it earlier in small steps. Press G to move it later. Stop when the sound matches the picture.',
+  },
+  {
+    q: 'Can Bluetooth audio delay be removed completely?',
+    a: 'Not always. If you need sound at the exact moment of an action, such as in games or audio editing, use the MacBook speakers or wired headphones.',
+  },
+];
+---
+
+<Base
+  title="MacBook Bluetooth Audio Delay? 7 Fixes for Lag"
+  description={summary}
+  home={false}
+  schema={[
+    organization,
+    article(post),
+    faqSchema(faqs),
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: headline, path },
+    ]),
+  ]}
+>
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
+    <p>
+      <strong>Short answer: some delay is normal with Bluetooth, but a sudden or very large one can usually be fixed.</strong> Test the
+      same video with the MacBook speakers, set System Settings &gt; Sound &gt; Input to your MacBook microphone, and reconnect the
+      Bluetooth device. When you need no delay at all, use wired headphones or the built-in speakers.
+    </p>
+
+    <h2>60-second test: is it Bluetooth, the app or the video?</h2>
+    <p>
+      Play a video where you can see someone talking. Listen over Bluetooth, then switch to the MacBook speakers, then try another app
+      or browser.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>What you notice</th><th>Likely cause</th><th>Start with</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Late on Bluetooth, fine on the MacBook speakers</td><td>The Bluetooth connection or macOS audio</td><td>Fixes 1 to 3</td></tr>
+          <tr><td>Late in one app or browser only</td><td>That app</td><td>Update it, or try Safari or another player</td></tr>
+          <tr><td>Late, and sounds worse during a call</td><td>The headphones’ microphone is in use</td><td>Fix 1</td></tr>
+          <tr><td>Late with one video file only</td><td>The file or the player</td><td>Fix 7</td></tr>
+          <tr><td>Late on the MacBook speakers too</td><td>Not Bluetooth</td><td>Fix 5, then another app</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>1. Switch the input to your MacBook’s microphone</h2>
+    <p>
+      In System Settings &gt; Sound &gt; Input, select your MacBook microphone, then close System Settings. When an app uses the
+      headphones’ own microphone, they switch to a
+      {' '}<a href="https://support.apple.com/en-us/102217" rel="noopener">second Bluetooth mode with lower sound quality</a>.
+    </p>
+
+    <h2>2. Disconnect and reconnect the device</h2>
+    <p>
+      In System Settings &gt; Bluetooth, disconnect the headphones or speaker and connect them again. Then select them in System Settings
+      &gt; Sound &gt; Output.
+    </p>
+
+    <h2>3. Turn Bluetooth off and on, then reopen the app</h2>
+    <p>
+      Turn Bluetooth off in System Settings &gt; Bluetooth, wait a few seconds and turn it back on. Use the built-in trackpad for this if
+      your mouse is Bluetooth. Then quit the video app or browser and open it again.
+    </p>
+
+    <h2>4. Cut down interference</h2>
+    <p>
+      Move closer to the Mac, and disconnect Bluetooth devices and USB hubs you aren’t using. Apple has more tips for
+      {' '}<a href="https://support.apple.com/en-us/102319" rel="noopener">Wi-Fi and Bluetooth interference</a>. Is the sound dull rather
+      than late? See <a href="/blog/macbook-speakers-sound-muffled">MacBook speakers sound muffled</a>.
+    </p>
+
+    <h2>5. Restart Core Audio</h2>
+    <p>This restarts the part of macOS that handles sound, and asks for your password. Finish calls and recordings first:</p>
+    <pre><code>{restartAudio}</code></pre>
+    <p>Sound stops in every app for a moment, then comes back.</p>
+
+    <h2>6. Forget the device and pair it again</h2>
+    <p>
+      In System Settings &gt; Bluetooth, click the Info button next to the device and choose Forget This Device. Put it in pairing mode
+      and connect it again.
+    </p>
+
+    <h2>7. Adjust the delay in VLC, or go wired</h2>
+    <p>
+      For a video file, VLC can shift the sound. Press <strong>F</strong> to move it earlier, or <strong>G</strong> to move it later,
+      until it matches. That only helps in VLC. For games, live music or editing, use the MacBook speakers or wired headphones.
+    </p>
+
+    <h2>Other Bluetooth sound problems</h2>
+    <ul>
+      <li>Headphones jump to a closed Mac: <a href="/blog/macbook-bluetooth-when-lid-closed">stop Bluetooth staying connected when the lid is closed</a>.</li>
+      <li>Music stops when you shut the lid: <a href="/blog/keep-music-playing-macbook-lid-closed">keep music playing with the MacBook lid closed</a>.</li>
+      <li>Pops and crackles: <a href="/blog/macbook-speaker-popping-sound">MacBook speaker popping or crackling</a>.</li>
+    </ul>
+
+    <h2>Like custom sounds on your Mac?</h2>
+    <p>
+      <a href="/">LidShutter</a> plays a sound when you open your MacBook lid and another when you close it, for
+      {' '}{formatUsd(regularUsd)} once for one Mac. It won’t fix Bluetooth delay.
+    </p>
+
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p>
+      Spotted a mistake? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will correct it.
+    </p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/blog/macbook-bluetooth-when-lid-closed">Stop Bluetooth staying connected with the lid closed</a></li>
+      <li><a href="/blog/macbook-speakers-sound-muffled">MacBook speakers sound muffled</a></li>
+      <li><a href="/blog/macbook-headphone-jack-not-working">MacBook headphone jack not working</a></li>
+      <li><a href="/blog/keep-music-playing-macbook-lid-closed">Keep music playing with the lid closed</a></li>
+    </ul>
+  </Prose>
+</Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  :global(.body pre) {
+    overflow-x: auto;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.06);
+    font-size: 14px;
+    white-space: pre-wrap;
+  }
+</style>

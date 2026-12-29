@@ -22,6 +22,10 @@ rm ~/.sleep ~/.wakeup`;
 
 const faqs = [
   {
+    q: 'Why does my MacBook ring or make sounds when it is closed?',
+    a: 'A closed MacBook can still make sounds if it isn’t fully asleep, if it wakes for a moment, or if its charger keeps disconnecting. Turn on a Focus to silence notifications, check that the charging cable is firm, and run pmset -g assertions in Terminal to see what is keeping it awake.',
+  },
+  {
     q: 'Does Bluetooth stay on when a MacBook lid is closed?',
     a: 'It can. Closing the lid puts the Mac to sleep but doesn’t switch Bluetooth off, and the Mac wakes briefly in the background with the screen dark. During those moments it can connect to headphones or speakers nearby.',
   },
@@ -118,6 +122,31 @@ const faqs = [
       With Bluetooth off, a Bluetooth keyboard or mouse can’t wake the Mac, so open the lid to wake it.
     </p>
 
+    <h2 id="sounds">Why does my MacBook ring or make sounds when it is closed?</h2>
+    <p>
+      <strong>Short answer:</strong> a closed MacBook can still make sounds if it isn’t fully asleep, if it wakes for a moment, or if its
+      charger keeps disconnecting. Turn on a Focus to silence notifications, check that the charging cable is firm, and run
+      {' '}<code>pmset -g assertions</code> in Terminal to see what is keeping it awake.
+    </p>
+    <ul>
+      <li>
+        <strong>It rings when your iPhone does:</strong> open FaceTime &gt; Settings and turn off
+        {' '}<a href="https://support.apple.com/en-us/102405" rel="noopener">Calls from iPhone</a>.
+      </li>
+      <li>
+        <strong>It chimes again and again on the charger:</strong> see
+        {' '}<a href="/blog/macbook-charging-sound">MacBook keeps making the charging sound</a>.
+      </li>
+      <li>
+        <strong>It is warm when you open it:</strong> see
+        {' '}<a href="/blog/macbook-not-sleeping-when-lid-closed">MacBook not sleeping when the lid is closed</a>.
+      </li>
+      <li>
+        <strong>You want a sound each time you close it:</strong> see how to
+        {' '}<a href="/blog/play-a-sound-when-you-close-your-macbook">play a sound when you close your MacBook</a>.
+      </li>
+    </ul>
+
     <h2>Hear when your MacBook closes and opens</h2>
     <p>
       <a href="/">LidShutter</a> plays one sound when you close the lid and another when you open it, on any Apple silicon or
@@ -141,6 +170,7 @@ const faqs = [
 
     <h2>Related</h2>
     <ul>
+      <li><a href="/blog/macbook-bluetooth-audio-delay">MacBook Bluetooth audio delay fixes</a></li>
       <li><a href="/blog/macbook-microphone-when-lid-closed">MacBook microphone not working with the lid closed</a></li>
       <li><a href="/blog/macbook-wifi-disconnects-lid-closed">MacBook Wi-Fi disconnects when the lid is closed</a></li>
       <li><a href="/blog/macbook-battery-draining-lid-closed">MacBook battery draining with the lid closed</a></li>

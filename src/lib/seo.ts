@@ -28,6 +28,7 @@ export const website = {
   '@id': id('website'),
   url: site.url,
   name: site.name,
+  alternateName: ['LidShutter for Mac', 'lidshutter.com'],
   description: site.description,
   inLanguage: 'en',
   publisher: { '@id': id('organization') },

@@ -28,11 +28,15 @@ const faqs = [
     q: 'Does Bluetooth audio keep playing with the lid closed?',
     a: 'Only if the Mac stays awake. Once it sleeps, every output stops, AirPods and Bluetooth speakers included. With one of the three methods on this page, the sound keeps going to whatever output you picked.',
   },
+  {
+    q: 'Can Spotify play when my MacBook is closed without a monitor?',
+    a: 'Yes, if the Mac stays awake. Use a keep-awake app with closed-lid support, such as Amphetamine, or turn sleep off for a while with sudo pmset -a disablesleep 1. Turn it back on afterwards with sudo pmset -a disablesleep 0.',
+  },
 ];
 ---
 
 <Base
-  title="Keep Music Playing With MacBook Lid Closed (3 Free Fixes)"
+  title="Keep Spotify Playing With MacBook Lid Closed (No Monitor)"
   description={summary}
   home={false}
   schema={[
@@ -62,6 +66,34 @@ const faqs = [
           <tr><td><a href="#app">Amphetamine (keep-awake app)</a></td><td>Yes</td><td>Yes</td><td>Music with no external display</td></tr>
           <tr><td><a href="#pmset">pmset command in Terminal</a></td><td>Yes</td><td>Yes, built in</td><td>A one-off, with nothing to install</td></tr>
           <tr><td><a href="#clamshell">Clamshell mode</a></td><td>No, needs the power adapter</td><td>Yes, if you own a display</td><td>A desk with a monitor</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Keep Spotify or Apple Music playing with no external monitor</h2>
+    <ol>
+      <li>Play a song, then choose your speaker or headphones in System Settings &gt; Sound &gt; Output.</li>
+      <li>
+        Open <a href="https://apps.apple.com/us/app/amphetamine/id937984704?mt=12" rel="noopener">Amphetamine</a>. On an Apple silicon
+        MacBook, add its optional PowerProtect extra if it suggests it. Versions 5 and 6 each have their own.
+      </li>
+      <li>Set Amphetamine to keep the Mac awake while the display is closed (it calls this Closed-Display Mode), then start a session.</li>
+      <li>Close the lid. The music should carry on.</li>
+      <li>When you finish, open the lid and end the session, so the Mac can sleep again.</li>
+    </ol>
+
+    <h2>Music still stops when I close the lid</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>What happens</th><th>What to check</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Music stops as soon as the lid closes</td><td>Check that your keep-awake session is running. If you used the Terminal method, run <code>pmset -g</code> and look for a 1 next to SleepDisabled.</td></tr>
+          <tr><td>Music plays but you hear nothing</td><td>Choose the right output in System Settings &gt; Sound &gt; Output.</td></tr>
+          <tr><td>AirPods or a speaker disconnect</td><td>Read <a href="/blog/macbook-bluetooth-when-lid-closed">how Bluetooth behaves when the MacBook lid is closed</a>.</td></tr>
+          <tr><td>Sound is late or out of sync</td><td>See <a href="/blog/macbook-bluetooth-audio-delay">how to fix lagging Bluetooth audio</a>.</td></tr>
+          <tr><td>Clamshell mode stops working</td><td>Check that the power adapter, external display, and keyboard or mouse are all connected.</td></tr>
         </tbody>
       </table>
     </div>
@@ -118,6 +150,7 @@ const faqs = [
       {' '}{site.requirements}, for {formatUsd(regularUsd)} once. See
       {' '}<a href="/blog/play-a-sound-when-you-close-your-macbook">how to play a sound when you close your MacBook</a>.
     </p>
+    <p><a href="/#pricing">Get LidShutter: {formatUsd(regularUsd)} once, any MacBook</a></p>
 
     <h2>Questions</h2>
     {

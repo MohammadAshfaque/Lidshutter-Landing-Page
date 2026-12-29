@@ -72,11 +72,11 @@ export const posts = {
   },
   musicLidClosed: {
     path: '/blog/keep-music-playing-macbook-lid-closed',
-    headline: 'How to keep music playing when your MacBook lid is closed',
+    headline: 'How to keep Spotify or Apple Music playing with your MacBook lid closed',
     summary:
-      'Keep Spotify or Apple Music playing with your MacBook lid closed, even with no monitor. 3 free fixes: Amphetamine, Terminal or clamshell.',
+      'Keep Spotify or Apple Music playing after closing your MacBook, with or without a monitor. Exact steps, plus fixes if the music still stops.',
     published: '2026-12-16',
-    modified: '2026-12-25',
+    modified: '2026-12-29',
   },
   sensorApps: {
     path: '/blog/macbook-lid-angle-sensor-apps',
@@ -116,7 +116,7 @@ export const posts = {
     summary:
       'Want your own alert sound on Mac? Convert any clip to AIFF with one built-in Terminal command, drop it in ~/Library/Sounds, and pick it in System Settings.',
     published: '2026-12-18',
-    modified: '2026-12-23',
+    modified: '2026-12-29',
   },
   screenshotSound: {
     path: '/blog/turn-off-screenshot-sound-mac',
@@ -128,11 +128,11 @@ export const posts = {
   },
   lidCloseSettings: {
     path: '/blog/macbook-lid-close-settings',
-    headline: 'MacBook lid close settings: how to change what closing the lid does',
+    headline: 'MacBook lid close settings: sleep, lock and stay awake',
     summary:
-      'Change what happens when you close your MacBook lid: lock instantly, keep it awake, or add a lid close sound. Exact 2026 steps.',
+      'Closing a MacBook lid puts it to sleep. See how to lock it, keep it awake for music or downloads, stop it turning on, or add a close sound.',
     published: '2026-12-19',
-    modified: '2026-12-25',
+    modified: '2026-12-29',
   },
   notSleeping: {
     path: '/blog/macbook-not-sleeping-when-lid-closed',
@@ -148,7 +148,7 @@ export const posts = {
     summary:
       'Stop the pop your Mac plays when you change the volume: one switch in System Settings > Sound. What it silences, and what it leaves on.',
     published: '2026-12-21',
-    modified: '2026-12-26',
+    modified: '2026-12-29',
   },
   blackScreen: {
     path: '/blog/macbook-black-screen-when-opening-lid',
@@ -164,7 +164,7 @@ export const posts = {
     summary:
       'MacBook Air or Pro clicking, creaking or popping when you open the lid? Check 5 likely causes, what is safe to try yourself, and when to book a repair.',
     published: '2026-12-22',
-    modified: '2026-12-24',
+    modified: '2026-12-29',
   },
   wifiLidClosed: {
     path: '/blog/macbook-wifi-disconnects-lid-closed',
@@ -172,7 +172,7 @@ export const posts = {
     summary:
       'MacBook dropping Wi-Fi or stopping downloads when you shut the lid? See why sleep pauses your connection and 5 ways to stay online or reconnect faster.',
     published: '2026-12-22',
-    modified: '2026-12-24',
+    modified: '2026-12-29',
   },
   startupSound: {
     path: '/blog/change-mac-startup-sound',
@@ -180,7 +180,7 @@ export const posts = {
     summary:
       'Can you change the Mac startup sound? No, macOS only lets you turn the chime on or off. Here is how to do both, plus a custom sound when you open the lid.',
     published: '2026-12-23',
-    modified: '2026-12-23',
+    modified: '2026-12-29',
   },
   trackpadClick: {
     path: '/blog/macbook-trackpad-click-sound',
@@ -196,7 +196,7 @@ export const posts = {
     summary:
       'Losing battery overnight with your MacBook lid shut? Run one pmset command to see what woke it, turn off hidden wake triggers, and stop the drain.',
     published: '2026-12-20',
-    modified: '2026-12-22',
+    modified: '2026-12-29',
   },
   speakerPopping: {
     path: '/blog/macbook-speaker-popping-sound',
@@ -204,7 +204,7 @@ export const posts = {
     summary:
       'MacBook speaker popping or crackling? Restart Core Audio, set 48,000 Hz in Audio MIDI Setup, and check if it is macOS or a blown speaker.',
     published: '2026-12-24',
-    modified: '2026-12-27',
+    modified: '2026-12-29',
   },
   bluetoothLidClosed: {
     path: '/blog/macbook-bluetooth-when-lid-closed',
@@ -212,7 +212,7 @@ export const posts = {
     summary:
       'Stop your closed MacBook from hijacking AirPods or Bluetooth speakers: fix AirPods switching, cut background wakes, or turn Bluetooth off on sleep.',
     published: '2026-12-24',
-    modified: '2026-12-25',
+    modified: '2026-12-29',
   },
   monitorNoSound: {
     path: '/blog/macbook-no-sound-when-connected-to-monitor',
@@ -220,7 +220,7 @@ export const posts = {
     summary:
       'MacBook on a TV or monitor by HDMI or USB-C but no sound? Pick the right Output, check Audio MIDI Setup and restart Core Audio. 7 fixes.',
     published: '2026-12-25',
-    modified: '2026-12-27',
+    modified: '2026-12-29',
   },
   micLidClosed: {
     path: '/blog/macbook-microphone-when-lid-closed',
@@ -244,7 +244,7 @@ export const posts = {
     summary:
       'MacBook sound muffled, quiet or tinny? Check for a Bluetooth mic, center Balance, set 48,000 Hz in Audio MIDI Setup and restart Core Audio.',
     published: '2026-12-26',
-    modified: '2026-12-27',
+    modified: '2026-12-29',
   },
   headphoneJack: {
     path: '/blog/macbook-headphone-jack-not-working',
@@ -252,7 +252,7 @@ export const posts = {
     summary:
       'Headphones not detected or no sound from your MacBook’s 3.5 mm jack? Check Output, clean the port, restart Core Audio and try 8 fixes.',
     published: '2026-12-27',
-    modified: '2026-12-27',
+    modified: '2026-12-29',
   },
   oneSpeaker: {
     path: '/blog/macbook-one-speaker-not-working',
@@ -261,6 +261,30 @@ export const posts = {
       'Only one MacBook speaker playing? Center the Balance slider, run a left and right test and restart Core Audio before booking a repair.',
     published: '2026-12-27',
     modified: '2026-12-27',
+  },
+  notificationSound: {
+    path: '/blog/mac-notification-sound-not-working',
+    headline: 'Mac notification sound not working? 8 fixes for silent alerts',
+    summary:
+      'No notification sound on your Mac? Turn on sound for the app, check Focus and Alert volume, then fix Slack, Teams, Outlook or Mail.',
+    published: '2026-12-29',
+    modified: '2026-12-29',
+  },
+  highPitched: {
+    path: '/blog/macbook-high-pitched-noise',
+    headline: 'MacBook making a high-pitched noise? How to find the source and fix it',
+    summary:
+      'MacBook whining or buzzing? Tell coil whine, fan, charger and speaker noise apart in two minutes, make it quieter, and know when to get help.',
+    published: '2026-12-29',
+    modified: '2026-12-29',
+  },
+  bluetoothDelay: {
+    path: '/blog/macbook-bluetooth-audio-delay',
+    headline: 'MacBook Bluetooth audio delay: how to sync sound and video',
+    summary:
+      'Bluetooth headphones or AirPods lagging behind video on your MacBook? Run one quick test to find the cause, then try 7 fixes.',
+    published: '2026-12-29',
+    modified: '2026-12-29',
   },
 } satisfies Record<string, Post>;
 

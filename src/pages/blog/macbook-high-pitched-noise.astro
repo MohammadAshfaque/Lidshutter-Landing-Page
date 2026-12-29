@@ -1,0 +1,174 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { formatUsd, regularUsd, site } from '../../data/site';
+import { displayDate, posts } from '../../data/posts';
+
+const post = posts.highPitched;
+const { path, headline, summary } = post;
+
+// Checked on December 29, 2026. Fans: Apple's support pages 101576 and 102336; Low Power Mode and fan noise: 101613. Apple has no page
+// about coil whine that we could find, so it is worded as what owners report (Apple Community threads 256065355, 252146675 and
+// 487060 for a charger). Re-check before changing.
+
+const faqs = [
+  {
+    q: 'Is coil whine bad for my MacBook?',
+    a: 'Usually not. It is a faint electrical noise from parts on the logic board, and on its own it doesn’t mean something is failing. Have the Mac checked if the noise is new, getting louder, or comes with heat, shutdowns or charging problems.',
+  },
+  {
+    q: 'Why does my MacBook make a high-pitched noise when charging?',
+    a: 'Unplug the charger. If the noise stops, listen close to the charger and to the Mac to hear which one it was, then try another charger and wall outlet. Stop using a charger that is very hot, damaged or smells burnt.',
+  },
+  {
+    q: 'Why does my MacBook Air whine if it has no fan?',
+    a: 'MacBook Air models with Apple silicon have no fan, so a whine there is usually faint electrical noise or sound from the speakers. Mute the Mac: if you still hear it, it isn’t the speakers.',
+  },
+  {
+    q: 'Can software fix coil whine?',
+    a: 'Not for good, but it can change it. The noise often follows how hard the Mac is working, so quitting busy apps, changing brightness or using Low Power Mode may make it quieter.',
+  },
+];
+---
+
+<Base
+  title="MacBook High-Pitched Noise? Find the Source and Fix It"
+  description={summary}
+  home={false}
+  schema={[
+    organization,
+    article(post),
+    faqSchema(faqs),
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: headline, path },
+    ]),
+  ]}
+>
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
+    <p>
+      <strong>Short answer: mute the Mac, unplug the charger and quit busy apps, one at a time, and listen after each.</strong> If muting
+      stops the noise, it is the speakers. If unplugging stops it, it is the charger. A rush of air is the fan. A faint, steady whine
+      that changes with what the Mac is doing is probably coil whine, which is common and usually harmless.
+    </p>
+
+    <h2>Find the source in two minutes</h2>
+    <p>Do this in a quiet room, with the MacBook on a table.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>What you notice</th><th>Likely source</th><th>Go to</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>It stops when you mute the Mac</td><td>Speakers or an app</td><td>Fix 1</td></tr>
+          <tr><td>It stops when you unplug</td><td>Charger, cable or outlet</td><td>Fix 2</td></tr>
+          <tr><td>It sounds like rushing air and grows with heat</td><td>Fan</td><td>Fix 3</td></tr>
+          <tr><td>A thin whine that changes as you scroll or load a page</td><td>Coil whine</td><td>Fix 4</td></tr>
+          <tr><td>Clicking, grinding or rattling</td><td>A fan or another moving part</td><td>Fix 5</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>1. Speaker whine: mute, then look for the app</h2>
+    <p>
+      If muting stops it, quit apps that play or record sound, including video calls and browser tabs. A squeal during a call is often
+      feedback, so use headphones. Pops and crackles have other causes: see
+      {' '}<a href="/blog/macbook-speaker-popping-sound">MacBook speaker popping or crackling</a>.
+    </p>
+
+    <h2>2. Charger noise: change the outlet, then the charger</h2>
+    <p>
+      Move the charger away from the Mac so you can tell which one is making the noise. Try a different wall outlet, without a power
+      strip, then another charger and cable. Stop using any charger that is very hot, damaged or smells burnt. A chime that repeats is
+      something else: see <a href="/blog/macbook-charging-sound">MacBook keeps making the charging sound</a>.
+    </p>
+
+    <h2>3. Fan noise: cool the Mac down</h2>
+    <p>
+      Apple says the <a href="https://support.apple.com/en-us/101576" rel="noopener">rushing-air sound of a fan</a> is a normal part of
+      cooling.
+    </p>
+    <ul>
+      <li>Put the Mac on a hard, flat surface and keep the vents clear.</li>
+      <li>Open Activity Monitor, click CPU, and quit what is at the top if you don’t need it.</li>
+      <li>
+        Try Low Power Mode in System Settings &gt; Battery. Apple says it
+        {' '}<a href="https://support.apple.com/en-us/101613" rel="noopener">helps reduce fan noise</a> on models with a fan.
+      </li>
+    </ul>
+    <p>MacBook Air models with Apple silicon have no fan, so skip this step.</p>
+
+    <h2>4. Coil whine: what it is and how to make it quieter</h2>
+    <p>
+      Coil whine is a faint electrical noise from tiny parts on the logic board. Owners report it on many MacBook models, sometimes on
+      battery, sometimes while charging or under load. We found no Apple page about it. These can change it:
+    </p>
+    <ul>
+      <li>Quit busy apps and browser tabs.</li>
+      <li>Change the screen brightness.</li>
+      <li>Turn Low Power Mode on or off.</li>
+      <li>Unplug hubs, docks and other accessories.</li>
+    </ul>
+    <p>If you only hear it with your ear near the keyboard, you can leave it alone.</p>
+
+    <h2>5. When to have it checked</h2>
+    <ul>
+      <li>The noise is new, loud, or getting louder.</li>
+      <li>You hear grinding, rattling or clicking.</li>
+      <li>It comes with heat, sudden shutdowns or charging problems.</li>
+      <li>It started after a drop or a spill.</li>
+    </ul>
+    <p>
+      Record it on your phone, run <a href="https://support.apple.com/en-us/102550" rel="noopener">Apple Diagnostics</a>, and contact
+      Apple or a repair shop. If you bought the Mac recently, ask before the return period ends. A click only when you move the screen is
+      the hinge: see <a href="/blog/macbook-hinge-clicking-sound">MacBook hinge clicking</a>.
+    </p>
+
+    <h2>Rather hear a sound you picked?</h2>
+    <p>
+      <a href="/">LidShutter</a> plays a sound when you open your MacBook lid and another when you close it, for
+      {' '}{formatUsd(regularUsd)} once. It won’t stop a whine.
+    </p>
+
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p>
+      Spotted a mistake? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will correct it.
+    </p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/blog/macbook-speaker-popping-sound">MacBook speaker popping or crackling</a></li>
+      <li><a href="/blog/macbook-hinge-clicking-sound">MacBook hinge clicking when opening the lid</a></li>
+      <li><a href="/blog/macbook-charging-sound">MacBook keeps making the charging sound</a></li>
+      <li><a href="/blog/macbook-trackpad-click-sound">MacBook trackpad clicking noise</a></li>
+    </ul>
+  </Prose>
+</Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  :global(.body pre) {
+    overflow-x: auto;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.06);
+    font-size: 14px;
+    white-space: pre-wrap;
+  }
+</style>

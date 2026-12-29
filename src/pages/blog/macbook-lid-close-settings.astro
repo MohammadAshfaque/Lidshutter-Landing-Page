@@ -15,6 +15,10 @@ const appleBootUrl = 'https://support.apple.com/en-us/120622';
 
 const faqs = [
   {
+    q: 'Does closing a MacBook lid put it to sleep?',
+    a: 'Yes. A MacBook sleeps when you close the lid, unless it is in clamshell mode or an app or command is keeping it awake.',
+  },
+  {
     q: 'Does macOS have a “Do nothing when I close the lid” setting?',
     a: 'No. Unlike Windows, macOS has no setting for what closing the lid does. A MacBook sleeps when you close the lid, unless it is in clamshell mode with power, an external display and a keyboard or mouse, or an app or the pmset command keeps it awake.',
   },
@@ -38,7 +42,7 @@ const faqs = [
 ---
 
 <Base
-  title="MacBook Lid Close Settings: Sleep, Lock & Awake (2026)"
+  title="What Happens When You Close a MacBook Lid? Settings (2026)"
   description={summary}
   home={false}
   schema={[
@@ -63,6 +67,23 @@ const faqs = [
       keyboard or mouse). On battery you can also use the temporary <code>pmset disablesleep</code> command. Turn sleep back on
       before your Mac goes in a bag.
     </p>
+
+    <h2>Choose what your MacBook does when you close the lid</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>What you want</th><th>What to do</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Put it to sleep</td><td>Close the lid with no external display connected, or choose Apple menu &gt; Sleep.</td></tr>
+          <tr><td>Lock it</td><td>In System Settings &gt; Lock Screen, set “Require password after screen saver begins or display is turned off” to Immediately.</td></tr>
+          <tr><td>Keep working</td><td>Connect power, an external display and a keyboard or mouse. No charger? See <a href="/blog/macbook-clamshell-mode-without-charger">clamshell mode without a charger</a>.</td></tr>
+          <tr><td>Keep music playing</td><td>Use a method from <a href="/blog/keep-music-playing-macbook-lid-closed">keep music playing with the MacBook lid closed</a>.</td></tr>
+          <tr><td>Fix a Mac that stays awake</td><td>Follow the checks in <a href="/blog/macbook-not-sleeping-when-lid-closed">MacBook not sleeping when the lid is closed</a>.</td></tr>
+          <tr><td>Hear a sound</td><td>See <a href="/blog/play-a-sound-when-you-close-your-macbook">how to play a sound when you close your MacBook</a>.</td></tr>
+        </tbody>
+      </table>
+    </div>
 
     <h2>Why macOS has no “choose what closing the lid does” menu</h2>
     <div class="table-wrap">

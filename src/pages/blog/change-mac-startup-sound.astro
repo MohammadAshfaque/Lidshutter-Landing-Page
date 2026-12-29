@@ -14,6 +14,9 @@ const { path, headline, summary } = post;
 // extension (Sound.appex) the same day. Apple doesn't say where the chime is stored, so this page doesn't either.
 const off = 'sudo nvram StartupMute=%01';
 const on = 'sudo nvram StartupMute=%00';
+// Shutdown shortcut, December 29, 2026: the afplay line was run on macOS 27.3, and the action names "Run Shell Script" and "Shut Down"
+// and the "Allow Running Scripts" setting were read in macOS's own Shortcuts files. We didn't run the full shortcut to a shutdown.
+const shutdownSound = 'afplay /System/Library/Sounds/Glass.aiff';
 
 const faqs = [
   {
@@ -31,6 +34,10 @@ const faqs = [
   {
     q: 'How do I turn the Mac startup sound back on?',
     a: `Turn on “Play sound on startup” in System Settings > Sound, or run ${on} in Terminal. Restart the Mac to hear it.`,
+  },
+  {
+    q: 'Can I add a shutdown sound to my Mac?',
+    a: 'macOS has no shutdown sound setting. You can make a shortcut in the Shortcuts app that plays a sound and then shuts down the Mac, and run that shortcut instead of using the Apple menu.',
   },
 ];
 ---
@@ -91,6 +98,24 @@ const faqs = [
         you use.
       </li>
     </ul>
+
+    <h2>Does a Mac play a sound when it shuts down?</h2>
+    <p>
+      <strong>Short answer:</strong> no. macOS has a setting for the startup sound, but none for a shutdown sound. To hear one, use a
+      shortcut that plays a sound and then shuts down the Mac.
+    </p>
+    <ol>
+      <li>Open the Shortcuts app. In Shortcuts &gt; Settings &gt; Advanced, turn on Allow Running Scripts.</li>
+      <li>Create a shortcut named “Sound and Shut Down”.</li>
+      <li>Add the Run Shell Script action and enter the line below.</li>
+      <li>Add the Shut Down action after it.</li>
+      <li>Save your work, then run the shortcut to try it. macOS may ask you to confirm.</li>
+    </ol>
+    <pre><code>{shutdownSound}</code></pre>
+    <p>
+      It only works when you run the shortcut: shutting down from the Apple menu stays silent. If you usually close the lid instead, a
+      {' '}<a href="/blog/play-a-sound-when-you-close-your-macbook">lid close sound</a> is simpler.
+    </p>
 
     <h2>Startup chime or wake sound: which one do you want?</h2>
     <p>

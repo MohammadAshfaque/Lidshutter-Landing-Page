@@ -1,0 +1,174 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { formatUsd, regularUsd, site } from '../../data/site';
+import { displayDate, posts } from '../../data/posts';
+
+const post = posts.notificationSound;
+const { path, headline, summary } = post;
+
+// Checked on December 29, 2026. Setting names were read from macOS 27.3 (Notifications, Sound, Mail) and Apple's guide
+// (guide/mac-help/mh40583). Slack: its help article 360001559367. Teams: Microsoft's "Manage notifications" page. Outlook:
+// Microsoft's "Turn off or change notifications and sounds in Outlook for Mac" page. Re-check before changing.
+const restartAudio = 'sudo killall coreaudiod';
+
+const faqs = [
+  {
+    q: 'Why do I see notifications on my Mac but hear no sound?',
+    a: 'The banner and the sound are separate settings. Open System Settings > Notifications, select the app and turn on “Play sound for notification”. Then check that Alert volume is up in System Settings > Sound.',
+  },
+  {
+    q: 'Does Focus or Do Not Disturb mute notification sounds?',
+    a: 'Yes. While a Focus is on, macOS silences notifications you haven’t allowed, so there is no sound and no banner. Turn it off in Control Center, or allow the app in System Settings > Focus.',
+  },
+  {
+    q: 'Why does Slack or Teams make no sound on my Mac?',
+    a: 'Both need permission in System Settings > Notifications, including “Play sound for notification”. Then look in the app itself: notifications may be paused in Slack, or sounds may be turned off in Teams notification settings.',
+  },
+  {
+    q: 'Can I change the notification sound on a Mac?',
+    a: 'You can pick or add a system alert sound in System Settings > Sound. Some apps, such as Mail, also let you choose their own sound.',
+  },
+];
+---
+
+<Base
+  title="Mac Notification Sound Not Working? 8 Fixes (2026)"
+  description={summary}
+  home={false}
+  schema={[
+    organization,
+    article(post),
+    faqSchema(faqs),
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: headline, path },
+    ]),
+  ]}
+>
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
+    <p>
+      <strong>Short answer: open System Settings &gt; Notifications, select the app and turn on “Play sound for
+      notification”.</strong> Then turn off any Focus in Control Center, and in System Settings &gt; Sound raise Alert volume and check
+      “Play sound effects through”. If only one app is silent, look in that app’s own settings too.
+    </p>
+
+    <h2>Quick test: one app or every app?</h2>
+    <p>Open System Settings &gt; Sound and click any sound in the Alert sound list. It should play.</p>
+    <ul>
+      <li><strong>You hear it:</strong> Mac alerts work, so the problem is Focus or one app. Start with fixes 1, 2 and 6.</li>
+      <li><strong>You hear nothing:</strong> the volume or output is wrong for the whole Mac. Go to fix 3.</li>
+    </ul>
+
+    <h2>1. Turn on sound for that app</h2>
+    <ol>
+      <li>Open System Settings &gt; Notifications.</li>
+      <li>Select the app.</li>
+      <li>Turn on Allow notifications and <strong>Play sound for notification</strong>.</li>
+    </ol>
+    <p>App not in the list? Open it once and look for a request to send notifications.</p>
+
+    <h2>2. Turn off Focus or Do Not Disturb</h2>
+    <p>
+      Click Control Center in the menu bar, then Focus, and turn off the one that is on. If it comes back by itself, check for a
+      schedule in System Settings &gt; Focus. You can also allow one app or person there and keep the rest quiet.
+    </p>
+
+    <h2>3. Raise Alert volume and pick the right output</h2>
+    <p>
+      Alerts have their own volume. In System Settings &gt; Sound, drag <strong>Alert volume</strong> up, then set
+      {' '}<strong>Play sound effects through</strong> to the speakers you are using. If the main volume slider can’t be moved, see
+      {' '}<a href="/blog/macbook-volume-greyed-out">MacBook volume greyed out</a>.
+    </p>
+
+    <h2>4. Disconnect monitors and Bluetooth audio</h2>
+    <p>
+      Sounds may be going to a display, dock or headphones you aren’t listening to. Slack’s own help page says
+      {' '}<a href="https://slack.com/help/articles/360001559367" rel="noopener">external monitors can cause issues with notification
+      sounds</a>. Unplug the display or turn Bluetooth off, then test again. For other sound over a cable, see
+      {' '}<a href="/blog/macbook-no-sound-when-connected-to-monitor">no sound on a TV or monitor</a>.
+    </p>
+
+    <h2>5. Check when notifications are allowed</h2>
+    <p>
+      In System Settings &gt; Notifications, macOS can hold notifications back when the display is sleeping, when the screen is locked,
+      or when you are mirroring or sharing the display. If alerts only go missing in meetings or when the Mac is locked, look
+      {' '}<a href="https://support.apple.com/guide/mac-help/mh40583/mac" rel="noopener">there</a>.
+    </p>
+
+    <h2>6. Check Slack, Teams, Outlook and Mail</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>App</th><th>Where to look in the app</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Slack</td><td>Make sure notifications aren’t paused, and check that the channel isn’t muted. On a Mac, the sound itself is controlled in System Settings.</td></tr>
+          <tr><td>Teams</td><td>In notification settings, turn on “Play sounds with notifications”.</td></tr>
+          <tr><td>Outlook</td><td>In Outlook’s settings, open Notifications &amp; Sounds and turn on the sound for new messages.</td></tr>
+          <tr><td>Mail</td><td>Mail &gt; Settings &gt; General: choose a “New messages sound” other than None.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>7. Restart Notification Center and Core Audio</h2>
+    <p>Open Terminal and restart Notification Center. It comes back by itself:</p>
+    <pre><code>killall NotificationCenter</code></pre>
+    <p>If other sounds are missing too, restart the audio service. This one asks for your password and cuts sound for a moment:</p>
+    <pre><code>{restartAudio}</code></pre>
+
+    <h2>8. Update and restart the Mac</h2>
+    <p>
+      Update the app, install any update in System Settings &gt; General &gt; Software Update, then restart. Still silent? Remove the
+      app, download it again and allow notifications when it asks.
+    </p>
+
+    <h2>Want a sound for more than notifications?</h2>
+    <p>
+      You can <a href="/blog/custom-alert-sounds-mac">add your own alert sounds on Mac</a>. For the lid, <a href="/">LidShutter</a>
+      {' '}plays one sound when you open your MacBook and another when you close it, for {formatUsd(regularUsd)} once. It won’t fix app
+      notifications.
+    </p>
+
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p>
+      Spotted a mistake? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will correct it.
+    </p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/blog/custom-alert-sounds-mac">Add custom alert sounds on Mac</a></li>
+      <li><a href="/blog/mac-volume-change-sound">Turn off the Mac volume change sound</a></li>
+      <li><a href="/blog/macbook-volume-greyed-out">MacBook volume greyed out</a></li>
+      <li><a href="/blog/turn-off-screenshot-sound-mac">Turn off the screenshot sound on Mac</a></li>
+    </ul>
+  </Prose>
+</Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  :global(.body pre) {
+    overflow-x: auto;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.06);
+    font-size: 14px;
+    white-space: pre-wrap;
+  }
+</style>

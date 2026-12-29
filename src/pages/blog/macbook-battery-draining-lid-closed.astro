@@ -15,6 +15,10 @@ const wakeLog = 'pmset -g log | grep -E "Wake from|DarkWake from"';
 
 const faqs = [
   {
+    q: 'Does a MacBook lose battery when shut down?',
+    a: 'A fully shut down MacBook should lose much less battery than a sleeping one. Closing the lid only puts the Mac to sleep. To compare, unplug accessories, shut it down overnight and note the battery percentage before and after.',
+  },
+  {
     q: 'Why does my MacBook battery drain with the lid closed?',
     a: 'A sleeping Mac still wakes now and then. Frequent wakes (DarkWake) for network or Bluetooth activity, or an app keeping the Mac awake, use the battery. Check the wakes with pmset -g log in Terminal.',
   },
@@ -87,6 +91,43 @@ const faqs = [
       {' '}<a href="/blog/macbook-not-sleeping-when-lid-closed">MacBook not sleeping when the lid is closed</a>. If you
       want to hear the lid register, <a href="/">LidShutter</a> plays a sound when you open or close it, on any MacBook,
       for {formatUsd(regularUsd)} once.
+    </p>
+
+    <p>
+      Not sure what your Mac does when you shut it? Read
+      {' '}<a href="/blog/macbook-lid-close-settings">MacBook lid close settings for sleep and lock</a>.
+    </p>
+
+    <h2>Does a MacBook drain battery when it is shut down?</h2>
+    <p>
+      <strong>Short answer:</strong> a MacBook that is fully shut down should lose much less battery than one that is asleep. If it still
+      loses a lot while off, unplug every accessory, shut it down from the Apple menu, and compare the battery percentage before and after
+      a full night. Closing the lid isn’t the same: it only puts the Mac to sleep.
+    </p>
+
+    <h2>Run a two-night battery test</h2>
+    <p>This shows whether the drain happens during sleep or even when the Mac is off. Charge to a similar level before each night.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Night</th><th>What to do</th><th>What to write down</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Night 1</td><td>Unplug accessories and close the lid as usual</td><td>Battery % before closing and in the morning, and the DarkWake lines in the wake log</td></tr>
+          <tr><td>Night 2</td><td>Unplug accessories and choose Apple menu &gt; Shut Down</td><td>Battery % before shutting down and after starting up</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      If night 1 loses much more than night 2, work through the sleep fixes above. If both nights lose a similar, large amount, check the
+      battery itself.
+    </p>
+
+    <h2>Check battery health</h2>
+    <p>
+      Open System Settings &gt; Battery and look at Battery Health. If it says Service Recommended, the battery may hold less charge than
+      when it was new, and changing sleep settings won’t fully fix that. You can also run
+      {' '}<a href="https://support.apple.com/en-us/102550" rel="noopener">Apple Diagnostics</a>.
     </p>
 
     <h2>Questions</h2>

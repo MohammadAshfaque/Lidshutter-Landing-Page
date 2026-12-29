@@ -17,8 +17,12 @@ const restartAudio = 'sudo killall coreaudiod';
 
 const faqs = [
   {
-    q: 'Why is my MacBook speaker making a popping or crackling sound?',
-    a: `It can be macOS audio software, one app, or the speaker itself. Restart Core Audio with ${restartAudio}, then set the speakers to 48,000 Hz in Audio MIDI Setup. If the noise stays in every app, test the hardware.`,
+    q: 'Why are my MacBook speakers crackling or popping?',
+    a: `If headphones crackle too, it is probably an app or macOS audio: restart Core Audio with ${restartAudio} and set 48,000 Hz in Audio MIDI Setup. If headphones sound clean and only the speakers crackle in every app, a speaker may be damaged.`,
+  },
+  {
+    q: 'Why did my MacBook sound start crackling after an update?',
+    a: 'An older audio driver, virtual sound device or equalizer may not work well with the new macOS. Update or remove those tools, restart Core Audio, then restart the Mac.',
   },
   {
     q: 'How do I tell if my MacBook speaker is blown or if it is a software bug?',
@@ -121,6 +125,37 @@ const faqs = [
       {' '}<a href="/blog/macbook-hinge-clicking-sound">MacBook hinge clicking when opening the lid</a>.
     </p>
 
+    <h2>Why are my MacBook speakers crackling?</h2>
+    <p>
+      <strong>Short answer:</strong> if the crackle goes away after <code>{restartAudio}</code>, it was macOS audio, not the speaker. If it
+      stays at low volume in every app, and headphones sound clean, the speaker itself may be damaged.
+    </p>
+    <ul>
+      <li><strong>Only in one app, such as Chrome, Zoom or Spotify:</strong> update or restart that app first.</li>
+      <li><strong>Only at high volume:</strong> turn the volume down and switch off any equalizer or volume booster.</li>
+      <li><strong>With headphones too:</strong> it is probably software. Restart Core Audio and set 48,000 Hz.</li>
+      <li><strong>Only from the speakers, in every app:</strong> run Apple Diagnostics and have the speakers checked.</li>
+    </ul>
+
+    <h2>MacBook sound crackling after a macOS update</h2>
+    <p>
+      Older audio drivers and add-ons can clash with a new macOS. Update or remove virtual sound devices and equalizer apps, and check for
+      them in System Settings &gt; General &gt; Login Items &amp; Extensions. Then restart Core Audio and the Mac. If the crackle started
+      with the update and you hear it in headphones too, the speakers are unlikely to be the cause.
+    </p>
+
+    <h2>MacBook speakers buzzing but headphones sound fine</h2>
+    <p>
+      <strong>Short answer:</strong> if headphones sound clean and only the built-in speakers buzz, the cause is most likely the speakers or
+      an app that changes the sound. Turn off equalizers and volume boosters, play the same song at low and high volume, and restart the
+      Mac. If it still buzzes at low volume, or it started after a drop or spill, have the speakers checked.
+    </p>
+    <p>
+      A constant whine is different: read <a href="/blog/macbook-high-pitched-noise">MacBook high-pitched noise causes and fixes</a>. If
+      AirPods or other Bluetooth headphones sound bad instead, see
+      {' '}<a href="/blog/macbook-speakers-sound-muffled">muffled MacBook sound</a>.
+    </p>
+
     <h2>Want a sound on purpose?</h2>
     <p>
       Once your speakers are clean, <a href="/">LidShutter</a> plays a sound when you open your MacBook and another when you
@@ -145,6 +180,7 @@ const faqs = [
 
     <h2>Related</h2>
     <ul>
+      <li><a href="/blog/macbook-high-pitched-noise">MacBook making a high-pitched noise</a></li>
       <li><a href="/blog/macbook-one-speaker-not-working">Only one MacBook speaker working</a></li>
       <li><a href="/blog/macbook-volume-greyed-out">MacBook volume greyed out</a></li>
       <li><a href="/blog/macbook-speakers-sound-muffled">MacBook speakers sound muffled</a></li>

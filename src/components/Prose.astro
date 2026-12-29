@@ -1,4 +1,6 @@
 ---
+import { site } from '../data/site';
+
 interface Props {
   eyebrow: string;
   title: string;
@@ -12,6 +14,13 @@ const { eyebrow, title, updated } = Astro.props;
   <p class="eyebrow">{eyebrow}</p>
   <h1 class="h2">{title}</h1>
   {updated && <p class="updated">Last updated {updated}</p>}
+  {
+    eyebrow === 'Blog' && (
+      <p class="byline">
+        By <a href="/about" rel="author">{site.makerName}</a>, maker of LidShutter. <a href="/about">What is LidShutter?</a>
+      </p>
+    )
+  }
   <div class="body">
     <slot />
   </div>
@@ -27,6 +36,16 @@ const { eyebrow, title, updated } = Astro.props;
     margin: 12px 0 0;
     font-size: 14px;
     color: var(--text-3);
+  }
+
+  .byline {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--text-3);
+  }
+
+  .byline a {
+    color: var(--accent);
   }
 
   .body {
