@@ -1,0 +1,226 @@
+---
+// A small buy card that slides into the corner of blog posts once someone has started reading.
+// Closing it keeps it away for a week.
+import AppIcon from './AppIcon.astro';
+import { currentTier, site } from '../data/site';
+---
+
+<aside class="buy-pop" data-buy-pop aria-label="Buy LidShutter" hidden>
+  <button type="button" class="close" data-buy-pop-close aria-label="Close">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+  </button>
+  <div class="top">
+    <span class="icon"><AppIcon size={48} /><i class="dot" aria-hidden="true"></i></span>
+    <div>
+      <p class="title">Make your Mac feel more alive</p>
+      <p class="sub">LidShutter plays a sound when you open or close your MacBook lid.</p>
+    </div>
+  </div>
+  <a
+    class="btn btn-primary cta"
+    href={`/api/checkout?macs=1&expect=${currentTier.usd.toFixed(2)}`}
+    rel="nofollow"
+    data-ml-goal="blog_popup_buy_click"
+  >
+    Buy now · only {site.price}
+  </a>
+  <p class="fine">For 1 Mac · pay once · <a href="/refund">7-day refund</a> · <a href="/#roll" data-ml-goal="blog_popup_sounds_click">Hear it first</a></p>
+</aside>
+
+<style>
+  .buy-pop {
+    position: fixed;
+    right: calc(20px + env(safe-area-inset-right));
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    z-index: 45;
+    width: 330px;
+    padding: 18px;
+    border-radius: 22px;
+    background: var(--bg);
+    box-shadow: 0 0 0 1px var(--stroke-strong), 0 24px 60px -16px rgb(0 0 0 / 0.32);
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+    transition: opacity 0.3s, transform 0.5s var(--spring);
+  }
+
+  .buy-pop.is-open {
+    opacity: 1;
+    transform: none;
+  }
+
+  .top {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding-right: 22px;
+  }
+
+  .icon {
+    position: relative;
+    flex: none;
+    width: 48px;
+    height: 48px;
+  }
+
+  /* The pulsing dot */
+  .dot {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #ff4d3d;
+    border: 2px solid var(--bg);
+    animation: pulse 1.8s ease-out infinite;
+  }
+
+  @keyframes pulse {
+    from {
+      box-shadow: 0 0 0 0 rgb(255 77 61 / 0.55);
+    }
+    70%,
+    to {
+      box-shadow: 0 0 0 11px rgb(255 77 61 / 0);
+    }
+  }
+
+  .title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .sub {
+    margin: 4px 0 0;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--text-2);
+  }
+
+  .cta {
+    display: flex;
+    margin-top: 14px;
+  }
+
+  .fine {
+    margin: 10px 0 0;
+    font-size: 12px;
+    text-align: center;
+    color: var(--text-2);
+  }
+
+  .fine a {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .close {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--text-2);
+    cursor: pointer;
+  }
+
+  .close:hover {
+    background: var(--fill);
+  }
+
+  .close svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  /* Phones: a slimmer card along the bottom, so the article stays readable */
+  @media (max-width: 560px) {
+    .buy-pop {
+      left: 12px;
+      right: 12px;
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      width: auto;
+      padding: 14px;
+    }
+
+    .sub {
+      display: none;
+    }
+
+    .icon,
+    .icon :global(img) {
+      width: 38px;
+      height: 38px;
+    }
+
+    .cta {
+      --h: 44px;
+      margin-top: 12px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .buy-pop {
+      transition: none;
+    }
+
+    .dot {
+      animation: none;
+    }
+  }
+
+  @media print {
+    .buy-pop {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const KEY = 'ls-buy-pop-closed';
+  const WEEK = 7 * 24 * 60 * 60 * 1000;
+  const pop = document.querySelector<HTMLElement>('[data-buy-pop]');
+
+  const closedRecently = () => {
+    try {
+      return Date.now() - Number(localStorage.getItem(KEY) ?? 0) < WEEK;
+    } catch {
+      return false;
+    }
+  };
+
+  if (pop && !closedRecently()) {
+    // Shows once the reader is about a quarter of the way down the page.
+    const check = () => {
+      const room = document.documentElement.scrollHeight - innerHeight;
+      if (room <= 0 || scrollY / room < 0.25) return;
+      removeEventListener('scroll', check);
+      pop.hidden = false;
+      void pop.offsetWidth; // start the slide-in from the closed position
+      pop.classList.add('is-open');
+    };
+    addEventListener('scroll', check, { passive: true });
+    check();
+
+    pop.querySelector('[data-buy-pop-close]')!.addEventListener('click', () => {
+      pop.hidden = true;
+      try {
+        localStorage.setItem(KEY, String(Date.now()));
+      } catch {
+        // Private browsing: it just comes back on the next post.
+      }
+    });
+  }
+</script>
