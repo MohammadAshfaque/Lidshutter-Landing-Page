@@ -18,7 +18,7 @@ export const organization = {
   url: site.url,
   logo: absolute('/icons/app-icon-512.png'),
   email: site.supportEmail,
-  sameAs: [site.makerUrl],
+  sameAs: [site.instagramUrl, site.youtubeUrl, site.makerUrl],
   contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: site.supportEmail, availableLanguage: 'English' },
 };
 

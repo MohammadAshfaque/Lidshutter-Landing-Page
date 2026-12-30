@@ -83,6 +83,9 @@ export const site = {
   // The author named on blog posts in the search-engine data.
   makerName: 'Mohammad Ashfaque',
   makerUrl: 'https://x.com/ashfaque_dev',
+  /** LidShutter's own accounts. */
+  instagramUrl: 'https://www.instagram.com/lidshutter/',
+  youtubeUrl: 'https://www.youtube.com/@LidShutter',
   // Where buyers sign in to see their license key again. Polar → Settings shows your organization slug:
   // the address is https://polar.sh/<your-slug>/portal
   portalUrl: 'https://polar.sh/lidshutter/portal',
