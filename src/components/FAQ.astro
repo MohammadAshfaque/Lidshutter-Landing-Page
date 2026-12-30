@@ -22,7 +22,7 @@ import { faqs } from '../data/faq';
                 <p>{f.a}</p>
                 {'more' in f && f.more && (
                   <p class="more">
-                    Read more:{' '}
+                    {'moreLabel' in f ? f.moreLabel : 'Read more:'}{' '}
                     {f.more.map((m, j) => (
                       <>
                         {j > 0 && ' · '}

@@ -158,6 +158,18 @@ const jars = ['gold', 'pink', 'mint', 'coral', 'lilac', 'gold', 'mint', 'pink'];
       <p class="buy-alert" data-buy-alert role="status" hidden></p>
     </div>
 
+    <!-- For people who already bought: the app itself, without paying again (it stays locked until a key is activated) -->
+    <div class="owned" id="download">
+      <div class="owned-text">
+        <h3>Already have a license key?</h3>
+        <p>Download the app, open <strong>License</strong> in the dashboard and paste your key. Lost it? <a href={site.portalUrl} rel="noopener">Find your key</a>.</p>
+      </div>
+      <a class="owned-btn" href={site.downloadUrl} data-da-goal="download_existing_key" data-fast-goal="download_existing_key">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        Download for Mac
+      </a>
+    </div>
+
     {
       pricing.launch && (
         <p class="packs-hint" data-packs-hint hidden={showPacks}>
@@ -300,6 +312,72 @@ const jars = ['gold', 'pink', 'mint', 'coral', 'lilac', 'gold', 'mint', 'pink'];
     color: #8a2d12;
     background: rgb(255 120 84 / 0.14);
     box-shadow: 0 0 0 1px rgb(255 120 84 / 0.35) inset;
+  }
+
+  /* Already have a key? */
+  .owned {
+    box-sizing: border-box;
+    margin: 28px auto 0;
+    max-width: 620px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+    padding: 18px 20px 18px 22px;
+    border-radius: 20px;
+    background: var(--card);
+    box-shadow: 0 0 0 1px var(--stroke) inset;
+    scroll-margin-top: 100px;
+  }
+
+  .owned h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .owned p {
+    margin: 4px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-2);
+  }
+
+  .owned p a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .owned-btn {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 650;
+    color: var(--text);
+    box-shadow: 0 0 0 1.5px currentColor inset;
+    transition: transform 0.35s var(--spring);
+  }
+
+  .owned-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .owned-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  @media (max-width: 560px) {
+    .owned {
+      flex-direction: column;
+      align-items: stretch;
+      text-align: center;
+    }
   }
 
   .buy [hidden],

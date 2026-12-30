@@ -62,6 +62,15 @@ export const faqs = [
     a: 'You pay once and your license key appears on the page right after you pay, with the Mac app download. You can always find the key again in your customer portal. Open LidShutter, go to License in the dashboard, paste the key, and press Activate. No subscription, and updates are free.',
   },
   {
+    q: 'I already have a license key. Where do I download LidShutter?',
+    a: `Download the Mac app from lidshutter.com, drag it to your Applications folder and open it. Then go to License in the dashboard, paste your key and press Activate. You don’t need to buy it again. If your key is still active on an old Mac, choose Deactivate this Mac there first. If you lost your key, sign in to the customer portal with the email you used to buy.`,
+    moreLabel: 'Links:',
+    more: [
+      { label: 'Download LidShutter for Mac', href: site.downloadUrl },
+      { label: 'Find your key in the customer portal', href: site.portalUrl },
+    ],
+  },
+  {
     q: 'Can I get a refund?',
     a: 'Yes. You have 7 days from the day you buy to ask for a full refund: email support@lidshutter.com. A refunded key stops working.',
   },
