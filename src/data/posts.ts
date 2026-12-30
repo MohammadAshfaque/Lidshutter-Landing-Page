@@ -66,9 +66,9 @@ export const posts = {
     path: '/blog/mac-lid-sound-apps-compared',
     headline: 'Mac apps that play a sound when you open or close the lid, compared',
     summary:
-      'Compare 13 Mac lid sound apps in 2026: LidShutter, Lidtone, Lidio, SoundsMac, RustyMac and more. Price, open/close sounds, Intel and sensor support.',
+      'Which Mac app plays a sound when you open the lid? 13 apps compared: LidShutter, Lidtone, Lidio and more. Price, macOS, lid sensor needs and where to get each.',
     published: '2026-12-03',
-    modified: '2026-12-26',
+    modified: '2026-12-30',
   },
   musicLidClosed: {
     path: '/blog/keep-music-playing-macbook-lid-closed',
@@ -92,7 +92,7 @@ export const posts = {
     summary:
       'Stop a MacBook repeating the charging sound, or mute the plug-in chime with 1 working Terminal command. Plus checks for a loose USB-C or MagSafe charger.',
     published: '2026-12-17',
-    modified: '2026-12-27',
+    modified: '2026-12-30',
   },
   keyboardApps: {
     path: '/blog/mac-keyboard-sound-apps',
@@ -122,9 +122,9 @@ export const posts = {
     path: '/blog/turn-off-screenshot-sound-mac',
     headline: 'How to turn off the screenshot sound on Mac',
     summary:
-      'Silence the Mac screenshot sound: in System Settings > Sound, turn off “Play user interface sound effects”, or mute it just once.',
+      'Mute the Mac screenshot sound: turn off “Play user interface sound effects” in System Settings > Sound. It also mutes other UI sounds. One-shot option too.',
     published: '2026-12-19',
-    modified: '2026-12-26',
+    modified: '2026-12-30',
   },
   lidCloseSettings: {
     path: '/blog/macbook-lid-close-settings',
@@ -132,7 +132,7 @@ export const posts = {
     summary:
       'Closing a MacBook lid puts it to sleep. See how to lock it, keep it awake for music or downloads, stop it turning on, or add a close sound.',
     published: '2026-12-19',
-    modified: '2026-12-29',
+    modified: '2026-12-30',
   },
   notSleeping: {
     path: '/blog/macbook-not-sleeping-when-lid-closed',
@@ -140,7 +140,7 @@ export const posts = {
     summary:
       'MacBook staying hot or awake with the lid shut? Run one pmset command to see what is blocking sleep, then stop it with 7 fixes.',
     published: '2026-12-20',
-    modified: '2026-12-26',
+    modified: '2026-12-30',
   },
   volumeSound: {
     path: '/blog/mac-volume-change-sound',
@@ -164,7 +164,7 @@ export const posts = {
     summary:
       'MacBook Air or Pro clicking, creaking or popping when you open the lid? Check 5 likely causes, what is safe to try yourself, and when to book a repair.',
     published: '2026-12-22',
-    modified: '2026-12-29',
+    modified: '2026-12-30',
   },
   wifiLidClosed: {
     path: '/blog/macbook-wifi-disconnects-lid-closed',
@@ -188,7 +188,7 @@ export const posts = {
     summary:
       'MacBook trackpad clicking too loudly, or on its own? Turn on Quiet Click, switch to silent Tap to click, and spot a repair issue.',
     published: '2026-12-23',
-    modified: '2026-12-27',
+    modified: '2026-12-30',
   },
   batteryDrain: {
     path: '/blog/macbook-battery-draining-lid-closed',
@@ -236,7 +236,7 @@ export const posts = {
     summary:
       'Volume slider or keys greyed out on your MacBook? See why HDMI monitors lock it, then get control back with 7 fixes, from Output to Core Audio.',
     published: '2026-12-26',
-    modified: '2026-12-27',
+    modified: '2026-12-30',
   },
   speakersMuffled: {
     path: '/blog/macbook-speakers-sound-muffled',
@@ -244,7 +244,7 @@ export const posts = {
     summary:
       'MacBook sound muffled, quiet or tinny? Check for a Bluetooth mic, center Balance, set 48,000 Hz in Audio MIDI Setup and restart Core Audio.',
     published: '2026-12-26',
-    modified: '2026-12-29',
+    modified: '2026-12-30',
   },
   headphoneJack: {
     path: '/blog/macbook-headphone-jack-not-working',
@@ -252,7 +252,7 @@ export const posts = {
     summary:
       'Headphones not detected or no sound from your MacBook’s 3.5 mm jack? Check Output, clean the port, restart Core Audio and try 8 fixes.',
     published: '2026-12-27',
-    modified: '2026-12-29',
+    modified: '2026-12-30',
   },
   oneSpeaker: {
     path: '/blog/macbook-one-speaker-not-working',
@@ -260,7 +260,7 @@ export const posts = {
     summary:
       'Only one MacBook speaker playing? Center the Balance slider, run a left and right test and restart Core Audio before booking a repair.',
     published: '2026-12-27',
-    modified: '2026-12-27',
+    modified: '2026-12-30',
   },
   notificationSound: {
     path: '/blog/mac-notification-sound-not-working',
@@ -285,6 +285,22 @@ export const posts = {
       'Bluetooth headphones or AirPods lagging behind video on your MacBook? Run one quick test to find the cause, then try 7 fixes.',
     published: '2026-12-29',
     modified: '2026-12-29',
+  },
+  speakersQuiet: {
+    path: '/blog/macbook-speakers-too-quiet',
+    headline: 'MacBook speakers too quiet? 8 ways to make your Mac louder',
+    summary:
+      'MacBook quiet even at full volume? Check Output, Balance and app volume, turn off Sound Check, and restart Core Audio. 8 fixes for MacBook Air and Pro.',
+    published: '2026-12-30',
+    modified: '2026-12-30',
+  },
+  hotCorners: {
+    path: '/blog/mac-hot-corners-not-working',
+    headline: 'Mac Hot Corners not working? 7 fixes',
+    summary:
+      'Hot Corners stopped working on your Mac? Check the corner action and modifier key, restart the Dock, fix multi-display corners and test a new user. 7 fixes.',
+    published: '2026-12-30',
+    modified: '2026-12-30',
   },
 } satisfies Record<string, Post>;
 

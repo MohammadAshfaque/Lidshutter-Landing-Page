@@ -3,6 +3,12 @@
 import { formatUsd, regularUsd, site } from './site';
 import { totalSoundCount } from './sounds';
 
+// Also shown on /about.
+export const safety = {
+  q: 'Is LidShutter safe to install?',
+  a: `Yes. LidShutter is downloaded directly from lidshutter.com and is notarized by Apple. The app has no account, no analytics and no tracking, and it works offline after a one-time activation. When your Mac is online, it only re-checks your key and looks for updates. If it is not for you, you can get a full refund within 7 days. Support: ${site.supportEmail}.`,
+};
+
 export const faqs = [
   {
     q: 'What is LidShutter?',
@@ -46,6 +52,7 @@ export const faqs = [
     q: 'Does it work offline?',
     a: 'Yes. It needs the internet once, to activate your key. After that it works offline. If your Mac is online, it quietly re-checks the key about once a week and looks for a new version about once a day. Nothing about how you use it ever leaves your Mac.',
   },
+  safety,
   {
     q: 'Does it collect any data?',
     a: 'Nothing about you or how you use it. The app has no account and no analytics (our website does use Google Analytics, DataFast and Vercel Web Analytics to count visits). Your opening stats stay on your Mac. When you activate, your license key and your Mac’s model go to our payment provider. When it looks for updates, it asks lidshutter.com for the newest version number. That’s all.',

@@ -1,0 +1,173 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { formatUsd, regularUsd, site } from '../../data/site';
+import { displayDate, posts } from '../../data/posts';
+
+const post = posts.hotCorners;
+const { path, headline, summary } = post;
+
+// Checked on December 30, 2026. Where the settings are, the modifier keys and Quick Note as the default bottom-right corner: Apple's guide
+// (mac-help/mchlp3000, macOS 27). Restarting the Dock, switching a corner off and on, and safe mode are owner-reported fixes (Apple
+// Community threads and macreports.com). Apple has no page on displays and hot corners, so that part is worded as what to try.
+const restartDock = 'killall Dock';
+
+const faqs = [
+  {
+    q: 'Why did my Hot Corners stop working?',
+    a: 'Usually the corner has no action set, or it has a modifier key such as Command or Option, so it only works while you hold that key. If the settings look right, the Dock process may be stuck. Restart it with killall Dock in Terminal.',
+  },
+  {
+    q: 'How do I reset Hot Corners on a Mac?',
+    a: 'Open System Settings > Desktop & Dock > Hot Corners, set every corner to the dash, and click Done. Restart the Mac, then go back and choose your actions again.',
+  },
+  {
+    q: 'Why does the bottom-right corner open Quick Note?',
+    a: 'That is the macOS default. To stop it, open System Settings > Desktop & Dock > Hot Corners and set the bottom-right corner to the dash or another action.',
+  },
+  {
+    q: 'Do Hot Corners work on an external monitor?',
+    a: 'Yes, but a corner that touches another display is hard to hit, because the pointer slides across to the other screen. Use a corner on the outside edge of your display arrangement.',
+  },
+];
+---
+
+<Base
+  title="Mac Hot Corners Not Working? 7 Fixes That Work (2026)"
+  description={summary}
+  home={false}
+  schema={[
+    organization,
+    article(post),
+    faqSchema(faqs),
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: headline, path },
+    ]),
+  ]}
+>
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
+    <p>
+      <strong>Short answer: open System Settings &gt; Desktop &amp; Dock and click Hot Corners.</strong> Check that each corner has an
+      action, and that no modifier key (Command, Option, Control or Shift) is shown next to it unless you mean to hold that key. Then
+      restart the Dock in Terminal with <code>killall Dock</code>. With more than one display, use an outer corner, not one that touches
+      another screen.
+    </p>
+
+    <h2>Where Hot Corners are in macOS</h2>
+    <ol>
+      <li>Open System Settings and click Desktop &amp; Dock in the sidebar.</li>
+      <li>Scroll down and click <strong>Hot Corners</strong>.</li>
+      <li>Pick an action for each corner, such as Lock Screen or Notification Center, then click Done.</li>
+    </ol>
+    <p>
+      The steps come from <a href="https://support.apple.com/guide/mac-help/mchlp3000/mac" rel="noopener">Apple’s Hot Corners guide</a>.
+    </p>
+
+    <h2>1. Check the action and modifier key for each corner</h2>
+    <p>
+      A dash means the corner does nothing. A symbol such as ⌘ or ⌥ before the action means it only works while you hold that key. To
+      remove it, open the menu again without holding any key and pick the action again. Push the pointer right into the corner when you
+      test.
+    </p>
+
+    <h2>2. Restart the Dock</h2>
+    <p>Mac owners often report that this brings Hot Corners back. Open Terminal and run:</p>
+    <pre><code>{restartDock}</code></pre>
+    <p>The Dock disappears for a moment and comes back by itself. Minimized windows may reopen.</p>
+
+    <h2>3. Multiple displays: use the outer corners</h2>
+    <p>
+      Where two screens meet, the pointer slides onto the next display instead of stopping in the corner. Try a corner on the outside
+      edge, or change how the screens line up in System Settings &gt; Displays &gt; Arrange. To test, unplug the extra display.
+    </p>
+
+    <h2>4. Turn Hot Corners off and on again</h2>
+    <p>
+      Set all four corners to the dash and click Done. Restart the Mac, then choose your actions again.
+    </p>
+
+    <h2>5. Check work profiles and window apps</h2>
+    <ul>
+      <li>
+        <strong>Work or school Mac:</strong> look in System Settings &gt; General &gt; Device Management. If a profile is installed, your IT
+        team may control some settings, so ask them.
+      </li>
+      <li>
+        <strong>Window or mouse apps:</strong> tools that snap windows, change the pointer or add their own corner actions can get in the
+        way. Quit them one at a time and test.
+      </li>
+      <li><strong>Full-screen games and remote desktops:</strong> these can hold on to the pointer. Test on the desktop.</li>
+    </ul>
+
+    <h2>6. Test in a new user account and in safe mode</h2>
+    <p>
+      Add a user in System Settings &gt; Users &amp; Groups and try a corner there. If it works, a setting or login item in your own
+      account is the cause. For safe mode on Apple silicon: shut down, hold the power button until startup options appear, select your
+      disk, then hold Shift and click Continue in Safe Mode.
+    </p>
+
+    <h2>7. Update macOS</h2>
+    <p>Install any update in System Settings &gt; General &gt; Software Update, then restart and test again.</p>
+
+    <h2>Why the bottom-right corner opens Quick Note</h2>
+    <p>
+      Apple sets that corner to <a href="https://support.apple.com/guide/notes/apdf028f7034/mac" rel="noopener">Quick Note by default</a>.
+      If a small note keeps appearing, set the corner to the dash in Hot Corners.
+    </p>
+
+    <h2>Corners set? Two more Mac habits to fix</h2>
+    <p>
+      Hot Corners can lock the screen while the lid is open. For what happens when you shut it, see
+      {' '}<a href="/blog/macbook-lid-close-settings">lid close settings</a>. If the Mac stays awake afterwards, see
+      {' '}<a href="/blog/macbook-not-sleeping-when-lid-closed">MacBook not sleeping when the lid is closed</a>.
+    </p>
+
+    <h2>Like small touches that make your Mac feel alive?</h2>
+    <p>
+      <a href="/">LidShutter</a> is a {formatUsd(regularUsd)} one-time menu bar app that plays a sound when you open or close your MacBook
+      lid. It doesn’t change Hot Corners.
+    </p>
+
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p>
+      Spotted a mistake? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will correct it.
+    </p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/blog/macbook-lid-close-settings">MacBook lid close settings</a></li>
+      <li><a href="/blog/macbook-not-sleeping-when-lid-closed">MacBook not sleeping when the lid is closed</a></li>
+      <li><a href="/blog/turn-off-screenshot-sound-mac">Turn off the screenshot sound on Mac</a></li>
+      <li><a href="/blog/macbook-trackpad-click-sound">MacBook trackpad click sound</a></li>
+    </ul>
+  </Prose>
+</Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  :global(.body pre) {
+    overflow-x: auto;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.06);
+    font-size: 14px;
+    white-space: pre-wrap;
+  }
+</style>

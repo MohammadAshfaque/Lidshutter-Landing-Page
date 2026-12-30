@@ -21,10 +21,20 @@ const { eyebrow, title, updated } = Astro.props;
       </p>
     )
   }
-  <div class="body">
+  <div class="body" data-post={eyebrow === 'Blog' ? Astro.url.pathname.split('/').filter(Boolean).pop() : undefined}>
     <slot />
   </div>
 </article>
+
+<script>
+  // Counts clicks from a blog post to the homepage or pricing, by post, so we can see which guides send buyers.
+  const body = document.querySelector<HTMLElement>('.body[data-post]');
+  body?.querySelectorAll<HTMLAnchorElement>('a[href="/"], a[href^="/#"]').forEach((a) => {
+    a.dataset.daGoal = 'blog_to_site_click';
+    a.dataset.fastGoal = 'blog_to_site_click';
+    a.setAttribute('data-fast-goal-post', body.dataset.post!);
+  });
+</script>
 
 <style>
   .prose {

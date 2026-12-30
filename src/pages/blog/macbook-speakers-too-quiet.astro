@@ -1,0 +1,194 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { formatUsd, regularUsd, site } from '../../data/site';
+import { displayDate, posts } from '../../data/posts';
+
+const post = posts.speakersQuiet;
+const { path, headline, summary } = post;
+
+// Checked on December 30, 2026. Output, Balance and "app volume can only be equal to or less than the Mac's": Apple's guide
+// (mac-help/mchlp2256). Sound Check: Music > Settings > Playback (guide/music/musdf855a1b). "Normalize volume" under Audio Quality:
+// Spotify's "Volume normalization" page. Option-Shift-volume keys: Apple 102650. Cleaning: Apple 103258. Re-check before changing.
+const restartAudio = 'sudo killall coreaudiod';
+
+const faqs = [
+  {
+    q: 'Why is my MacBook so quiet at full volume?',
+    a: 'Often the sound is going to another output, the Balance slider is off center, or the app’s own volume is low. Check System Settings > Sound > Output first, then the volume inside the app.',
+  },
+  {
+    q: 'How do I make my MacBook speakers louder than 100%?',
+    a: 'macOS has no built-in boost above 100%. Raise the app’s own volume, turn off Sound Check or volume normalization, and check the levels in Audio MIDI Setup. Third-party volume apps can add a boost, but too much of it can distort the sound.',
+  },
+  {
+    q: 'Why is only one side of my MacBook quiet?',
+    a: 'Check that Balance in System Settings > Sound > Output is in the middle. If it is and one side is still weak, test left and right separately, because that speaker may need a repair.',
+  },
+  {
+    q: 'Can dust make MacBook speakers quiet?',
+    a: 'It can dull the sound if the openings are blocked. Shut the Mac down and brush them gently with a soft, dry brush. Don’t use liquids or compressed air.',
+  },
+];
+---
+
+<Base
+  title="MacBook Speakers Too Quiet? 8 Fixes to Make It Louder"
+  description={summary}
+  home={false}
+  schema={[
+    organization,
+    article(post),
+    faqSchema(faqs),
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: headline, path },
+    ]),
+  ]}
+>
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
+    <p>
+      <strong>Short answer: if your MacBook is quiet with the volume all the way up, check the settings before you blame the
+      speakers.</strong> Open System Settings &gt; Sound &gt; Output, select your MacBook speakers and drag Balance to the middle. Then
+      turn up the volume inside the app you are using. If only music is quiet, turn off Sound Check in Music or Normalize volume in
+      Spotify. If every sound is weak and crackles when loud, the speakers may need service.
+    </p>
+
+    <h2>Quick check: one app or every sound?</h2>
+    <p>Turn the Mac’s volume up, then play a video in your browser and a song in a music app.</p>
+    <ul>
+      <li><strong>Only one app is quiet:</strong> the setting is in that app. Go to fixes 2 and 3.</li>
+      <li><strong>Everything is quiet:</strong> start with fix 1, then fixes 4 to 8.</li>
+      <li>
+        <strong>The volume won’t move at all:</strong> see what to do when the
+        {' '}<a href="/blog/macbook-volume-greyed-out">volume control is greyed out</a>.
+      </li>
+    </ul>
+
+    <h2>1. Pick the right output and center Balance</h2>
+    <ol>
+      <li>Open System Settings &gt; Sound and click Output.</li>
+      <li>Select your MacBook speakers.</li>
+      <li>Drag <strong>Output volume</strong> all the way up.</li>
+      <li>Drag <strong>Balance</strong> to the middle.</li>
+    </ol>
+    <p>
+      If one side stays weak after that, see <a href="/blog/macbook-one-speaker-not-working">MacBook one speaker not working</a>.
+    </p>
+
+    <h2>2. Turn up the app’s own volume</h2>
+    <p>
+      Apple says an app’s volume can <a href="https://support.apple.com/guide/mac-help/mchlp2256/mac" rel="noopener">only be equal to
+      or lower than</a> the Mac’s. So a slider at half inside the app keeps it quiet, even with the Mac at full volume. Look for:
+    </p>
+    <ul>
+      <li>the volume slider in Spotify, Music or your video player</li>
+      <li>the slider on the video itself in a browser tab</li>
+      <li>the speaker volume in the audio settings of Zoom, Teams or another call app</li>
+    </ul>
+
+    <h2>3. Turn off Sound Check and Normalize volume</h2>
+    <p>These settings make songs equally loud, which can turn some of them down.</p>
+    <ul>
+      <li><strong>Music:</strong> choose Music &gt; Settings &gt; Playback and turn off Sound Check.</li>
+      <li>
+        <strong>Spotify:</strong> click your profile picture, then Settings. Under Audio Quality, turn off
+        {' '}<a href="https://support.spotify.com/us/article/volume-normalization/" rel="noopener">Normalize volume</a>, or leave it on
+        and set Volume level to Loud.
+      </li>
+    </ul>
+
+    <h2>4. Check the levels in Audio MIDI Setup</h2>
+    <p>
+      Open Audio MIDI Setup (Applications &gt; Utilities) and select your MacBook speakers. If you see volume sliders there, drag them up,
+      and make sure nothing is muted.
+    </p>
+
+    <h2>5. Disconnect monitors, docks and Bluetooth</h2>
+    <p>
+      The quiet sound may be coming from a display or a Bluetooth speaker, which can have its own volume. Unplug or turn them off, then
+      test the MacBook alone. Silent on the display? See <a href="/blog/macbook-no-sound-when-connected-to-monitor">no sound on a TV or
+      monitor</a>.
+    </p>
+
+    <h2>6. Restart Core Audio</h2>
+    <p>This restarts the part of macOS that plays sound. It asks for your password and cuts sound for a moment:</p>
+    <pre><code>{restartAudio}</code></pre>
+
+    <h2>7. Clean the speaker openings gently</h2>
+    <p>
+      Take off any case and put the MacBook on a hard surface. Then shut it down, unplug it, and brush the openings with a soft, dry
+      brush. Follow Apple’s <a href="https://support.apple.com/en-us/103258" rel="noopener">cleaning advice</a>: no moisture in openings
+      and no aerosol sprays.
+    </p>
+
+    <h2>8. Test in safe mode, then decide on a repair</h2>
+    <p>
+      On Apple silicon: shut down, hold the power button until startup options appear, select your disk, then hold Shift and click
+      Continue in Safe Mode. If it is louder there, an app you installed is the likely cause. If it is still quiet, run
+      {' '}<a href="https://support.apple.com/en-us/102550" rel="noopener">Apple Diagnostics</a> and contact Apple or a repair shop,
+      especially if it began after a drop or a spill.
+    </p>
+
+    <h2>Tip: change the volume in smaller steps</h2>
+    <p>
+      Hold <strong>Option and Shift</strong> while you press a volume key.
+      {' '}<a href="https://support.apple.com/en-us/102650" rel="noopener">Each press</a> then moves the volume by less than usual.
+    </p>
+
+    <h2>Is it muffled rather than quiet?</h2>
+    <p>
+      If the sound is loud enough but dull, see <a href="/blog/macbook-speakers-sound-muffled">MacBook sound muffled</a>. If you hear
+      {' '}<a href="/blog/macbook-speaker-popping-sound">popping or crackling</a>, that has its own fixes.
+    </p>
+
+    <h2>Want a sound you choose?</h2>
+    <p>
+      <a href="/">LidShutter</a> is a {formatUsd(regularUsd)} one-time Mac menu bar app that plays a sound when you open or close your
+      MacBook lid, and it can play its own lid sounds at up to 200% volume. It does not make other apps louder, so use the fixes above
+      for music and calls.
+    </p>
+
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p>
+      Spotted a mistake? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will correct it.
+    </p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/blog/macbook-speakers-sound-muffled">MacBook speakers sound muffled</a></li>
+      <li><a href="/blog/macbook-volume-greyed-out">MacBook volume greyed out</a></li>
+      <li><a href="/blog/macbook-one-speaker-not-working">Only one MacBook speaker working</a></li>
+      <li><a href="/blog/macbook-speaker-popping-sound">MacBook speaker popping or crackling</a></li>
+      <li><a href="/blog/macbook-no-sound-when-connected-to-monitor">MacBook has no sound on a TV or monitor</a></li>
+    </ul>
+  </Prose>
+</Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  :global(.body pre) {
+    overflow-x: auto;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.06);
+    font-size: 14px;
+    white-space: pre-wrap;
+  }
+</style>

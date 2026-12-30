@@ -13,8 +13,8 @@ const { path, headline, summary } = post;
 
 const faqs = [
   {
-    q: 'Can I turn off only the screenshot sound on Mac without muting Trash?',
-    a: 'Not with a single switch. The screenshot sound is one of the interface sound effects, which share the “Play user interface sound effects” setting with sounds like emptying the Trash. To silence just one screenshot, press the Mute key before you take it.',
+    q: 'Can I turn off only the screenshot sound on a Mac?',
+    a: 'No. macOS has no separate setting for the screenshot sound. Turning off “Play user interface sound effects” mutes it along with other interface sounds, such as emptying the Trash, while alerts and music still play.',
   },
   {
     q: 'Where is the screenshot sound setting on Mac?',
@@ -28,7 +28,7 @@ const faqs = [
 ---
 
 <Base
-  title="Turn Off Mac Screenshot Sound in 10 Seconds (macOS)"
+  title="Turn Off or Mute the Screenshot Sound on Mac (2026)"
   description={summary}
   home={false}
   schema={[
@@ -44,11 +44,10 @@ const faqs = [
 >
   <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
     <p>
-      <strong>Short answer: open System Settings &gt; Sound and turn off “Play user interface sound effects”.</strong> That
-      silences the screenshot shutter sound right away, along with other short effects such as emptying the Trash. Music and
-      videos still play.
-      If you only want one silent screenshot without changing settings, press the Mute key first, then
-      Command-Shift-3 or Command-Shift-4.
+      <strong>Short answer: to turn off or disable the screenshot sound on a Mac, open System Settings &gt; Sound and turn off “Play
+      user interface sound effects”.</strong> macOS has no switch for the screenshot sound alone, so this also mutes other interface
+      sounds, such as emptying the Trash. Music and videos still play. To mute it just once, press the Mute key before you take the
+      screenshot with Command-Shift-3 or Command-Shift-4.
     </p>
 
     <h2>Method 1: Turn off interface sound effects (permanent)</h2>
@@ -71,6 +70,7 @@ const faqs = [
       videos and calls aren’t affected. To change the alert sound itself, see
       {' '}<a href="/blog/custom-alert-sounds-mac">custom alert sounds on Mac</a>. The trackpad isn’t covered
       either: here is how to <a href="/blog/macbook-trackpad-click-sound">quiet your MacBook trackpad click sound</a>.
+      Screen corners not doing what you set? See <a href="/blog/mac-hot-corners-not-working">Mac Hot Corners not working</a>.
     </p>
 
     <h2>Want a real shutter sound on your MacBook lid instead?</h2>

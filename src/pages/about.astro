@@ -1,12 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import Prose from '../components/Prose.astro';
+import { safety } from '../data/faq';
 import { totalSoundCount } from '../data/sounds';
 import { formatUsd, pricing, regularUsd, site } from '../data/site';
 import { breadcrumbs, faqSchema, organization, softwareApplication } from '../lib/seo';
 
 const path = '/about';
-const modified = '2026-12-29';
+const modified = '2026-12-30';
 const price = formatUsd(regularUsd);
 const twoMacs = pricing.packs[0];
 
@@ -56,7 +57,7 @@ const aboutPage = {
     organization,
     aboutPage,
     softwareApplication,
-    faqSchema([disambiguation]),
+    faqSchema([disambiguation, safety]),
     breadcrumbs([
       { name: 'LidShutter', path: '/' },
       { name: 'About', path },
@@ -78,6 +79,9 @@ const aboutPage = {
         </tbody>
       </table>
     </div>
+
+    <h2>{safety.q}</h2>
+    <p>{safety.a}</p>
 
     <h2>Who makes LidShutter?</h2>
     <p>

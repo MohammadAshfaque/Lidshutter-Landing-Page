@@ -7,8 +7,8 @@ import { latestPostDate, posts } from '../data/posts';
 // lastmod: the date the page's content last changed (YYYY-MM-DD). Update it when you edit a page that isn't a blog post;
 // blog posts take theirs from src/data/posts.ts.
 const pages = [
-  { path: '/', lastmod: '2026-12-15' },
-  { path: '/about', lastmod: '2026-12-29' },
+  { path: '/', lastmod: '2026-12-30' },
+  { path: '/about', lastmod: '2026-12-30' },
   { path: '/changelog', lastmod: '2026-10-08' },
   { path: '/blog', lastmod: latestPostDate },
   ...Object.values(posts).map((p) => ({ path: p.path, lastmod: p.modified })),

@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Prose from '../../components/Prose.astro';
 import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
 import { displayDate, posts } from '../../data/posts';
-import { formatUsd, regularUsd, site } from '../../data/site';
+import { formatUsd, pricing, regularUsd, site } from '../../data/site';
 import { totalSoundCount } from '../../data/sounds';
 
 const post = posts.compared;
@@ -12,6 +12,8 @@ const { path, headline, summary } = post;
 // Every competitor fact comes from that app's own website, read on the date below. Re-check them before changing this
 // page, and update `checked` when you do. "Not stated" means the app's site doesn't say.
 const checked = 'December 6, 2026';
+// The three apps in the quick table at the top were read again on this date.
+const quickChecked = 'December 30, 2026';
 
 const apps = [
   {
@@ -201,7 +203,7 @@ const faqs = [
 ---
 
 <Base
-  title="Best Mac Lid Sound Apps 2026: Lidtone, SoundsMac and More"
+  title="Best Mac App for a Lid Open Sound (2026): 13 Apps Compared"
   description={summary}
   home={false}
   schema={[
@@ -233,6 +235,27 @@ const faqs = [
       work on newer MacBooks, while LidShutter, SoundsMac, Noisy Laptop, Maclap, ShutIt and Shut. react to the lid opening and
       closing on any MacBook they support.
     </p>
+    <p>
+      <strong>Disclosure:</strong> we make LidShutter, so we list its limits too. The facts in this quick table were checked on
+      {' '}{quickChecked}, on each app’s own page or store listing.
+    </p>
+    <div class="table-wrap quick">
+      <table>
+        <thead>
+          <tr><th>App</th><th>Price</th><th>Needs a lid angle sensor?</th><th>Where to get it</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>LidShutter</td><td>{formatUsd(regularUsd)} once ({pricing.packs[0].macs} Macs {formatUsd(pricing.packs[0].usd)})</td><td>No, any MacBook with macOS 13 or later</td><td><a href="/">lidshutter.com</a> (direct download, notarized)</td></tr>
+          <tr><td>Lidtone</td><td>Free (pay what you want)</td><td>Yes, and macOS 14 or later</td><td><a href="https://eren.click/en/lidtone" rel="noopener">Developer’s website</a></td></tr>
+          <tr><td>Lidio</td><td>$1.99 once (€1.99 in Germany)</td><td>Not stated; macOS 13 or later</td><td><a href="https://apps.apple.com/us/app/lidio/id6760827494?mt=12" rel="noopener">Mac App Store</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Choose LidShutter if your MacBook has no lid angle sensor, such as the M1 MacBook Air and most Intel models, or if you want one open
+      sound and one close sound on any MacBook. Choose Lidtone if you want a free sound that follows the lid and your Mac has the sensor.
+      Choose Lidio if you want the Mac App Store, plus battery and USB sounds.
+    </p>
     <div class="quick-picks">
       <h2>Best Mac app for a lid open sound, by need (December 2026)</h2>
       <ul>
@@ -250,8 +273,8 @@ const faqs = [
     </div>
     <p class="buy"><a class="btn btn-primary" href="/#pricing">Get LidShutter: {formatUsd(regularUsd)} once, any MacBook</a></p>
     <p>
-      We make LidShutter, so we have kept its row honest, including what it does not do. Every other fact below comes from
-      each app’s own website, checked on {checked} (RustyMac on December 9, SlapMyMac on December 10, FartScrollLid on December 14 and Lidio, from its Mac App Store listing, on December 22, and Latch and LidShift, from theirs, on December 23, with Crack checked again on December 26, 2026). Prices and features change, so check the app’s site before you buy.
+      Every fact about the other apps below comes from
+      each app’s own website, checked on {checked} (RustyMac on December 9, SlapMyMac on December 10, FartScrollLid on December 14 and Lidio, from its Mac App Store listing, on December 22, and Latch and LidShift, from theirs, on December 23, with Crack checked again on December 26, and Lidtone and Lidio on December 30, 2026). Prices and features change, so check the app’s site before you buy.
     </p>
 
     <div class="table-wrap">
@@ -428,6 +451,10 @@ const faqs = [
   /* Eight columns: keep them readable and let the box scroll sideways on narrow screens. */
   :global(.body .table-wrap table) {
     min-width: 820px;
+  }
+
+  :global(.body .table-wrap.quick table) {
+    min-width: 520px;
   }
 
   .quick-picks {

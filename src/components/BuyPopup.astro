@@ -20,11 +20,12 @@ import { currentTier, site } from '../data/site';
     class="btn btn-primary cta"
     href={`/api/checkout?macs=1&expect=${currentTier.usd.toFixed(2)}`}
     rel="nofollow"
-    data-ml-goal="blog_popup_buy_click"
+    data-da-goal="blog_popup_buy_click"
+    data-fast-goal="blog_popup_buy_click"
   >
     Buy now · only {site.price}
   </a>
-  <p class="fine">For 1 Mac · pay once · <a href="/refund">7-day refund</a> · <a href="/#roll" data-ml-goal="blog_popup_sounds_click">Hear it first</a></p>
+  <p class="fine">For 1 Mac · pay once · <a href="/refund">7-day refund</a> · <a href="/#roll" data-da-goal="blog_popup_sounds_click" data-fast-goal="blog_popup_sounds_click">Hear it first</a></p>
 </aside>
 
 <style>

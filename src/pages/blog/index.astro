@@ -48,7 +48,9 @@ const groups = [
       { ...posts.highPitched, blurb: 'Whine, hiss or buzz? Tell coil whine, fan, charger and speaker noise apart, and quiet it.' },
       { ...posts.notificationSound, blurb: 'Alerts gone silent? Eight fixes, from Focus and Alert volume to Slack, Teams, Outlook and Mail.' },
       { ...posts.volumeGreyed, blurb: 'Volume slider or keys not working? Why a monitor locks them, and seven ways to get control back.' },
+      { ...posts.speakersQuiet, blurb: 'Quiet even at full volume? Eight fixes, from Balance and app volume to Sound Check and Core Audio.' },
       { ...posts.speakersMuffled, blurb: 'Dull or tinny sound? A quick test and seven fixes, from Bluetooth microphones to blocked speakers.' },
+      { ...posts.hotCorners, blurb: 'Corners do nothing? Check the action and modifier key, restart the Dock, and five more fixes.' },
       { ...posts.trackpadClick, blurb: 'Quiet Click, a lighter press or silent taps: how to hush the trackpad, and what a loud click can mean.' },
       { ...posts.chargingSound, blurb: 'Charging chime keeps repeating, or you just want it off? What to check, the setting that still turns it off, and how to undo it.' },
       { ...posts.notWorking, blurb: 'Lid sound app silent? Usually the MacBook has no lid angle sensor. How to check, and the other fixes.' },
@@ -61,6 +63,29 @@ const groups = [
     ],
   },
 ];
+
+// "Mac sound problem? Find your fix": one row per symptom. The same list goes into the search-engine data below.
+const fixes = [
+  { hear: 'Charging sound keeps repeating', name: 'MacBook keeps making the charging sound', post: posts.chargingSound },
+  { hear: 'No sound on a TV or monitor', name: 'MacBook no sound on a TV or monitor', post: posts.monitorNoSound },
+  { hear: 'Headphones not detected', name: 'MacBook headphone jack not working', post: posts.headphoneJack },
+  { hear: 'Only one speaker works', name: 'MacBook one speaker not working', post: posts.oneSpeaker },
+  { hear: 'Sound is too quiet', name: 'MacBook speakers too quiet', post: posts.speakersQuiet },
+  { hear: 'Sound is muffled', name: 'MacBook speakers sound muffled', post: posts.speakersMuffled },
+  { hear: 'Speakers pop, crackle or buzz', name: 'MacBook speaker popping or crackling', post: posts.speakerPopping },
+  { hear: 'High-pitched whine', name: 'MacBook high-pitched noise', post: posts.highPitched },
+  { hear: 'Volume control greyed out', name: 'MacBook volume greyed out', post: posts.volumeGreyed },
+  { hear: 'No notification sound', name: 'Mac notification sound not working', post: posts.notificationSound },
+  { hear: 'Bluetooth audio lags behind video', name: 'MacBook Bluetooth audio delay', post: posts.bluetoothDelay },
+  { hear: 'Hinge clicks when the lid moves', name: 'MacBook hinge clicking', post: posts.hingeClick },
+  { hear: 'Trackpad clicks loudly', name: 'MacBook trackpad click sound', post: posts.trackpadClick },
+];
+const fixList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Mac sound problems and fixes',
+  itemListElement: fixes.map((f, i) => ({ '@type': 'ListItem', position: i + 1, name: f.name, url: new URL(f.post.path, site.url).href })),
+};
 
 const description =
   'Guides to playing a sound when your MacBook lid opens or closes: what macOS does, apps compared, which Macs have a lid angle sensor, and fixes when it goes silent.';
@@ -85,7 +110,7 @@ const collection = {
   title="Mac Lid and Sound Guides: Sensor, Sleep, Fixes"
   description={description}
   home={false}
-  schema={[organization, collection, breadcrumbs([{ name: 'LidShutter', path: '/' }, { name: 'Blog', path: '/blog' }])]}
+  schema={[organization, collection, fixList, breadcrumbs([{ name: 'LidShutter', path: '/' }, { name: 'Blog', path: '/blog' }])]}
 >
   <Prose eyebrow="Notes from the shop" title="MacBook lid sound guides">
     <p>
@@ -95,7 +120,7 @@ const collection = {
       a close sound on any MacBook with {site.requirements}, {site.processors}, for {formatUsd(regularUsd)} once.
     </p>
     {
-      groups.map((g) => (
+      groups.map((g, gi) => (
         <>
           <h2>{g.title}</h2>
           <div class="posts">
@@ -107,6 +132,23 @@ const collection = {
               </a>
             ))}
           </div>
+          {gi === 0 && (
+            <>
+              <h2>Mac sound problem? Find your fix</h2>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>What you hear (or don’t)</th><th>Guide</th></tr>
+                  </thead>
+                  <tbody>
+                    {fixes.map((f) => (
+                      <tr><td>{f.hear}</td><td><a href={f.post.path}>{f.name}</a></td></tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          )}
         </>
       ))
     }
