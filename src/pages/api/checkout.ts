@@ -23,8 +23,6 @@ export const GET: APIRoute = async ({ url, request, clientAddress, cookies }) =>
   const expect = Number(url.searchParams.get('expect'));
   if (!Number.isInteger(macs) || macs < 1 || macs > 10) return back('invalid', origin);
 
-  const mlVisitorId = cookies?.get('ml_vid')?.value || url.searchParams.get('ml_visitor_id') || '';
-  const mlSessionId = cookies?.get('ml_sid')?.value || url.searchParams.get('ml_session_id') || '';
   // Data Analytics: its script adds these to the Buy link (and keeps them in cookies) so the sale is matched to the visit.
   const daId = (v: string | null | undefined) => (v && /^[a-z0-9]{8,40}$/i.test(v) ? v : '');
   const daVisitorId = daId(url.searchParams.get('da_visitor_id')) || daId(cookies?.get('da_visitor_id')?.value);
@@ -71,8 +69,6 @@ export const GET: APIRoute = async ({ url, request, clientAddress, cookies }) =>
           price_usd: plan.usd.toFixed(2),
           // Polar rejects empty metadata values, so the analytics IDs go in only when there are some
           // (no cookie yet, an ad blocker...), or the whole checkout fails.
-          ...(mlVisitorId ? { ml_visitor_id: mlVisitorId.slice(0, 500) } : {}),
-          ...(mlSessionId ? { ml_session_id: mlSessionId.slice(0, 500) } : {}),
           ...(daVisitorId ? { da_visitor_id: daVisitorId } : {}),
           ...(daSessionId ? { da_session_id: daSessionId } : {}),
         },
