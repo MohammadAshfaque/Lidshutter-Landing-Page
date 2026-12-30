@@ -10,7 +10,7 @@ const apps = [
   <span class="label">More from us</span>
   {
     apps.map((a) => (
-      <a href={a.href} target="_blank" rel="noopener" data-ml-goal={a.goal}>
+      <a href={a.href} target="_blank" rel="noopener" data-da-goal={a.goal} data-fast-goal={a.goal}>
         <img src={a.icon} width="20" height="20" alt="" loading="eager" decoding="async" />
         <span class="text"><b>{a.name}</b><span class="tagline"> · {a.tagline}</span></span>
         <span class="go"><span class="try">Try it </span><span class="arrow" aria-hidden="true">→</span></span>
