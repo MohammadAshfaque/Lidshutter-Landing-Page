@@ -1,8 +1,9 @@
 ---
 // Where Polar sends people after they pay (with ?checkout_id=… in the address). This page asks our server for
 // that purchase's license key (/api/license-key) and shows it with a copy button and the steps to switch
-// LidShutter on. If the key can't be fetched, it points to the customer portal, where the key always lives.
+// LidShutter on. Before the buyer sees the key, a pop-up asks where they first heard about LidShutter. If the key can't be fetched, it points to the customer portal, where the key always lives.
 import Base from '../layouts/Base.astro';
+import HeardFrom from '../components/HeardFrom.astro';
 import Prose from '../components/Prose.astro';
 import { site } from '../data/site';
 ---
@@ -45,11 +46,16 @@ import { site } from '../data/site';
       <li>Getting a new Mac? Open <strong>License → Deactivate this Mac</strong> first, then use the key on the new one.</li>
     </ul>
   </Prose>
+  <HeardFrom />
 </Base>
 
 <script>
+  import { askWhereHeard } from '../scripts/heardFrom';
+
   const params = new URLSearchParams(location.search);
   const checkout = params.get('checkout_id') ?? '';
+  // /thanks?test=1 shows the whole flow with a made-up key, and sends a real email marked TEST.
+  const test = !checkout && params.get('test') === '1';
 
   const card = document.querySelector<HTMLElement>('[data-key-card]')!;
   const list = document.querySelector<HTMLUListElement>('[data-keys]')!;
@@ -102,6 +108,7 @@ import { site } from '../data/site';
         if (data.status === 'ready' && data.keys?.length) {
           if (data.portalUrl) document.querySelectorAll<HTMLAnchorElement>('[data-portal]').forEach((a) => (a.href = data.portalUrl!));
           showKeys(data.keys);
+          askWhereHeard(checkout); // opens over the key until they answer
           return;
         }
         if (data.status !== 'pending') return giveUp(data.portalUrl);
@@ -113,7 +120,10 @@ import { site } from '../data/site';
     giveUp();
   }
 
-  if (checkout) {
+  if (test) {
+    showKeys(['SAMPLE-KEY-NOT-REAL']);
+    askWhereHeard('', true);
+  } else if (checkout) {
     load();
   } else {
     giveUp();

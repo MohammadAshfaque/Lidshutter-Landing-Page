@@ -1,0 +1,278 @@
+---
+// The question a buyer answers before they see their license key on the thanks page. Opened by scripts/heardFrom.ts;
+// the answer is emailed by pages/api/source.ts.
+import { sources } from '../data/sources';
+---
+
+<dialog class="heard-pop" data-heard-pop aria-labelledby="heard-q">
+  <form class="heard" data-heard novalidate>
+    <div class="ask">
+      <div class="head">
+        <span class="badge" aria-hidden="true">✓</span>
+        <p><strong>Payment successful</strong>Your license key is on the next screen.</p>
+      </div>
+      <p class="kicker">One quick question</p>
+      <h2 id="heard-q">Where did you first hear about LidShutter?</h2>
+      <div class="chips" role="radiogroup" aria-labelledby="heard-q">
+        {
+          sources.map((s) => (
+            <button type="button" role="radio" aria-checked="false" class="chip" data-source={s.label} data-ask={s.ask}>
+              {s.label}
+            </button>
+          ))
+        }
+      </div>
+      <div class="more">
+        <p class="more-label" data-heard-label hidden>Where was it? <em>Required</em></p>
+        <input type="text" maxlength="300" disabled data-heard-detail aria-label="More detail" placeholder="Anything to add? (optional)" />
+      </div>
+      <!-- Left empty by people; bots fill it in. -->
+      <label class="trap" aria-hidden="true">Website <input type="text" tabindex="-1" autocomplete="off" data-heard-trap /></label>
+      <p class="error" data-heard-error role="alert" hidden></p>
+      <button type="submit" class="send" data-heard-send disabled>Continue to my license key</button>
+      <p class="note">Pick one to continue. It really helps a small app.</p>
+    </div>
+    <div class="done" aria-live="polite">
+      <span class="badge big" aria-hidden="true">✓</span>
+      <p><strong>Thank you!</strong>Here is your license key.</p>
+    </div>
+  </form>
+</dialog>
+
+<style>
+  .heard-pop {
+    width: min(500px, calc(100% - 28px));
+    max-height: calc(100dvh - 28px);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--r-lg);
+    overflow: auto;
+    color: var(--text);
+    background: #fff;
+    box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.45), 0 0 0 1px var(--stroke);
+  }
+
+  .heard-pop[open] {
+    animation: pop 0.42s var(--ease-out) both;
+  }
+
+  .heard-pop::backdrop {
+    background: rgb(20 16 8 / 0.42);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  .heard {
+    padding: 26px 24px 22px;
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .badge {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-weight: 800;
+    color: var(--on-gold);
+    background: var(--light);
+  }
+
+  .badge.big {
+    width: 54px;
+    height: 54px;
+    font-size: 24px;
+  }
+
+  .head p,
+  .done p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--text-2);
+  }
+
+  .head strong,
+  .done strong {
+    display: block;
+    font-size: 15px;
+    color: var(--text);
+  }
+
+  .kicker {
+    margin: 0 0 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+  }
+
+  h2 {
+    margin: 0 0 16px;
+    font-family: var(--font-display);
+    font-size: clamp(22px, 5vw, 26px);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .chip {
+    min-height: 38px;
+    padding: 0 15px;
+    border: 0;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    background: var(--card);
+    box-shadow: 0 0 0 1px var(--stroke-strong) inset;
+    cursor: pointer;
+  }
+
+  .chip:hover {
+    background: var(--card-hover);
+  }
+
+  .chip[aria-checked='true'] {
+    font-weight: 700;
+    color: var(--on-gold);
+    background: var(--light);
+    box-shadow: 0 0 0 1px rgb(194 122 0 / 0.45) inset;
+  }
+
+  .chip:focus-visible,
+  .send:focus-visible,
+  .more input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .more {
+    display: none;
+    margin-top: 14px;
+  }
+
+  .heard.picked .more {
+    display: block;
+  }
+
+  .more-label {
+    display: flex;
+    justify-content: space-between;
+    margin: 0 2px 8px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .more-label[hidden],
+  .error[hidden] {
+    display: none;
+  }
+
+  .more-label em {
+    font-size: 12px;
+    font-style: normal;
+    color: var(--text-2);
+  }
+
+  /* 16px, so iPhones don't zoom in when it's tapped */
+  .more input {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 16px;
+    color: var(--text);
+    background: var(--card);
+    box-shadow: 0 0 0 1px var(--stroke-strong) inset;
+  }
+
+  .trap {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .error {
+    margin: 10px 0 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--rust);
+  }
+
+  .send {
+    width: 100%;
+    min-height: 50px;
+    margin-top: 18px;
+    border: 0;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--on-gold);
+    background: var(--light);
+    cursor: pointer;
+  }
+
+  .send:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  .note {
+    margin: 10px 0 0;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-2);
+  }
+
+  .done {
+    display: none;
+    justify-items: center;
+    gap: 14px;
+    padding: 24px 0;
+    text-align: center;
+  }
+
+  .done strong {
+    margin-bottom: 4px;
+    font-size: 22px;
+  }
+
+  .heard.sent .ask {
+    display: none;
+  }
+
+  .heard.sent .done {
+    display: grid;
+  }
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.97);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .heard-pop[open] {
+      animation: none;
+    }
+  }
+</style>
