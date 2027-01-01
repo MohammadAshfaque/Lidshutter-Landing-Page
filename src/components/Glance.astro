@@ -1,0 +1,75 @@
+---
+import { formatUsd, regularUsd, site } from '../data/site';
+import { totalSoundCount } from '../data/sounds';
+
+const facts = [
+  ['Price', `${formatUsd(regularUsd)} one-time purchase, no subscription`],
+  ['Works on', `Every MacBook with ${site.requirements}, Apple silicon or Intel`],
+  ['Lid angle sensor', 'Not needed'],
+  ['Sounds', `${totalSoundCount} built-in open and close sounds, made in code`],
+  ['Privacy', 'The app works offline after activation, with no account and no tracking'],
+];
+---
+
+<section class="section glance" aria-labelledby="glance-title">
+  <div class="container wide">
+    <h2 id="glance-title">LidShutter at a glance</h2>
+    <dl>
+      {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .glance {
+    padding-top: 0;
+  }
+
+  .wide {
+    max-width: calc(1120px + var(--gutter) * 2);
+  }
+
+  h2 {
+    margin: 0 0 18px;
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  dl {
+    margin: 0;
+    padding: 6px 20px;
+    border-radius: var(--r-card);
+    background: var(--card);
+    box-shadow: 0 0 0 1px var(--stroke) inset;
+  }
+
+  dl div {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 4px 20px;
+    padding: 14px 0;
+  }
+
+  dl div + div {
+    border-top: 1px solid var(--stroke);
+  }
+
+  dt {
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  dd {
+    margin: 0;
+    color: var(--text-2);
+  }
+
+  @media (max-width: 600px) {
+    dl div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

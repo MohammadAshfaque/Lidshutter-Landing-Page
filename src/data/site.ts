@@ -64,16 +64,18 @@ export const formatUsd = (usd: number) => `$${usd.toFixed(2)}`;
 
 export const currentTier = tierFor(pricing.sold);
 
+// The one-line description, used word for word everywhere: search results, About, llms.txt and the app's search-engine data.
+const oneLine =
+  `LidShutter is a ${formatUsd(currentTier.usd)} one-time Mac menu bar app that plays a sound when you open or close your MacBook lid, on any MacBook with macOS 13 Ventura or later, with or without a lid angle sensor.`;
+
 export const site = {
   name: 'LidShutter',
   url: 'https://lidshutter.com',
   tagline: 'Open your Mac like you open your shop.',
   // What search results show: the words people actually search for, kept short enough not to be cut off.
   homeTitle: 'LidShutter: Play a Sound When You Open or Close Your MacBook',
-  metaDescription:
-    `LidShutter is a Mac menu bar app that plays a sound when you open or close your MacBook lid. Any MacBook, Apple Silicon or Intel. 22 sounds, ${formatUsd(currentTier.usd)} once.`,
-  description:
-    `LidShutter is a ${formatUsd(currentTier.usd)} one-time Mac menu bar app that plays a sound when you open or close your MacBook lid, on any MacBook (Apple Silicon or Intel, with or without a lid angle sensor). Its default open sound is a rolling shop shutter and its default close sound a cheerful pop. 22 original sounds, works offline.`,
+  metaDescription: oneLine,
+  description: oneLine,
   price: formatUsd(currentTier.usd),
   // The newest notarized DMG. The release script (Tools/release.sh in the app project) puts it here for you.
   downloadUrl: '/LidShutter.dmg',

@@ -21,10 +21,12 @@ const apps = [
   // From its own Mac App Store listing, read on December 23, 2026.
   { name: 'Latch', href: 'https://apps.apple.com/us/app/latch-lid-actions-animations/id6811805898?mt=12', does: 'Eight screen animations that follow the lid, plus actions such as mute or dim at an angle you pick', price: 'Free for one action, or $2.99 once for Pro', kind: 'Animations' },
   { name: 'LidAngleSensor', href: 'https://github.com/samhenrigold/LidAngleSensor', does: 'Shows the live lid angle, with an optional creaking-door sound', price: 'Free, open source', kind: 'Open source' },
+  // From its own GitHub page, read on January 1, 2027.
+  { name: 'Lidcordion', href: 'https://github.com/nithinaru/lidcordion', does: 'Plays accordion notes as you pump the lid and press keys', price: 'Free, open source', kind: 'Music' },
 ];
 
 const shortAnswer =
-  'MacBook Air M2 and later and the 14- and 16-inch MacBook Pro (2021 and later) report the exact lid angle. Apps use it for sounds that follow the hinge (Lidtone, Crack, FartScrollLid), screen effects as the lid moves (Hingely), and automations such as blur or lock at a set angle (Lid). LidShutter plays an open and a close sound with or without the sensor.';
+  'MacBook Air M2 and later and the 14- and 16-inch MacBook Pro (2021 and later) report the exact lid angle. Apps use it for sounds that follow the hinge (Lidtone, Crack, FartScrollLid), screen effects as the lid moves (Hingely), automations such as blur or lock at a set angle (Lid), and even an accordion (Lidcordion). LidShutter plays an open and a close sound with or without the sensor.';
 
 const faqs = [
   { q: 'What apps use the MacBook lid angle sensor?', a: shortAnswer },
@@ -69,7 +71,8 @@ const itemList = {
     <p>
       App makers report it on the MacBook Air with M2 or later, the 14- and 16-inch MacBook Pro from 2021 on, and the 2019
       16-inch MacBook Pro. The M1 MacBook Air and the 13-inch MacBook Pro don’t have one. Model by model:
-      {' '}<a href="/blog/macbook-lid-angle-sound">which MacBooks have a lid angle sensor</a>.
+      {' '}<a href="/blog/macbook-lid-angle-sound">which MacBooks have a lid angle sensor</a>. Had a screen or hinge repaired? Read about
+      {' '}<a href="/blog/macbook-lid-angle-sensor-calibration">lid angle sensor calibration</a>.
     </p>
 
     <div class="table-wrap">
@@ -83,7 +86,7 @@ const itemList = {
         </tbody>
       </table>
     </div>
-    <p>Checked on each app’s own page on {checked} (Latch and LidShift, from their Mac App Store listings, on December 23, 2026). Prices and features change, so check before you install.</p>
+    <p>Checked on each app’s own page on {checked} (Latch and LidShift, from their Mac App Store listings, on December 23, 2026, and Lidcordion, from its GitHub page, on January 1, 2027). Prices and features change, so check before you install.</p>
 
     <h2>Lid sound apps that follow the angle</h2>
     <p>
@@ -94,6 +97,19 @@ const itemList = {
       {' '}<a href="https://github.com/iannuttall/fartscroll-lid" rel="noopener">FartScrollLid</a> (free, open source) is
       the joke version. For how they compare with apps that don’t need the sensor, see
       {' '}<a href="/blog/mac-lid-sound-apps-compared">lid sound apps compared</a>.
+    </p>
+
+    <h3>Lidcordion: play your MacBook like an accordion</h3>
+    <p>
+      <a href="https://github.com/nithinaru/lidcordion" rel="noopener">Lidcordion</a> is a free, open-source app that turns a MacBook into
+      an accordion: the keys pick the notes, the lid works like the bellows, and a faster lid plays louder. It needs a MacBook with a lid
+      angle sensor and macOS 14 Sonoma or later, and you build it yourself from GitHub with Xcode or Apple’s command line tools. It is a
+      musical toy rather than a lid sound app. If you want one sound each time you open or close the lid, on any MacBook, that is what
+      {' '}<a href="/">LidShutter</a> does.
+    </p>
+    <p>
+      Source: MacRumors, <a href="https://www.macrumors.com/2026/12/30/app-turns-your-macbook-into-an-accordion/" rel="noopener">“Free App
+      Turns Your MacBook Into an Accordion”</a>, December 30, 2026.
     </p>
 
     <h2>Lid animation apps</h2>
@@ -147,6 +163,7 @@ const itemList = {
 
     <h2>Related</h2>
     <ul>
+      <li><a href="/blog/macbook-lid-angle-sensor-calibration">MacBook lid angle sensor calibration</a></li>
       <li><a href="/blog/macbook-lid-angle-sound">Which MacBooks have a lid angle sensor</a></li>
       <li><a href="/blog/mac-lid-sound-apps-compared">Mac lid sound apps compared</a></li>
       <li><a href="/blog/macbook-lid-sound-not-working">Lid sound not working?</a></li>

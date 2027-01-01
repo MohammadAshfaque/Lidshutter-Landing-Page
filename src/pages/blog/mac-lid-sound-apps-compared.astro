@@ -12,8 +12,8 @@ const { path, headline, summary } = post;
 // Every competitor fact comes from that app's own website, read on the date below. Re-check them before changing this
 // page, and update `checked` when you do. "Not stated" means the app's site doesn't say.
 const checked = 'December 6, 2026';
-// The three apps in the quick table at the top were read again on this date.
-const quickChecked = 'December 30, 2026';
+// The apps in the quick table at the top were read again on this date.
+const quickChecked = 'January 1, 2027';
 
 const apps = [
   {
@@ -160,6 +160,18 @@ const apps = [
     macos: '14',
     custom: 'Yes',
   },
+  {
+    // From its own GitHub page, read on January 1, 2027. A musical instrument, not a lid sound.
+    name: 'Lidcordion',
+    href: 'https://github.com/nithinaru/lidcordion',
+    price: 'Free, open source',
+    open: 'Accordion notes as the lid moves, while you press keys',
+    close: 'Same, as the lid moves',
+    sensor: 'Yes',
+    intel: 'Not stated',
+    macos: '14',
+    custom: 'Not stated',
+  },
 ];
 
 const faqs = [
@@ -203,7 +215,7 @@ const faqs = [
 ---
 
 <Base
-  title="Best Mac App for a Lid Open Sound (2026): 13 Apps Compared"
+  title="Best Mac App for a Lid Open Sound (2027): 14 Apps Compared"
   description={summary}
   home={false}
   schema={[
@@ -248,6 +260,7 @@ const faqs = [
           <tr><td>LidShutter</td><td>{formatUsd(regularUsd)} once ({pricing.packs[0].macs} Macs {formatUsd(pricing.packs[0].usd)})</td><td>No, any MacBook with macOS 13 or later</td><td><a href="/">lidshutter.com</a> (direct download, notarized)</td></tr>
           <tr><td>Lidtone</td><td>Free (pay what you want)</td><td>Yes, and macOS 14 or later</td><td><a href="https://eren.click/en/lidtone" rel="noopener">Developer’s website</a></td></tr>
           <tr><td>Lidio</td><td>$1.99 once (€1.99 in Germany)</td><td>Not stated; macOS 13 or later</td><td><a href="https://apps.apple.com/us/app/lidio/id6760827494?mt=12" rel="noopener">Mac App Store</a></td></tr>
+          <tr><td>Lidcordion (just for fun: a musical instrument, not a lid sound)</td><td>Free, open source</td><td>Yes, and macOS 14 Sonoma or later</td><td><a href="https://github.com/nithinaru/lidcordion" rel="noopener">GitHub</a> (build it with Xcode)</td></tr>
         </tbody>
       </table>
     </div>
@@ -257,7 +270,7 @@ const faqs = [
       Choose Lidio if you want the Mac App Store, plus battery and USB sounds.
     </p>
     <div class="quick-picks">
-      <h2>Best Mac app for a lid open sound, by need (December 2026)</h2>
+      <h2>Best Mac app for a lid open sound, by need (January 2027)</h2>
       <ul>
         <li><strong>Any MacBook, Intel or Apple Silicon, open and close sounds, pay once:</strong> LidShutter ({formatUsd(regularUsd)}).</li>
         <li><strong>Free open and close sounds that follow the lid (needs a lid angle sensor, macOS 14):</strong> Lidtone.</li>
@@ -268,13 +281,14 @@ const faqs = [
         <li><strong>Lid, battery and USB sounds with your own files, from the Mac App Store:</strong> Lidio ($1.99).</li>
         <li><strong>Any MP3 on close, older macOS (10.15+):</strong> ShutIt.</li>
         <li><strong>A free joke sound that follows the lid (needs a lid angle sensor):</strong> FartScrollLid.</li>
+        <li><strong>Just for fun, play your MacBook like an accordion (needs a lid angle sensor, macOS 14):</strong> Lidcordion.</li>
         <li><strong>Joke reactions instead of a lid sound:</strong> SlapMyMac.</li>
       </ul>
     </div>
     <p class="buy"><a class="btn btn-primary" href="/#pricing">Get LidShutter: {formatUsd(regularUsd)} once, any MacBook</a></p>
     <p>
       Every fact about the other apps below comes from
-      each app’s own website, checked on {checked} (RustyMac on December 9, SlapMyMac on December 10, FartScrollLid on December 14 and Lidio, from its Mac App Store listing, on December 22, and Latch and LidShift, from theirs, on December 23, with Crack checked again on December 26, and Lidtone and Lidio on December 30, 2026). Prices and features change, so check the app’s site before you buy.
+      each app’s own website, checked on {checked} (RustyMac on December 9, SlapMyMac on December 10, FartScrollLid on December 14 and Lidio, from its Mac App Store listing, on December 22, and Latch and LidShift, from theirs, on December 23, with Crack checked again on December 26, and Lidtone, Lidio and Lidcordion on January 1, 2027). Prices and features change, so check the app’s site before you buy.
     </p>
 
     <div class="table-wrap">
@@ -324,7 +338,7 @@ const faqs = [
 
     <h2>If your MacBook has no lid angle sensor</h2>
     <p>
-      Apple does not publish which MacBooks have the sensor. App makers report it on the MacBook Air with M2 or later, the
+      App makers report it on the MacBook Air with M2 or later, the
       14- and 16-inch MacBook Pro from 2021, and the 2019 16-inch MacBook Pro. On other MacBooks, including most Intel
       models, choose an app that reacts to the lid opening and closing: LidShutter, SoundsMac, Noisy Laptop or ShutIt all
       say they support Intel. Lidtone’s, TapNoise’s and Crack’s lid sounds need the sensor. See

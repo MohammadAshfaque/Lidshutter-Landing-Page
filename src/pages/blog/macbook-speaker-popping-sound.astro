@@ -17,6 +17,10 @@ const restartAudio = 'sudo killall coreaudiod';
 
 const faqs = [
   {
+    q: 'Why are my MacBook speakers buzzing but headphones are fine?',
+    a: 'Headphones play the same audio, so if they sound clean, the signal is probably fine. A buzz only on the built-in speakers points to a speaker-side setting or a worn speaker. Restart Core Audio and set 48,000 Hz first. If the buzz stays in every app and at every volume, have the speakers checked.',
+  },
+  {
     q: 'Why are my MacBook speakers crackling or popping?',
     a: `If headphones crackle too, it is probably an app or macOS audio: restart Core Audio with ${restartAudio} and set 48,000 Hz in Audio MIDI Setup. If headphones sound clean and only the speakers crackle in every app, a speaker may be damaged.`,
   },
@@ -40,7 +44,7 @@ const faqs = [
 ---
 
 <Base
-  title="MacBook Speaker Popping or Crackling? 6 Fast Fixes (2026)"
+  title="MacBook Speakers Popping, Crackling or Buzzing? 6 Fixes"
   description={summary}
   home={false}
   schema={[
@@ -57,8 +61,9 @@ const faqs = [
   <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
     <p>
       <strong>Short answer: restart the Mac’s audio service first.</strong> Run <code>{restartAudio}</code> in Terminal, then
-      open Audio MIDI Setup and set your MacBook speakers to 48,000 Hz. If the popping is gone, it was software. If headphones
-      sound clean but the speakers still crackle in every app, the speakers may need a repair.
+      open Audio MIDI Setup and set your MacBook speakers to 48,000 Hz. If your MacBook speakers buzz but headphones sound clean,
+      the audio signal is probably fine and the problem is on the speakers’ side: restart Core Audio and test at low volume first. If the
+      buzz stays at every volume and in every app, the speaker itself likely needs a repair.
     </p>
 
     <h2>Quick check: software glitch or blown speaker?</h2>
@@ -146,9 +151,18 @@ const faqs = [
 
     <h2>MacBook speakers buzzing but headphones sound fine</h2>
     <p>
-      <strong>Short answer:</strong> if headphones sound clean and only the built-in speakers buzz, the cause is most likely the speakers or
-      an app that changes the sound. Turn off equalizers and volume boosters, play the same song at low and high volume, and restart the
-      Mac. If it still buzzes at low volume, or it started after a drop or spill, have the speakers checked.
+      When headphones sound clean and the built-in speakers buzz, the fault is probably after the audio signal: the speaker itself, its
+      connection, or a setting that only affects the built-in output. Try this in order:
+    </p>
+    <ol>
+      <li>Restart Core Audio (fix 1), then play a song at about 25% volume.</li>
+      <li>In Audio MIDI Setup, set MacBook Speakers to 48,000 Hz (fix 2).</li>
+      <li>Turn off any equalizer or audio enhancer app, then test again.</li>
+      <li>Play the same song from a different app.</li>
+    </ol>
+    <p>
+      If the buzz stays in every app and at every volume, or it started after a drop or spill, book a repair. A blown speaker doesn’t fix
+      itself.
     </p>
     <p>
       A constant whine is different: read <a href="/blog/macbook-high-pitched-noise">MacBook high-pitched noise causes and fixes</a>. If

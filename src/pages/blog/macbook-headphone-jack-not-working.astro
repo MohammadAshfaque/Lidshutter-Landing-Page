@@ -15,6 +15,10 @@ const restartAudio = 'sudo killall coreaudiod';
 
 const faqs = [
   {
+    q: 'Why won’t my wired headphones connect to my Mac?',
+    a: 'Your Mac only lists wired headphones once it detects a plug that is all the way in the 3.5 mm jack. Check System Settings > Sound > Output. If the headphones are not listed, clean lint out of the port and push the plug in firmly. If they are listed but silent, select them and restart Core Audio.',
+  },
+  {
     q: 'Why does my Mac say no output devices found?',
     a: 'It means macOS can’t find any sound device, not even its own speakers. Restart the Mac, then restart the audio service and test in safe mode. If the message stays, run Apple Diagnostics or ask Apple to check the Mac.',
   },
@@ -34,7 +38,7 @@ const faqs = [
 ---
 
 <Base
-  title="MacBook Headphone Jack Not Working? 8 Fixes (Air & Pro)"
+  title="Wired Headphones Not Working on Mac? 8 Fixes for the Jack"
   description={summary}
   home={false}
   schema={[
@@ -53,6 +57,14 @@ const faqs = [
       <strong>Short answer: push the plug all the way in, then open System Settings &gt; Sound &gt; Output and select your
       headphones.</strong> They usually show up as External Headphones. If they never appear, the Mac isn’t detecting the plug: try
       another pair, look for lint in the port, and restart. A red light inside the port of an older Mac means its optical output is on.
+    </p>
+
+    <h2>Why won’t my wired headphones connect to my Mac?</h2>
+    <p>
+      Your Mac lists wired headphones only once it detects a plug that is all the way in the 3.5 mm jack. Lint in the port, a plug that
+      isn’t pushed in fully, a headset plug your Mac doesn’t read, or a stuck audio service can all stop that. Check System Settings &gt;
+      Sound &gt; Output first. If your headphones aren’t in the list, the Mac can’t see them, so clean the port and push the plug in firmly.
+      If they are listed but silent, select them and restart Core Audio (fix 4).
     </p>
 
     <h2>1. Check that the Mac sees your headphones</h2>

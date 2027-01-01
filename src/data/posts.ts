@@ -36,7 +36,7 @@ export const posts = {
     summary:
       `macOS plays no sound when you close your MacBook lid. Compare the Mac apps that add a close sound on Apple Silicon and Intel, including LidShutter (${formatUsd(regularUsd)}).`,
     published: '2026-12-05',
-    modified: '2026-12-18',
+    modified: '2027-01-01',
   },
   notWorking: {
     path: '/blog/macbook-lid-sound-not-working',
@@ -44,7 +44,7 @@ export const posts = {
     summary:
       'Lid sound app silent on your MacBook? Most often the Mac has no lid angle sensor, the app isn’t running, or the volume is muted. How to check each, plus an app that works on any MacBook.',
     published: '2026-12-08',
-    modified: '2026-12-08',
+    modified: '2027-01-01',
   },
   lidAngle: {
     path: '/blog/macbook-lid-angle-sound',
@@ -52,7 +52,7 @@ export const posts = {
     summary:
       'Which MacBooks have a lid angle sensor, how apps read the hinge angle in real time, and how to play a sound on lid open or close even without the sensor.',
     published: '2026-10-07',
-    modified: '2026-12-23',
+    modified: '2027-01-01',
   },
   soundsInCode: {
     path: '/blog/sounds-made-in-code',
@@ -66,17 +66,17 @@ export const posts = {
     path: '/blog/mac-lid-sound-apps-compared',
     headline: 'Mac apps that play a sound when you open or close the lid, compared',
     summary:
-      'Which Mac app plays a sound when you open the lid? 13 apps compared: LidShutter, Lidtone, Lidio and more. Price, macOS, lid sensor needs and where to get each.',
+      'Which Mac app plays a sound when you open the lid? 14 apps compared: LidShutter, Lidtone, Lidio and more. Price, macOS, lid sensor needs and where to get each.',
     published: '2026-12-03',
-    modified: '2026-12-30',
+    modified: '2027-01-01',
   },
   musicLidClosed: {
     path: '/blog/keep-music-playing-macbook-lid-closed',
     headline: 'How to keep Spotify or Apple Music playing with your MacBook lid closed',
     summary:
-      'Keep Spotify or Apple Music playing after closing your MacBook, with or without a monitor. Exact steps, plus fixes if the music still stops.',
+      'Yes, a MacBook can keep playing music with the lid closed. Use clamshell mode, a keep-awake app or one Terminal command. Steps for Spotify and Apple Music.',
     published: '2026-12-16',
-    modified: '2026-12-29',
+    modified: '2027-01-01',
   },
   sensorApps: {
     path: '/blog/macbook-lid-angle-sensor-apps',
@@ -84,7 +84,7 @@ export const posts = {
     summary:
       'Mac apps that read the MacBook lid angle sensor: lid sounds, creaks, screen effects and automations. Which Macs have the sensor, and what works without one.',
     published: '2026-12-16',
-    modified: '2026-12-23',
+    modified: '2027-01-01',
   },
   chargingSound: {
     path: '/blog/macbook-charging-sound',
@@ -92,7 +92,7 @@ export const posts = {
     summary:
       'Stop a MacBook repeating the charging sound, or mute the plug-in chime with 1 working Terminal command. Plus checks for a loose USB-C or MagSafe charger.',
     published: '2026-12-17',
-    modified: '2026-12-30',
+    modified: '2027-01-01',
   },
   keyboardApps: {
     path: '/blog/mac-keyboard-sound-apps',
@@ -140,7 +140,7 @@ export const posts = {
     summary:
       'MacBook staying hot or awake with the lid shut? Run one pmset command to see what is blocking sleep, then stop it with 7 fixes.',
     published: '2026-12-20',
-    modified: '2026-12-30',
+    modified: '2027-01-01',
   },
   volumeSound: {
     path: '/blog/mac-volume-change-sound',
@@ -156,7 +156,7 @@ export const posts = {
     summary:
       'MacBook stays black after you open the lid even though it is on? Try these 6 fixes in order, from brightness and accessories to a force restart.',
     published: '2026-12-21',
-    modified: '2026-12-21',
+    modified: '2027-01-01',
   },
   hingeClick: {
     path: '/blog/macbook-hinge-clicking-sound',
@@ -164,7 +164,7 @@ export const posts = {
     summary:
       'MacBook Air or Pro clicking, creaking or popping when you open the lid? Check 5 likely causes, what is safe to try yourself, and when to book a repair.',
     published: '2026-12-22',
-    modified: '2026-12-30',
+    modified: '2027-01-01',
   },
   wifiLidClosed: {
     path: '/blog/macbook-wifi-disconnects-lid-closed',
@@ -186,9 +186,9 @@ export const posts = {
     path: '/blog/macbook-trackpad-click-sound',
     headline: 'MacBook trackpad click sound: how to make it quiet, or fix a loud click',
     summary:
-      'MacBook trackpad clicking too loudly, or on its own? Turn on Quiet Click, switch to silent Tap to click, and spot a repair issue.',
+      'MacBook trackpad clicking too loudly, or clicking by itself? Turn on Quiet Click or Tap to click, then check for a raised trackpad that needs repair.',
     published: '2026-12-23',
-    modified: '2026-12-30',
+    modified: '2027-01-01',
   },
   batteryDrain: {
     path: '/blog/macbook-battery-draining-lid-closed',
@@ -200,11 +200,11 @@ export const posts = {
   },
   speakerPopping: {
     path: '/blog/macbook-speaker-popping-sound',
-    headline: 'MacBook speaker popping or crackling sound: 6 fast fixes',
+    headline: 'MacBook speakers popping, crackling or buzzing? 6 fast fixes',
     summary:
-      'MacBook speaker popping or crackling? Restart Core Audio, set 48,000 Hz in Audio MIDI Setup, and check if it is macOS or a blown speaker.',
+      'MacBook speakers popping, crackling or buzzing, but headphones sound fine? Restart Core Audio, set 48,000 Hz and find out if it’s a software or speaker fault.',
     published: '2026-12-24',
-    modified: '2026-12-29',
+    modified: '2027-01-01',
   },
   bluetoothLidClosed: {
     path: '/blog/macbook-bluetooth-when-lid-closed',
@@ -212,7 +212,7 @@ export const posts = {
     summary:
       'Stop your closed MacBook from hijacking AirPods or Bluetooth speakers: fix AirPods switching, cut background wakes, or turn Bluetooth off on sleep.',
     published: '2026-12-24',
-    modified: '2026-12-29',
+    modified: '2027-01-01',
   },
   monitorNoSound: {
     path: '/blog/macbook-no-sound-when-connected-to-monitor',
@@ -220,7 +220,7 @@ export const posts = {
     summary:
       'MacBook on a TV or monitor by HDMI or USB-C but no sound? Pick the right Output, check Audio MIDI Setup and restart Core Audio. 7 fixes.',
     published: '2026-12-25',
-    modified: '2026-12-29',
+    modified: '2027-01-01',
   },
   micLidClosed: {
     path: '/blog/macbook-microphone-when-lid-closed',
@@ -248,11 +248,11 @@ export const posts = {
   },
   headphoneJack: {
     path: '/blog/macbook-headphone-jack-not-working',
-    headline: 'MacBook headphone jack not working? 8 fixes for MacBook Air and Pro',
+    headline: 'Wired headphones not working on your Mac? 8 fixes for the MacBook headphone jack',
     summary:
-      'Headphones not detected or no sound from your MacBook’s 3.5 mm jack? Check Output, clean the port, restart Core Audio and try 8 fixes.',
+      'Wired headphones plugged in but your MacBook won’t detect them, or no sound? Pick them in Output, clean the 3.5 mm port and restart Core Audio. 8 fixes.',
     published: '2026-12-27',
-    modified: '2026-12-30',
+    modified: '2027-01-01',
   },
   oneSpeaker: {
     path: '/blog/macbook-one-speaker-not-working',
@@ -268,7 +268,7 @@ export const posts = {
     summary:
       'No notification sound on your Mac? Turn on sound for the app, check Focus and Alert volume, then fix Slack, Teams, Outlook or Mail.',
     published: '2026-12-29',
-    modified: '2026-12-29',
+    modified: '2027-01-01',
   },
   highPitched: {
     path: '/blog/macbook-high-pitched-noise',
@@ -284,7 +284,7 @@ export const posts = {
     summary:
       'Bluetooth headphones or AirPods lagging behind video on your MacBook? Run one quick test to find the cause, then try 7 fixes.',
     published: '2026-12-29',
-    modified: '2026-12-29',
+    modified: '2027-01-01',
   },
   speakersQuiet: {
     path: '/blog/macbook-speakers-too-quiet',
@@ -300,7 +300,39 @@ export const posts = {
     summary:
       'Hot Corners stopped working on your Mac? Check the corner action and modifier key, restart the Dock, fix multi-display corners and test a new user. 7 fixes.',
     published: '2026-12-30',
-    modified: '2026-12-30',
+    modified: '2027-01-01',
+  },
+  dingSound: {
+    path: '/blog/mac-keeps-making-ding-sound',
+    headline: 'Why does my Mac keep making a ding sound? Find it and stop it',
+    summary:
+      'Random ding, chime or beep on your Mac with no notification? Find which app or setting plays it, silence it, and fix a stuck key or charger chime. 8 checks.',
+    published: '2027-01-01',
+    modified: '2027-01-01',
+  },
+  sensorCalibration: {
+    path: '/blog/macbook-lid-angle-sensor-calibration',
+    headline: 'MacBook lid angle sensor calibration: what it is and when you need it',
+    summary:
+      'Replaced your MacBook display or hinge and now it won’t sleep when closed? Learn what the lid angle sensor does, when it needs calibration, and your options.',
+    published: '2027-01-01',
+    modified: '2027-01-01',
+  },
+  airpodsDisconnect: {
+    path: '/blog/airpods-keep-disconnecting-from-mac',
+    headline: 'AirPods keep disconnecting from your Mac? 9 fixes',
+    summary:
+      'AirPods dropping from your MacBook or jumping to your iPhone? Stop automatic switching for this Mac, reset Bluetooth, re-pair and update. 9 fixes.',
+    published: '2027-01-01',
+    modified: '2027-01-01',
+  },
+  menuBarNotch: {
+    path: '/blog/mac-menu-bar-icons-hidden-notch',
+    headline: 'Menu bar icons hidden behind the notch on your Mac? 6 fixes',
+    summary:
+      'Menu bar icons missing on your MacBook? They’re often hidden behind the notch. Use the macOS 27 overflow button, hide unused items, drag icons and more. 6 fixes.',
+    published: '2027-01-01',
+    modified: '2027-01-01',
   },
 } satisfies Record<string, Post>;
 

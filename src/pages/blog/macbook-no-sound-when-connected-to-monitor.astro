@@ -16,6 +16,10 @@ const restartAudio = 'sudo killall coreaudiod';
 
 const faqs = [
   {
+    q: 'Why is there no sound from my MacBook on my TV with HDMI?',
+    a: 'Your Mac may still be sending audio to its own speakers. Select the TV in System Settings > Sound > Output. If the TV is selected but silent, check the TV volume and input, set 48,000 Hz in Audio MIDI Setup, and try another HDMI cable or adapter.',
+  },
+  {
     q: 'Why is there no sound when I connect my MacBook to a monitor via HDMI?',
     a: 'Usually the Mac is sending sound to the wrong place: to a monitor with no speakers, or still to the MacBook when you want the TV. Open System Settings > Sound > Output and select the device you want to hear.',
   },
@@ -59,9 +63,10 @@ const followUps = [
 >
   <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
     <p>
-      <strong>Short answer: check where your Mac is sending the sound.</strong> Open System Settings &gt; Sound &gt; Output.
-      Select the monitor or TV if it has speakers, or your MacBook speakers if it doesn’t. If the display is selected but
-      silent, turn up its own volume, set it to 48,000 Hz in Audio MIDI Setup, then restart the Mac’s audio service.
+      <strong>Short answer: when a MacBook connected to a TV or monitor by HDMI plays no sound, the Mac is usually still sending
+      audio to its own speakers or to the wrong device.</strong> Open System Settings &gt; Sound &gt; Output and select the TV or
+      monitor by name. If it isn’t listed, check the cable or adapter. If it is selected but silent, turn up the TV’s own volume, set
+      the display to 48,000 Hz in Audio MIDI Setup, and restart Core Audio. If your monitor has no speakers, pick your MacBook speakers.
     </p>
 
     <h2>Why your MacBook goes silent when you plug in a display</h2>

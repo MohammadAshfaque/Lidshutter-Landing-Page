@@ -1,0 +1,167 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { site } from '../../data/site';
+import { displayDate, posts } from '../../data/posts';
+
+const post = posts.sensorCalibration;
+const { path, headline, summary } = post;
+
+// Checked on January 1, 2027. From Apple: what an uncalibrated or faulty sensor does and who can repair it (en-us/123126), Repair Assistant
+// steps and the models it covers (en-us/123128), and where the sensor sits on a 2024 MacBook Air (its M3 repair manual, en-au/117613). The third-party
+// tool comes from Hackaday (September 2023). Apple does not say a display swap alone needs sensor calibration, so neither do we.
+
+const faqs = [
+  {
+    q: 'Do I need to calibrate the lid angle sensor after a screen replacement?',
+    a: 'Not always. Apple describes calibration for the lid angle sensor itself. If only the screen was replaced, its own repair may still need finishing. Open System Settings > General > About > Parts & Service: if your Mac shows that option, it lists what is left to do.',
+  },
+  {
+    q: 'Can I calibrate the lid angle sensor myself?',
+    a: 'On many Macs, yes. Apple’s Repair Assistant finishes the repair on Macs with Apple silicon running macOS Tahoe 26 or later, whether or not you installed the part yourself. It needs an internet connection and a part that Apple’s system accepts.',
+  },
+  {
+    q: 'Does LidShutter need a lid angle sensor?',
+    a: 'No. LidShutter uses the open and close events that every MacBook reports, so it works with or without the sensor. If your Mac no longer notices that the lid closes after a repair, fix that first, because lid sounds depend on it too.',
+  },
+];
+---
+
+<Base
+  title="MacBook Lid Angle Sensor Calibration: When and How (2027)"
+  description={summary}
+  home={false}
+  schema={[
+    organization,
+    article(post),
+    faqSchema(faqs),
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: headline, path },
+    ]),
+  ]}
+>
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
+    <p>
+      <strong>Short answer: the lid angle sensor tells your MacBook how far the lid is open. If it is replaced, the new one has to be
+      calibrated before the Mac can rely on it.</strong> Until then the Mac may not sleep when you close the lid. On Apple silicon Macs with
+      macOS Tahoe 26 or later, Apple’s built-in Repair Assistant does this in System Settings &gt; General &gt; About &gt; Parts &amp;
+      Service. Apple and its authorized repairers can do it for you.
+    </p>
+
+    <h2>What the lid angle sensor does</h2>
+    <p>
+      It measures the angle of the lid, so the Mac knows when the lid is closed and can go to sleep. On the 2024 15-inch MacBook Air,
+      {' '}<a href="https://support.apple.com/en-au/117613" rel="noopener">Apple’s repair manual</a> places it in the body of the Mac, next to
+      the right display hinge cover. That is why work on the hinge or screen can disturb it or its cable.
+    </p>
+
+    <h2>Signs the sensor needs calibration</h2>
+    <p>Apple says that when Parts &amp; Service shows an issue with the sensor:</p>
+    <ul>
+      <li>the Mac won’t detect that the lid is closed</li>
+      <li>it won’t go to sleep when you close the lid</li>
+      <li>the secure audio and video lights might not work properly</li>
+    </ul>
+    <p>
+      If a repaired part hasn’t been calibrated, your Mac also shows a notification asking you to finish the repair. If none of this
+      started after a repair, calibration is probably not the cause.
+    </p>
+
+    <h2>Which MacBooks have one?</h2>
+    <p>
+      Apple’s Repair Assistant page lists a lid angle sensor for these models:
+    </p>
+    <ul>
+      <li><strong>MacBook Air:</strong> 2022 and later</li>
+      <li><strong>MacBook Pro:</strong> 2021, 2023, 2024, 2025 and 2026, except the 2026 model with PROLED XDR Display, where it isn’t listed</li>
+    </ul>
+    <p>
+      The 2020 and 2022 MacBook Pro and the 2020 MacBook Air aren’t listed for it. For apps that read the angle, see
+      {' '}<a href="/blog/macbook-lid-angle-sensor-apps">Mac apps that use the lid angle sensor</a>.
+    </p>
+
+    <h2>How to finish the repair with Apple’s Repair Assistant</h2>
+    <ol>
+      <li>Connect to the internet. You need a Mac with Apple silicon and macOS Tahoe 26 or later.</li>
+      <li>Open System Settings &gt; General &gt; About.</li>
+      <li>Click <strong>Parts &amp; Service</strong>. It appears only when the Mac detects a repaired part.</li>
+      <li>Click <strong>Restart &amp; Finish Repair</strong>, then follow the steps on screen.</li>
+    </ol>
+    <p>
+      These are <a href="https://support.apple.com/en-us/123128" rel="noopener">Apple’s steps</a>. They work whether or not you fitted the
+      part yourself. If it can’t finish, check that the part is installed correctly, or go back to whoever did the repair.
+    </p>
+
+    <h2>Calibration by Apple or a repair provider</h2>
+    <p>
+      Apple says its parts are calibrated when they are made, and that the data is fetched from its servers to finish a repair.
+      {' '}<a href="https://support.apple.com/en-us/123126" rel="noopener">Apple lists four routes</a>: Apple itself, Apple Authorized Service
+      Providers, Independent Repair Providers, and Self Service Repair for people experienced with electronics. If a shop replaced your
+      screen or hinge and the Mac no longer sleeps, ask that shop first.
+    </p>
+
+    <h2>Third-party calibration tools used by repair shops</h2>
+    <p>
+      Some independent shops use their own hardware. In 2023,
+      {' '}<a href="https://hackaday.com/2023/09/26/beating-apples-secret-lid-angle-sensor-calibration-with-custom-tool/" rel="noopener">Hackaday
+      reported</a> on the nerd.tool.1, a €169 device made by Stephan Steins that calibrates a replaced sensor. Apple doesn’t make or
+      support it, and we haven’t tested it. Ask the shop about its warranty before you agree.
+    </p>
+
+    <h2>Didn’t replace any parts? Try these first</h2>
+    <ul>
+      <li>The Mac stays awake with the lid shut: <a href="/blog/macbook-not-sleeping-when-lid-closed">MacBook not sleeping when the lid is closed</a>.</li>
+      <li>The screen stays dark when you open it: <a href="/blog/macbook-black-screen-when-opening-lid">MacBook black screen when opening the lid</a>.</li>
+      <li>The lid clicks or feels loose: <a href="/blog/macbook-hinge-clicking-sound">MacBook hinge clicking</a>.</li>
+    </ul>
+
+    <h2>Apps that use the sensor, and one that doesn’t need it</h2>
+    <p>
+      Some apps follow the exact angle, so they need a working sensor.
+      {' '}<a href="/">{site.name}</a>{site.description.slice(site.name.length)}
+    </p>
+
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p>
+      Spotted a mistake? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will correct it.
+    </p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/blog/macbook-lid-angle-sensor-apps">Mac apps that use the lid angle sensor</a></li>
+      <li><a href="/blog/macbook-lid-angle-sound">Which MacBooks have a lid angle sensor</a></li>
+      <li><a href="/blog/macbook-not-sleeping-when-lid-closed">MacBook not sleeping when the lid is closed</a></li>
+      <li><a href="/blog/macbook-black-screen-when-opening-lid">MacBook black screen when opening the lid</a></li>
+      <li><a href="/blog/macbook-hinge-clicking-sound">MacBook hinge clicking</a></li>
+    </ul>
+  </Prose>
+</Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  :global(.body pre) {
+    overflow-x: auto;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.06);
+    font-size: 14px;
+    white-space: pre-wrap;
+  }
+</style>

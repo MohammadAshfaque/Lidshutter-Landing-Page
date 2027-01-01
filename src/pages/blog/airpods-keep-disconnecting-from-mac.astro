@@ -1,0 +1,198 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { site } from '../../data/site';
+import { displayDate, posts } from '../../data/posts';
+
+const post = posts.airpodsDisconnect;
+const { path, headline, summary } = post;
+
+// Checked on January 1, 2027. From Apple: automatic switching (en-us/104988), Automatic Ear Detection (en-us/108764), interference
+// (en-us/102319), reset steps by model (en-us/118531) and firmware updates (en-us/106340). Restarting bluetoothd is something Mac owners
+// report, not an Apple step; macOS's own launchd settings start it again after it is stopped.
+const restartBluetooth = 'sudo pkill bluetoothd';
+
+const faqs = [
+  {
+    q: 'Why do my AirPods disconnect from my Mac and connect to my iPhone?',
+    a: 'That is automatic switching. AirPods move to the Apple device you are using. To stop it, set Connect to This Mac, and Connect to This iPhone on the iPhone, to When Last Connected.',
+  },
+  {
+    q: 'Why do my AirPods disconnect when my MacBook goes to sleep?',
+    a: 'Sound stops when a Mac sleeps, and closing the lid normally puts it to sleep. Your AirPods are then free to connect to another device. To keep listening with the lid closed, the Mac has to stay awake.',
+  },
+  {
+    q: 'How do I reset AirPods?',
+    a: 'Put them in the case, close the lid and wait 30 seconds, then forget them in Bluetooth settings and open the lid. On AirPods 1 to 3 and AirPods Pro 1 and 2, hold the setup button for about 15 seconds. On AirPods 4, AirPods 5 and AirPods Pro 3, double-tap the front of the case three times as the light changes.',
+  },
+  {
+    q: 'Can Wi-Fi or USB hubs make AirPods disconnect?',
+    a: 'Yes. Apple says USB 3 and Thunderbolt 3 devices, and busy 2.4 GHz Wi-Fi, can interfere with Bluetooth. Move hubs and drives away from the Mac and use 5 GHz Wi-Fi if your router has it.',
+  },
+];
+---
+
+<Base
+  title="AirPods Keep Disconnecting From Mac? 9 Fixes (2027)"
+  description={summary}
+  home={false}
+  schema={[
+    organization,
+    article(post),
+    faqSchema(faqs),
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: headline, path },
+    ]),
+  ]}
+>
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
+    <p>
+      <strong>Short answer: the most common cause is automatic switching, which moves your AirPods to another Apple device.</strong> With
+      the AirPods in your ears, open System Settings &gt; Bluetooth, click the Info button next to them, and set Connect to This Mac to
+      “When Last Connected to This Mac”. If they still drop out, turn Bluetooth off and on, pair them again, and update macOS.
+    </p>
+
+    <h2>Quick check: do they jump to another device, or drop out completely?</h2>
+    <ul>
+      <li><strong>They jump to your iPhone or iPad:</strong> that is automatic switching. Start with fix 1.</li>
+      <li><strong>Sound cuts out, then comes back:</strong> suspect interference or a low battery. Try fixes 3 and 6.</li>
+      <li><strong>They disconnect and stay off:</strong> try fixes 2, 4 and 7.</li>
+      <li><strong>It happens when you shut the lid:</strong> see the section on closing the lid below.</li>
+    </ul>
+
+    <h2>1. Stop automatic switching for this Mac</h2>
+    <ol>
+      <li>Put your AirPods in your ears and connect them to the Mac.</li>
+      <li>Open System Settings &gt; Bluetooth and click the Info button next to them.</li>
+      <li>Select Audio &amp; Routing, if you see it.</li>
+      <li>Set <strong>Connect to This Mac</strong> to <strong>When Last Connected to This Mac</strong>.</li>
+    </ol>
+    <p>
+      Do the same on your iPhone and iPad, where the option is Connect to This iPhone or iPad. These are
+      {' '}<a href="https://support.apple.com/en-us/104988" rel="noopener">Apple’s steps</a>.
+    </p>
+
+    <h2>2. Turn Bluetooth off and on</h2>
+    <p>
+      Click Control Center in the menu bar, turn Bluetooth off, wait a few seconds and turn it back on. Then choose your AirPods from the
+      Bluetooth list. A Bluetooth mouse or keyboard will disconnect for a moment too.
+    </p>
+
+    <h2>3. Charge both AirPods and the case</h2>
+    <p>
+      Put both AirPods in the case for 15 minutes or so, and check the battery levels in the Bluetooth menu. If one always runs down
+      first, clean its contacts and the case with a soft, dry cloth.
+    </p>
+
+    <h2>4. Forget the AirPods and pair them again</h2>
+    <ol>
+      <li>In System Settings &gt; Bluetooth, click the Info button next to your AirPods and choose Forget This Device.</li>
+      <li>Put the AirPods in the case, and open the lid near your Mac.</li>
+      <li>Put the case in pairing mode as in fix 7, then click Connect when they appear.</li>
+    </ol>
+
+    <h2>5. Turn off Automatic Ear Detection to test</h2>
+    <p>
+      AirPods pause, or send sound back to the Mac’s speakers, when they think you took them out. If they misread your ears, that can look
+      like a disconnection. With them in and connected, open System Settings, click the name of your AirPods, and turn off
+      {' '}<a href="https://support.apple.com/en-us/108764" rel="noopener">Automatic Ear Detection</a>. If you don’t see it, click Audio &amp;
+      Routing first. No change? Turn it back on.
+    </p>
+
+    <h2>6. Move away from USB 3 hubs, docks and crowded Wi-Fi</h2>
+    <p>
+      <a href="https://support.apple.com/en-us/102319" rel="noopener">Apple’s interference advice</a> is to keep USB 3 and Thunderbolt 3
+      devices and hubs away from wireless devices, use good shielded cables, and turn off USB 3 devices you aren’t using. Bluetooth shares
+      the 2.4 GHz band with Wi-Fi, so connect the Mac to 5 GHz Wi-Fi if you can.
+    </p>
+
+    <h2>7. Reset your AirPods</h2>
+    <p>Put them in the case, close the lid and wait 30 seconds. Forget them on your devices, then open the lid and:</p>
+    <ul>
+      <li>
+        <strong>AirPods 1, 2 and 3, AirPods Pro 1 and 2:</strong> hold the setup button on the back of the case for about 15 seconds, until
+        the light flashes amber, then white.
+      </li>
+      <li>
+        <strong>AirPods 4, AirPods 5 and AirPods Pro 3:</strong> there is no button. Double-tap the front of the case while the light is on,
+        double-tap again when it flashes white, and a third time when it flashes faster. Wait for amber, then white.
+      </li>
+    </ul>
+    <p>
+      Then connect them again. The steps come from <a href="https://support.apple.com/en-us/118531" rel="noopener">Apple’s reset guide</a>.
+    </p>
+
+    <h2>8. Update macOS and let the AirPods update</h2>
+    <p>
+      Install any update in System Settings &gt; General &gt; Software Update. AirPods update themselves
+      {' '}<a href="https://support.apple.com/en-us/106340" rel="noopener">while charging in Bluetooth range</a> of an iPhone, iPad or Mac
+      that is on Wi-Fi. Leave them in the closed case, plugged in, next to your Mac for a while.
+    </p>
+
+    <h2>9. Restart Bluetooth in Terminal</h2>
+    <p>If nothing else helps, this stops the Bluetooth service, and macOS starts it again by itself. It asks for your password:</p>
+    <pre><code>{restartBluetooth}</code></pre>
+    <p>
+      Every Bluetooth device drops for a moment, including a wireless keyboard and mouse. This is a fix Mac owners report, not an Apple
+      step. Restarting the Mac does the same job.
+    </p>
+
+    <h2>Do they drop only when you close the lid?</h2>
+    <p>
+      Closing the lid puts the Mac to sleep, which stops the sound. To keep listening, see
+      {' '}<a href="/blog/keep-music-playing-macbook-lid-closed">play music with the MacBook lid closed</a>. If a closed Mac takes your AirPods
+      from your phone instead, see <a href="/blog/macbook-bluetooth-when-lid-closed">Bluetooth staying connected with the lid closed</a>.
+      Connected but out of sync, or dull on calls? Read <a href="/blog/macbook-bluetooth-audio-delay">Bluetooth audio delay</a> and
+      {' '}<a href="/blog/macbook-speakers-sound-muffled">Mac sound muffled</a>.
+    </p>
+
+    <h2>A small sound you choose</h2>
+    <p>
+      Like hearing what your Mac is doing?
+      {' '}<a href="/">{site.name}</a>{site.description.slice(site.name.length)}{' '}
+      It won’t fix Bluetooth, but it makes opening your Mac sound like yours.
+    </p>
+
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p>
+      Spotted a mistake? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will correct it.
+    </p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/blog/macbook-bluetooth-audio-delay">MacBook Bluetooth audio delay fixes</a></li>
+      <li><a href="/blog/macbook-bluetooth-when-lid-closed">Stop Bluetooth staying connected with the lid closed</a></li>
+      <li><a href="/blog/macbook-speakers-sound-muffled">MacBook sound muffled</a></li>
+      <li><a href="/blog/macbook-microphone-when-lid-closed">MacBook microphone not working with the lid closed</a></li>
+    </ul>
+  </Prose>
+</Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  :global(.body pre) {
+    overflow-x: auto;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.06);
+    font-size: 14px;
+    white-space: pre-wrap;
+  }
+</style>

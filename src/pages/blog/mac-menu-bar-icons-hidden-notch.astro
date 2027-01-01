@@ -1,0 +1,170 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { site } from '../../data/site';
+import { displayDate, posts } from '../../data/posts';
+
+const post = posts.menuBarNotch;
+const { path, headline, summary } = post;
+
+// Checked on January 1, 2027. From Apple: Menu Bar settings (mac-help/mchlad96d366), adding and removing icons (mchl4af84660), Command-drag
+// (mchlp1446) and "Scale to fit below built-in camera" (en-us/102125). The macOS 27 overflow button is described by several sites (GeekHampton,
+// Dwarves Foundation, NotchDesk). NSStatusItemSpacing no longer works on macOS 27: sindresorhus.com/menu-bar-spacing. We did not test it.
+const shrink = `defaults -currentHost write -globalDomain NSStatusItemSpacing -int 6
+defaults -currentHost write -globalDomain NSStatusItemSelectionPadding -int 6`;
+const undo = `defaults -currentHost delete -globalDomain NSStatusItemSpacing
+defaults -currentHost delete -globalDomain NSStatusItemSelectionPadding`;
+
+const faqs = [
+  {
+    q: 'Why are my menu bar icons hidden?',
+    a: 'There isn’t enough room for them. The notch and the menus of the app in front take up space, so the icons that don’t fit are left out. In macOS 26 and earlier they vanish without a warning. In macOS 27 they move behind a double-arrow button.',
+  },
+  {
+    q: 'How do I see icons hidden behind the notch?',
+    a: 'On macOS 27, click the double arrow next to the notch. On earlier versions, switch to an app with fewer menus, such as Finder, or remove icons you don’t need until the hidden ones fit.',
+  },
+  {
+    q: 'How do I get my menu bar back?',
+    a: 'Move the pointer to the top of the screen. If the menu bar appears, it is set to hide. Open System Settings > Menu Bar and set Automatically hide and show the menu bar to Never. Before macOS 26 the setting is under Control Center.',
+  },
+  {
+    q: 'Can I move menu bar icons?',
+    a: 'Yes. Hold Command and drag an icon left or right. Dragging a macOS icon out of the menu bar removes it. Icons from other apps are usually turned off in that app’s own settings or in System Settings > Menu Bar.',
+  },
+];
+---
+
+<Base
+  title="Menu Bar Icons Hidden Behind the Notch on Mac? 6 Fixes"
+  description={summary}
+  home={false}
+  schema={[
+    organization,
+    article(post),
+    faqSchema(faqs),
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: headline, path },
+    ]),
+  ]}
+>
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
+    <p>
+      <strong>Short answer: when menu bar icons don’t fit beside the notch, macOS hides the extra ones.</strong> On macOS 27, click the
+      double-arrow button next to the notch to see them. On any version, make room: turn off icons you don’t need in System Settings &gt;
+      Menu Bar (Control Center before macOS 26), hold Command and drag icons out, or switch to an app with fewer menus.
+    </p>
+
+    <h2>Why menu bar icons disappear behind the notch</h2>
+    <p>
+      App menus fill the menu bar from the left and icons fill it from the right. The notch takes the middle, so a MacBook with many icons
+      runs out of room. In macOS 26 and earlier, the icons that don’t fit just aren’t shown, though their apps keep running. macOS 27 puts
+      them behind a small double-arrow button instead: click it to see them, and click again to put them away.
+    </p>
+
+    <h2>1. Hide items you don’t need</h2>
+    <ol>
+      <li>Open System Settings and click <strong>Menu Bar</strong>. Before macOS 26, click Control Center.</li>
+      <li>Turn off the controls you don’t use, such as Spotlight, Siri or Time Machine.</li>
+      <li>Under <strong>Allow in the Menu Bar</strong>, turn off apps whose icon you don’t need (macOS 26 and later).</li>
+    </ol>
+    <p>
+      Source: Apple Support, <a href="https://support.apple.com/guide/mac-help/mchlad96d366/mac" rel="noopener">Change Menu Bar settings on
+      Mac</a>. Anything you remove is often still in Control Center.
+    </p>
+
+    <h2>2. Command-drag icons to reorder or remove them</h2>
+    <p>
+      Hold Command and drag an icon to move it. Put the ones you need on the right, near the clock, because the icons nearest the notch
+      are hidden first. To remove an icon, hold Command and
+      {' '}<a href="https://support.apple.com/guide/mac-help/mchlp1446/mac" rel="noopener">drag it out of the menu bar</a>.
+    </p>
+
+    <h2>3. Turn off icons inside each app’s settings</h2>
+    <p>
+      Many apps have a “Show in menu bar” switch in their own settings. Quit apps you rarely use, and stop them opening by themselves in
+      System Settings &gt; General &gt; Login Items &amp; Extensions.
+    </p>
+
+    <h2>4. Shrink the icon spacing (macOS 26 and earlier)</h2>
+    <p>
+      <strong>This doesn’t work on macOS 27.</strong> The maker of the
+      {' '}<a href="https://sindresorhus.com/menu-bar-spacing" rel="noopener">Menu Bar Spacing app</a> says Apple left these hidden settings
+      out when it rewrote the menu bar. On macOS 26 and earlier, run this in Terminal:
+    </p>
+    <pre><code>{shrink}</code></pre>
+    <p>Log out and back in to see the change. To undo it:</p>
+    <pre><code>{undo}</code></pre>
+    <p>Apple doesn’t document these settings, so an update can change how they behave.</p>
+
+    <h2>5. Give the menu bar more room</h2>
+    <p>
+      In System Settings &gt; Displays, choose <strong>More Space</strong>. Everything gets smaller, so more icons fit. If one app’s menus run
+      into the notch, quit it, select it in Finder, press Command-I, and turn on
+      {' '}<a href="https://support.apple.com/en-us/102125" rel="noopener">Scale to fit below built-in camera</a>, if it’s offered.
+    </p>
+
+    <h2>6. Use a menu bar manager app</h2>
+    <p>
+      Apps such as Bartender and Hidden Bar tuck icons away and show them on a click. macOS 27 changed how the menu bar is drawn, and several
+      of these apps stopped working until they were updated. Check the app’s own site for macOS 27 support before you install one. Many of
+      them ask for permissions such as Accessibility or Screen Recording, so choose one you trust.
+    </p>
+
+    <h2>Menu bar gone completely?</h2>
+    <p>
+      Then it isn’t the notch. In System Settings &gt; Menu Bar, set <strong>Automatically hide and show the menu bar</strong> to Never. Before
+      macOS 26, look under Control Center. Full-screen apps hide it too: move the pointer to the top of the screen. If a corner of
+      the screen does something you don’t expect, see <a href="/blog/mac-hot-corners-not-working">Mac Hot Corners not working</a>.
+    </p>
+
+    <h2>One of those icons might be ours</h2>
+    <p>
+      <a href="/">{site.name}</a>{site.description.slice(site.name.length)}{' '}
+      If its icon ends up behind the notch, the app keeps running and the sounds still play. Free up space with the steps above to reach
+      its settings. For other sounds, see <a href="/blog/custom-alert-sounds-mac">custom alert sounds on Mac</a>.
+    </p>
+
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p>
+      Spotted a mistake? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will correct it.
+    </p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/blog/mac-hot-corners-not-working">Mac Hot Corners not working</a></li>
+      <li><a href="/blog/custom-alert-sounds-mac">Add custom alert sounds on Mac</a></li>
+      <li><a href="/blog/mac-keeps-making-ding-sound">Mac keeps making a ding sound</a></li>
+      <li><a href="/blog/turn-off-screenshot-sound-mac">Turn off the screenshot sound on Mac</a></li>
+    </ul>
+  </Prose>
+</Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  :global(.body pre) {
+    overflow-x: auto;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.06);
+    font-size: 14px;
+    white-space: pre-wrap;
+  }
+</style>

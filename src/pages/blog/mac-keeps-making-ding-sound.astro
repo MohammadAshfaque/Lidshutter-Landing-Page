@@ -1,0 +1,178 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { site } from '../../data/site';
+import { displayDate, posts } from '../../data/posts';
+
+const post = posts.dingSound;
+const { path, headline, summary } = post;
+
+// Checked on January 1, 2027. From Apple's macOS guide: when the alert sound plays and that it previews when selected (mac-help/mchlp2207),
+// "Play sound for notification" (Notifications settings, mac-help/mh40583) and Terminal beeping at keys (terminal/trml35615).
+// The charging chime is covered in our own guide. The rest is ordinary troubleshooting, worded as things to try.
+
+const faqs = [
+  {
+    q: 'Why does my Mac keep making a chiming noise?',
+    a: 'Most often an app is sending notifications whose banner you miss, or a charger is connecting and disconnecting, which plays the charging chime each time. Check Notification Center first, then watch the battery icon when you hear it.',
+  },
+  {
+    q: 'Why does my Mac beep when I press a key?',
+    a: 'The Mac plays its alert sound when you try something that isn’t allowed, such as typing where the app in front can’t accept it. Click inside a text field and try again. If it beeps with nobody typing, check for a stuck key.',
+  },
+  {
+    q: 'How do I find which app is making a sound on my Mac?',
+    a: 'Click the date and time in the menu bar to open Notification Center and look for an app that alerted at that moment. If nothing is there, quit apps one at a time and wait for the sound. Close browser tabs too.',
+  },
+];
+---
+
+<Base
+  title="Mac Keeps Making a Ding or Chime Sound? Find the Cause"
+  description={summary}
+  home={false}
+  schema={[
+    organization,
+    article(post),
+    faqSchema(faqs),
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: headline, path },
+    ]),
+  ]}
+>
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
+    <p>
+      <strong>Short answer: a random ding on a Mac is almost always one of three things: a notification from an app whose banner you
+      don’t see, the alert sound for a key or action macOS refuses, or the charging chime as power connects.</strong> Open System
+      Settings &gt; Sound and play each alert sound to match the one you hear. Then check Notification Center for the app, and turn off
+      “Play sound for notification” for it in System Settings &gt; Notifications.
+    </p>
+
+    <h2>Match the sound first: alert, notification or charging chime?</h2>
+    <ul>
+      <li>
+        <strong>Alert sound:</strong> in System Settings &gt; Sound, open the menu next to Alert sound. Each one plays as you select it.
+        If it matches, macOS is refusing a key or action, or an app is asking for your attention. Go to fix 3. Put your own sound back after.
+      </li>
+      <li><strong>Notification sound:</strong> many apps use their own tone. If no alert sound matches, go to fix 1.</li>
+      <li><strong>Charging chime:</strong> it comes when power connects, and the battery icon changes at the same moment. Go to fix 6.</li>
+    </ul>
+
+    <h2>1. Check Notification Center for the app that just alerted</h2>
+    <p>
+      Right after the ding, click the date and time in the menu bar. Notification Center lists recent notifications, and the newest one
+      is usually the cause. A banner can be easy to miss on a second display or behind a full-screen video.
+    </p>
+
+    <h2>2. Turn off notification sounds for one app</h2>
+    <ol>
+      <li>Open System Settings &gt; Notifications.</li>
+      <li>Under Application Notifications, click the app.</li>
+      <li>Turn off <strong>Play sound for notification</strong>.</li>
+    </ol>
+    <p>
+      The banners stay, without the sound. These options are in
+      {' '}<a href="https://support.apple.com/guide/mac-help/notifications-settings-mh40583/mac" rel="noopener">Apple’s Notifications guide</a>.
+      Websites you allowed in your browser can be listed there too.
+    </p>
+
+    <h2>3. Look for a stuck or pressed key</h2>
+    <p>
+      Apple says an <a href="https://support.apple.com/guide/mac-help/change-the-alert-sounds-mchlp2207/mac" rel="noopener">alert sound
+      plays</a> when you try to do something that isn’t allowed. A key held down by crumbs, a book or a second keyboard in a bag can do that
+      over and over. Disconnect other keyboards, press each key once, and clean around any that stick. If it beeps only in Terminal,
+      that is <a href="https://support.apple.com/guide/terminal/if-terminal-beeps-as-you-type-trml35615/mac" rel="noopener">a Terminal
+      setting</a>.
+    </p>
+
+    <h2>4. Check Mail, Messages, Calendar and Reminders</h2>
+    <ul>
+      <li><strong>Mail:</strong> in Mail &gt; Settings &gt; General, set New messages sound to None.</li>
+      <li><strong>Messages:</strong> in Messages &gt; Settings &gt; General, change the received sound or turn off sound effects.</li>
+      <li><strong>Calendar and Reminders:</strong> look for an old repeating event or reminder, or use fix 2 for each app.</li>
+    </ul>
+
+    <h2>5. Find a web page playing sounds in the background</h2>
+    <p>
+      Chat, mail and calendar pages can ding from a tab you forgot. Look for a speaker icon on your browser’s tabs and click it to mute
+      that tab. Not sure which one? Quit the browser for a few minutes and listen.
+    </p>
+
+    <h2>6. Check for a repeating charging chime</h2>
+    <p>
+      If the sound comes while the charger is plugged in, power may be dropping and reconnecting. Try another cable and port, then read
+      {' '}<a href="/blog/macbook-charging-sound">MacBook keeps making the charging sound</a>.
+    </p>
+
+    <h2>7. Lower or change the alert sound itself</h2>
+    <p>
+      In System Settings &gt; Sound, drag Alert volume down, or pick a softer Alert sound. You can also
+      {' '}<a href="/blog/custom-alert-sounds-mac">change the alert sound</a> to one of your own. A pop when you press a volume key is a
+      separate setting: see <a href="/blog/mac-volume-change-sound">turn off the volume change sound</a>.
+    </p>
+
+    <h2>8. Test in a new user account or safe mode</h2>
+    <p>
+      Add a user in System Settings &gt; Users &amp; Groups and use the Mac there for a while. If the ding is gone, an app or login item in
+      your own account plays it. Safe mode is a similar test. On Apple silicon: shut down, hold the power button until startup options
+      appear, select your disk, then hold Shift and click Continue in Safe Mode.
+    </p>
+
+    <h2>Still dinging? When to check hardware</h2>
+    <p>
+      Unplug hubs, docks, drives and other USB devices, then add them back one at a time. If the sound comes even with every app closed and
+      nothing connected, note the time and what was on screen, and contact Apple or a repair shop. Dings missing instead? See
+      {' '}<a href="/blog/mac-notification-sound-not-working">Mac notification sounds not working</a>.
+    </p>
+
+    <h2>Rather have a sound you chose on purpose?</h2>
+    <p>
+      <a href="/">{site.name}</a>{site.description.slice(site.name.length)}{' '}
+      You pick the sounds, from a rolling shop shutter to morning birds. It won’t stop a random ding, but it gives opening your Mac a
+      sound you chose.
+    </p>
+
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p>
+      Spotted a mistake? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will correct it.
+    </p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/blog/macbook-charging-sound">MacBook keeps making the charging sound</a></li>
+      <li><a href="/blog/mac-notification-sound-not-working">Mac notification sound not working</a></li>
+      <li><a href="/blog/custom-alert-sounds-mac">Add custom alert sounds on Mac</a></li>
+      <li><a href="/blog/mac-volume-change-sound">Turn off the Mac volume change sound</a></li>
+      <li><a href="/blog/macbook-high-pitched-noise">MacBook making a high-pitched noise</a></li>
+    </ul>
+  </Prose>
+</Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  :global(.body pre) {
+    overflow-x: auto;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.06);
+    font-size: 14px;
+    white-space: pre-wrap;
+  }
+</style>

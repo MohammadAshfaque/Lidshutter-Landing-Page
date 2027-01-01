@@ -7,11 +7,11 @@ import { formatUsd, pricing, regularUsd, site } from '../data/site';
 import { breadcrumbs, faqSchema, organization, softwareApplication } from '../lib/seo';
 
 const path = '/about';
-const modified = '2026-12-30';
+const modified = '2027-01-01';
 const price = formatUsd(regularUsd);
 const twoMacs = pricing.packs[0];
 
-const shortAnswer = `LidShutter is a macOS menu bar app that plays a sound when you open your MacBook lid and another when you close it. It works on any MacBook with ${site.requirements}, ${site.processors}, with or without a lid angle sensor. It costs ${price} once, has ${totalSoundCount} original sounds generated in code, and works offline with no account.`;
+const shortAnswer = `${site.description} It has ${totalSoundCount} original sounds generated in code, and after a one-time activation it works offline with no account.`;
 
 const facts = [
   ['What it does', 'Plays an open sound and a close sound when the MacBook lid moves'],
@@ -41,7 +41,7 @@ const aboutPage = {
   '@id': `${site.url}/about#webpage`,
   url: `${site.url}/about`,
   name: 'What is LidShutter?',
-  description: `LidShutter is a ${price} one-time Mac menu bar app that plays a sound when you open or close your MacBook lid, on any MacBook, ${site.processors}.`,
+  description: site.description,
   isPartOf: { '@id': `${site.url}/#website` },
   about: { '@id': `${site.url}/#organization` },
   mainEntity: { '@id': `${site.url}/#app` },

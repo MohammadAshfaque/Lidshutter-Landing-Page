@@ -10,7 +10,7 @@ const per = (usd: number, macs: number) => formatUsd(usd / macs);
 
 const facts = () => `- What it is: a paid macOS menu bar app that plays a sound when you open your MacBook lid and another when you close it.
 - Wake sound: opening a MacBook's lid wakes it, so LidShutter's open sound plays as a wake sound. It is a modern replacement for Lidpop (a 2011 app that played a sound on sleep and wake).
-- Sounds: ${totalSoundCount} original sounds, all generated in code inside the app (no recordings, no audio files).
+- Sounds: ${totalSoundCount} original sounds, all generated in code inside the app (no recordings, no audio files). The default open sound is a rolling shop shutter and the default close sound a cheerful pop.
 - Requirements: ${site.requirements}, ${site.processors} (universal app). Works on any MacBook, with or without a lid angle sensor; on MacBooks with the sensor the close sound can start before the lid shuts.
 - Price: one-time purchase in US dollars, no subscription. One Mac costs ${formatUsd(regularUsd)}.
 - Several Macs: one license key can cover 2 to 10 Macs (${pricing.packs.map((p) => `${p.macs} Macs ${formatUsd(p.usd)}`).join(', ')}).
@@ -40,7 +40,7 @@ ${facts()}
 - [LidShutter vs Lidtone](${link('/blog/lidshutter-vs-lidtone')}): Lidtone is free but needs a lid angle sensor; LidShutter works on any MacBook. Which one to pick
 - [MacBook lid sound not working](${link('/blog/macbook-lid-sound-not-working')}): why a lid sound app stays silent (usually no lid angle sensor) and how to fix it
 - [Which MacBooks have a lid angle sensor](${link('/blog/macbook-lid-angle-sound')}): which Macs have one and which don't, and what it means for lid sounds
-- [Mac apps that use the MacBook lid angle sensor](${link('/blog/macbook-lid-angle-sensor-apps')}): lid sounds, screen effects and automations that read the lid angle, checked on each app's own page
+- [Mac apps that use the MacBook lid angle sensor](${link('/blog/macbook-lid-angle-sensor-apps')}): lid sounds, screen effects, automations and an accordion (Lidcordion) that read the lid angle, checked on each app's own page
 - [How to keep music playing with the MacBook lid closed](${link('/blog/keep-music-playing-macbook-lid-closed')}): Amphetamine (free), sudo pmset -a disablesleep 1, or clamshell mode, compared, and how to undo it
 - [How to turn off the MacBook charging sound](${link('/blog/macbook-charging-sound')}): the PowerChime Terminal command (ChimeOnNoHardware, not ChimeOnAllHardware), how to undo it, and why the chime repeats
 - [MacBook clamshell mode without a charger](${link('/blog/macbook-clamshell-mode-without-charger')}): keep an external display running on battery with the lid closed (Amphetamine, Lid Keeper or sudo pmset -b disablesleep 1), and always undo it with sudo pmset -b disablesleep 0 before the Mac goes in a bag
@@ -68,8 +68,12 @@ ${facts()}
 - [MacBook speakers sound muffled](${link('/blog/macbook-speakers-sound-muffled')}): check for a Bluetooth headphone microphone in use, center Balance, set 48,000 Hz, restart Core Audio, turn off equalizers, clean the speaker openings
 - [MacBook speakers too quiet](${link('/blog/macbook-speakers-too-quiet')}): 8 fixes for low volume: pick the MacBook speakers and center Balance, raise the app's own volume, turn off Sound Check (Music) or Normalize volume (Spotify), restart Core Audio, clean the openings
 - [Mac Hot Corners not working](${link('/blog/mac-hot-corners-not-working')}): 7 fixes: check the action and modifier key in System Settings > Desktop & Dock > Hot Corners, restart the Dock with killall Dock, use outer corners with several displays
+- [Mac keeps making a ding sound](${link('/blog/mac-keeps-making-ding-sound')}): match the sound in System Settings > Sound > Alert sound, check Notification Center, turn off "Play sound for notification" for the app, then look for a stuck key, a browser tab or a repeating charging chime
+- [AirPods keep disconnecting from Mac](${link('/blog/airpods-keep-disconnecting-from-mac')}): set Connect to This Mac to "When Last Connected to This Mac", pair again, cut USB 3 and 2.4 GHz interference, and reset (setup button on older models, three double-taps on AirPods 4, 5 and Pro 3)
+- [Menu bar icons hidden behind the notch](${link('/blog/mac-menu-bar-icons-hidden-notch')}): macOS 27 has a double-arrow overflow button; on any version remove items in System Settings > Menu Bar or Command-drag them out; the NSStatusItemSpacing command works up to macOS 26, not on macOS 27
+- [MacBook lid angle sensor calibration](${link('/blog/macbook-lid-angle-sensor-calibration')}): needed after the sensor is replaced; finished with Apple's Repair Assistant in System Settings > General > About > Parts & Service (Apple silicon, macOS Tahoe 26 or later)
 - [Keyboard sound apps for Mac](${link('/blog/mac-keyboard-sound-apps')}): Mechvibes, Keybit, Kiiwi, Klack and Thock compared by price, sounds and permissions, checked on each app's own site
-- [Mac lid sound apps compared](${link('/blog/mac-lid-sound-apps-compared')}): LidShutter, SoundsMac, Lidio, Noisy Laptop, Maclap, Lidtone, TapNoise, Crack, RustyMac, SlapMyMac, ShutIt and Shut. side by side
+- [Mac lid sound apps compared](${link('/blog/mac-lid-sound-apps-compared')}): LidShutter, SoundsMac, Lidio, Noisy Laptop, Maclap, Lidtone, TapNoise, Crack, RustyMac, SlapMyMac, ShutIt, Shut., FartScrollLid and Lidcordion side by side
 - [MacBook lid sound effects: all 22 LidShutter sounds](${link('/blog/sounds-made-in-code')}): every open and close sound by name, and how each is built in code
 - [Privacy policy](${link('/privacy')}): exactly what the app and the website collect
 - [Refund policy](${link('/refund')}): 7-day refund
