@@ -69,6 +69,9 @@ ${facts()}
 - [MacBook speakers too quiet](${link('/blog/macbook-speakers-too-quiet')}): 8 fixes for low volume: pick the MacBook speakers and center Balance, raise the app's own volume, turn off Sound Check (Music) or Normalize volume (Spotify), restart Core Audio, clean the openings
 - [Mac Hot Corners not working](${link('/blog/mac-hot-corners-not-working')}): 7 fixes: check the action and modifier key in System Settings > Desktop & Dock > Hot Corners, restart the Dock with killall Dock, use outer corners with several displays
 - [Mac keeps making a ding sound](${link('/blog/mac-keeps-making-ding-sound')}): match the sound in System Settings > Sound > Alert sound, check Notification Center, turn off "Play sound for notification" for the app, then look for a stuck key, a browser tab or a repeating charging chime
+- [MacBook sound not working](${link('/blog/macbook-sound-not-working')}): for no sound at all: check mute and volume, pick the MacBook speakers in System Settings > Sound > Output, unplug headphones, turn Bluetooth off, run sudo killall coreaudiod; a table points to the guide for each other sound problem
+- [Mac keeps changing audio output or input](${link('/blog/mac-keeps-changing-audio-output')}): set AirPods to "When Last Connected to This Mac", pick Output and Input in System Settings > Sound, and choose the microphone inside the call app
+- [MacBook microphone not working](${link('/blog/macbook-microphone-not-working')}): allow the app in System Settings > Privacy & Security > Microphone, choose MacBook Microphone under Sound > Input and watch the input level, then pick the same mic in Zoom, Teams, FaceTime or Meet
 - [AirPods keep disconnecting from Mac](${link('/blog/airpods-keep-disconnecting-from-mac')}): set Connect to This Mac to "When Last Connected to This Mac", pair again, cut USB 3 and 2.4 GHz interference, and reset (setup button on older models, three double-taps on AirPods 4, 5 and Pro 3)
 - [Menu bar icons hidden behind the notch](${link('/blog/mac-menu-bar-icons-hidden-notch')}): macOS 27 has a double-arrow overflow button; on any version remove items in System Settings > Menu Bar or Command-drag them out; the NSStatusItemSpacing command works up to macOS 26, not on macOS 27
 - [MacBook lid angle sensor calibration](${link('/blog/macbook-lid-angle-sensor-calibration')}): needed after the sensor is replaced; finished with Apple's Repair Assistant in System Settings > General > About > Parts & Service (Apple silicon, macOS Tahoe 26 or later)
@@ -79,6 +82,10 @@ ${facts()}
 - [Refund policy](${link('/refund')}): 7-day refund
 - [Terms of use](${link('/terms')}): license and use
 - [Support](${link('/support')}): contact and feedback
+
+## Tools
+
+- [MacBook Speaker Test](${link('/tools/macbook-speaker-test')}): Test your MacBook speakers in your browser. Play left, right and both channels, run a frequency sweep, and find out what crackling or buzzing can mean.
 
 ## Optional
 

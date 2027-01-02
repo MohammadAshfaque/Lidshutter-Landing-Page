@@ -1,0 +1,186 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { site } from '../../data/site';
+import { displayDate, posts } from '../../data/posts';
+
+const post = posts.audioSwitching;
+const { path, headline, summary } = post;
+
+// Checked on January 2, 2027. From Apple: switching with a display connected (guide/mac-help/mh35883), what happens when the selected
+// device disconnects (guide/audio-midi-setup/ams0c519de39), AirPods automatic switching (en-us/104988), Bluetooth microphones lowering
+// quality (en-us/102217) and the FaceTime Video menu (guide/facetime/fctm26739220). Apple doesn't document one rule for which device
+// wins, so "the newest one" is worded as what usually happens. Restarting coreaudiod is an owner-reported fix.
+const restartAudio = 'sudo killall coreaudiod';
+
+const faqs = [
+  {
+    q: "Can I set a priority order for audio devices on Mac?",
+    a: "Not in System Settings. macOS usually moves to the device that connected most recently. You can pick the output each time in Sound settings or from the menu bar, or use a third-party audio switcher app.",
+  },
+  {
+    q: "Why does my Mac switch to my AirPods when I’m not using them?",
+    a: "AirPods move between Apple devices signed in to the same Apple Account. Set Connect to This Mac to When Last Connected to This Mac in the AirPods’ Bluetooth settings on your Mac.",
+  },
+  {
+    q: "Why does my Mac keep switching the microphone to my AirPods?",
+    a: "When you connect AirPods, macOS often picks their mic as the input too. Choose MacBook Microphone in System Settings > Sound > Input, or in your call app, which also keeps your AirPods sounding clear.",
+  },
+];
+---
+
+<Base
+  title="Mac Keeps Changing Audio Output or Input? How to Stop It"
+  description={summary}
+  home={false}
+  schema={[
+    organization,
+    article(post),
+    faqSchema(faqs),
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: headline, path },
+    ]),
+  ]}
+>
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
+    <p>
+      <strong>Short answer: macOS usually switches sound to the device that connected most recently, such as AirPods, a monitor with
+      speakers or a headset, and AirPods can also move themselves between your Apple devices.</strong> To stop it, set your AirPods to
+      connect to this Mac only when last connected to it, pick the output and input you want in System Settings &gt; Sound, and choose the
+      microphone inside your call app.
+    </p>
+
+    <h2>Why does my Mac change the audio output by itself?</h2>
+    <ul>
+      <li><strong>Something connected:</strong> AirPods, a headset, a dock or a monitor with speakers. macOS often moves to it.</li>
+      <li>
+        <strong>Something disconnected:</strong> if the device you chose goes away, Apple says macOS
+        {' '}<a href="https://support.apple.com/guide/audio-midi-setup/if-audio-switches-to-a-different-device-ams0c519de39/mac" rel="noopener">switches
+        to another available one</a>.
+      </li>
+      <li><strong>An app did it:</strong> call apps and audio tools can choose their own speaker and microphone.</li>
+    </ul>
+
+    <h2>1. Stop AirPods switching to this Mac automatically</h2>
+    <ol>
+      <li>Put your AirPods in your ears and connect them to the Mac.</li>
+      <li>Open System Settings &gt; Bluetooth and click the Info button next to them.</li>
+      <li>Select Audio &amp; Routing, if you see it.</li>
+      <li>Set <strong>Connect to This Mac</strong> to <strong>When Last Connected to This Mac</strong>.</li>
+    </ol>
+    <p>
+      These are <a href="https://support.apple.com/en-us/104988" rel="noopener">Apple’s steps</a>. If the AirPods drop out instead of
+      switching, see <a href="/blog/airpods-keep-disconnecting-from-mac">AirPods keep disconnecting from Mac</a>.
+    </p>
+
+    <h2>2. Monitor or TV took the sound? Pick the output again</h2>
+    <p>
+      Open System Settings &gt; Sound, click Output and select the device you want. With a display connected, your choice can jump back while
+      headphones or external speakers are plugged in. Apple’s fix is to
+      {' '}<a href="https://support.apple.com/guide/mac-help/mh35883/mac" rel="noopener">unplug them first</a>, then select the display. Silent
+      after switching? See <a href="/blog/macbook-no-sound-when-connected-to-monitor">MacBook no sound on a TV or monitor</a>.
+    </p>
+
+    <h2>3. Mac keeps switching the microphone to AirPods</h2>
+    <ol>
+      <li>In System Settings &gt; Sound, click Input and select your MacBook microphone.</li>
+      <li>In Zoom or Teams, open the audio or device settings and pick the same microphone there.</li>
+      <li>
+        In FaceTime, open the <strong>Video</strong> menu and
+        {' '}<a href="https://support.apple.com/guide/facetime/choose-a-camera-or-microphone-fctm26739220/mac" rel="noopener">choose the
+        microphone</a>.
+      </li>
+    </ol>
+    <p>
+      This helps the sound too: <a href="/blog/macbook-speakers-sound-muffled">a Bluetooth microphone in use makes audio muffled</a>.
+    </p>
+
+    <h2>4. Forget Bluetooth devices you no longer use</h2>
+    <p>
+      An old speaker or headset can connect as soon as it is switched on nearby. In System Settings &gt; Bluetooth, click the Info button
+      next to it and choose Forget This Device. You can pair it again later.
+    </p>
+
+    <h2>5. Check apps that change audio devices</h2>
+    <p>
+      Quit audio switchers, equalizers, virtual audio devices and call apps one at a time, and see if the switching stops. Look for them in
+      System Settings &gt; General &gt; Login Items &amp; Extensions too, because they may start with your Mac.
+    </p>
+
+    <h2>6. Restart Core Audio</h2>
+    <p>If the output changes at random or the list looks wrong, restart the part of macOS that handles sound. It asks for your password:</p>
+    <pre><code>{restartAudio}</code></pre>
+    <p>Sound stops in every app for a moment, so finish calls first. Then pick your output and input again.</p>
+
+    <h2>7. Set the device in Audio MIDI Setup and test a new user account</h2>
+    <p>
+      Open Audio MIDI Setup (Applications &gt; Utilities), Control-click the device you want, and choose
+      {' '}<a href="https://support.apple.com/guide/audio-midi-setup/set-up-audio-devices-ams59f301fda/mac" rel="noopener">Use This Device For
+      Sound Output</a> or Sound Input. Still switching? Add a user in System Settings &gt; Users &amp; Groups and test there. If it
+      behaves, the cause is an app or setting in your own account.
+    </p>
+
+    <h2>Mac volume keeps changing on its own?</h2>
+    <p>
+      It may be the same problem: your Mac keeps a separate volume for each output, so the level can jump when the device changes. Some
+      AirPods and Bluetooth speakers also have their own volume controls, and a touch on them changes the level on your Mac. Check which
+      device is selected under Output before you touch the volume. If the slider won’t move, see
+      {' '}<a href="/blog/macbook-volume-greyed-out">MacBook volume greyed out</a>.
+    </p>
+
+    <p>
+      Steps checked: compared with Apple’s guides on January 2, 2027. Main source:
+      {' '}<a href="https://support.apple.com/guide/mac-help/mh35883/mac" rel="noopener">If your Mac switches to a different audio device</a>,
+      from Apple.
+    </p>
+
+    <h2>Like a sound you chose?</h2>
+    <p>
+      <a href="/">{site.name}</a>{site.description.slice(site.name.length)}{' '}
+      It won’t stop your Mac switching devices.
+    </p>
+
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p>
+      Spotted a mistake? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will correct it.
+    </p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/blog/macbook-sound-not-working">MacBook sound not working</a></li>
+      <li><a href="/blog/airpods-keep-disconnecting-from-mac">AirPods keep disconnecting from Mac</a></li>
+      <li><a href="/blog/macbook-no-sound-when-connected-to-monitor">MacBook has no sound on a TV or monitor</a></li>
+      <li><a href="/blog/macbook-microphone-not-working">MacBook microphone not working</a></li>
+      <li><a href="/blog/macbook-speakers-sound-muffled">MacBook sound muffled</a></li>
+    </ul>
+  </Prose>
+</Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  :global(.body pre) {
+    overflow-x: auto;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.06);
+    font-size: 14px;
+    white-space: pre-wrap;
+  }
+</style>

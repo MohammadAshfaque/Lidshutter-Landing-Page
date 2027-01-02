@@ -14,6 +14,17 @@ const { path, headline, summary } = post;
 const checked = 'December 6, 2026';
 const lidtoneUrl = 'https://eren.click/en/lidtone';
 
+// Lidcordion facts come from its GitHub page (README), read on the date below.
+const lidcordionChecked = 'January 2, 2027';
+const lidcordionUrl = 'https://github.com/nithinaru/lidcordion';
+const three = [
+  { label: 'What it does', lidshutter: 'Plays a sound when the lid opens or closes', lidtone: 'Sounds that follow the lid’s movement', lidcordion: 'Plays accordion notes as you move the lid' },
+  { label: 'Needs a lid angle sensor', lidshutter: 'No', lidtone: 'Yes', lidcordion: 'Yes' },
+  { label: 'Minimum macOS', lidshutter: '13 Ventura', lidtone: '14 Sonoma', lidcordion: '14 Sonoma' },
+  { label: 'Price', lidshutter: `${formatUsd(regularUsd)} once`, lidtone: 'Free (pay what you want, $1 or more)', lidcordion: 'Free, open source' },
+  { label: 'Where to get it', lidshutter: 'lidshutter.com', lidtone: 'eren.click/en/lidtone', lidcordion: 'github.com/nithinaru/lidcordion' },
+];
+
 const rows = [
   { label: 'Price', lidshutter: `${formatUsd(regularUsd)} once`, lidtone: 'Free (pay what you want, $1 or more)' },
   { label: 'Open sound', lidshutter: 'Yes', lidtone: 'Yes, shaped by how the lid moves' },
@@ -38,6 +49,10 @@ const faqs = [
   {
     q: 'What is the best Lidtone alternative?',
     a: `On a MacBook without a lid angle sensor, or on macOS 13, LidShutter: it plays an open and a close sound on any MacBook with ${site.requirements}, ${site.processors}, for ${formatUsd(regularUsd)} once. For a free close sound on any MacBook, Maclap.`,
+  },
+  {
+    q: 'Is Lidcordion a lid sound app like LidShutter?',
+    a: 'Not quite. Lidcordion is a free, open-source app that plays accordion notes as you move the MacBook lid, and it needs a lid angle sensor. LidShutter plays a sound when you open or close the lid, on any MacBook with macOS 13 Ventura or later, with or without a lid angle sensor.',
   },
 ];
 ---
@@ -107,6 +122,28 @@ const faqs = [
       </li>
       <li>You want to add your own opening sound (up to 3 seconds).</li>
     </ul>
+
+    <h2>What about Lidcordion?</h2>
+    <p>
+      <a href={lidcordionUrl} rel="noopener">Lidcordion</a> is a free, open-source app that turns your MacBook lid into an accordion: you
+      move the lid like bellows and it plays notes. It needs a MacBook with a lid angle sensor and macOS 14 Sonoma or later, and its page
+      explains how to build it from the code with Apple’s developer tools. It is a fun instrument, not a lid open or close sound.
+    </p>
+    <p>
+      If you want a sound every time you open or close your MacBook, including Macs without a lid angle sensor, LidShutter does that.
+      Lidtone plays sounds that follow the lid’s movement on MacBooks with the sensor.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th></th><th>LidShutter</th><th>Lidtone</th><th>Lidcordion</th></tr>
+        </thead>
+        <tbody>
+          {three.map((r) => <tr><td>{r.label}</td><td>{r.lidshutter}</td><td>{r.lidtone}</td><td>{r.lidcordion}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <p>Lidcordion checked on its GitHub page on {lidcordionChecked}.</p>
 
     <h2>Questions</h2>
     {

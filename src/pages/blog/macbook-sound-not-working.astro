@@ -1,0 +1,164 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { site } from '../../data/site';
+import { displayDate, posts } from '../../data/posts';
+
+const post = posts.soundNotWorking;
+const { path, headline, summary } = post;
+
+// Checked on January 2, 2027. Output, mute and centered balance: Apple's laptop sound troubleshooting page (en-in/117314). Apple
+// Diagnostics: en-us/102550. Restarting coreaudiod is an owner-reported fix, not an Apple step. This page covers no sound at all; each
+// other sound problem has its own guide, linked from the table.
+const restartAudio = 'sudo killall coreaudiod';
+
+const symptoms = [
+  { notice: 'Dull or muffled', guide: 'MacBook speakers sound muffled', href: '/blog/macbook-speakers-sound-muffled' },
+  { notice: 'Too quiet at full volume', guide: 'MacBook speakers too quiet', href: '/blog/macbook-speakers-too-quiet' },
+  { notice: 'Popping, crackling or buzzing', guide: 'MacBook speakers popping or buzzing', href: '/blog/macbook-speaker-popping-sound' },
+  { notice: 'Only one side plays', guide: 'MacBook one speaker not working', href: '/blog/macbook-one-speaker-not-working' },
+  { notice: 'Silent on a TV or monitor', guide: 'No sound over HDMI', href: '/blog/macbook-no-sound-when-connected-to-monitor' },
+  { notice: 'Wired headphones silent', guide: 'Headphone jack not working', href: '/blog/macbook-headphone-jack-not-working' },
+  { notice: 'Volume slider greyed out', guide: 'MacBook volume greyed out', href: '/blog/macbook-volume-greyed-out' },
+  { notice: 'Output changes by itself', guide: 'Mac keeps changing audio output', href: '/blog/mac-keeps-changing-audio-output' },
+  { notice: 'Microphone doesn’t work', guide: 'MacBook microphone not working', href: '/blog/macbook-microphone-not-working' },
+];
+
+const faqs = [
+  {
+    q: "Why is there no sound on my MacBook?",
+    a: "Usually the Mac is muted, or it is sending sound to another device such as headphones, a monitor or a Bluetooth speaker. Open System Settings > Sound > Output, select your MacBook speakers, make sure Mute is off and turn the volume up.",
+  },
+  {
+    q: "Why do my MacBook speakers not work but headphones do?",
+    a: "First make sure the MacBook speakers are selected in System Settings > Sound > Output with the headphones unplugged. If they stay silent in every app and in safe mode, the speakers may need a repair.",
+  },
+  {
+    q: "Why is my MacBook sound not working after an update?",
+    a: "An update can leave the audio service stuck, change the selected output, or clash with an older audio driver. Check Output, restart Core Audio, then restart the Mac and update or remove audio apps.",
+  },
+];
+---
+
+<Base
+  title="MacBook Sound Not Working? Find Your Fix in 2 Minutes"
+  description={summary}
+  home={false}
+  schema={[
+    organization,
+    article(post),
+    faqSchema(faqs),
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: headline, path },
+    ]),
+  ]}
+>
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
+    <p>
+      <strong>Short answer: check that the Mac isn’t muted, then pick your MacBook speakers in System Settings &gt; Sound &gt;
+      Output.</strong> Unplug headphones and turn off Bluetooth for a moment, so sound can’t go somewhere else. Still silent? Restart Core
+      Audio with one Terminal command, then restart the Mac.
+    </p>
+
+    <h2>Quick checks: mute, volume, Output</h2>
+    <ol>
+      <li>Press the volume up key a few times.</li>
+      <li>Unplug headphones, hubs and displays, and turn Bluetooth off in Control Center.</li>
+      <li>Open System Settings &gt; Sound and click Output. Select your MacBook speakers, make sure Mute is off, and center Balance.</li>
+      <li>Play something in two apps. If only one is silent, check the volume or mute button inside that app or browser tab.</li>
+    </ol>
+    <p>
+      Then play each side with our free <a href="/tools/macbook-speaker-test">MacBook speaker test</a>. If you hear it, the speakers work and
+      the problem is in an app.
+    </p>
+
+    <h2>Restart Core Audio</h2>
+    <p>Core Audio is the part of macOS that plays sound, and it can get stuck. This restarts it, and asks for your password:</p>
+    <pre><code>{restartAudio}</code></pre>
+    <p>macOS starts it again by itself. Quit and reopen the app you were using. Prefer not to use Terminal? Restart the Mac instead.</p>
+
+    <h2>No sound after a macOS update</h2>
+    <ul>
+      <li>Check Output again, in case your choice changed.</li>
+      <li>Restart the Mac once more, then look for a newer update in System Settings &gt; General &gt; Software Update.</li>
+      <li>Update or remove equalizers, virtual audio devices and old audio drivers, which may not work with the new macOS.</li>
+      <li>
+        Test in safe mode. On Apple silicon: shut down, hold the power button until startup options appear, select your disk, then hold
+        Shift and click Continue in Safe Mode. If sound works there, something you installed is the cause.
+      </li>
+    </ul>
+
+    <h2>Which sound problem do you have?</h2>
+    <p>If you hear something, but it isn’t right, go straight to the guide for it.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>What you notice</th><th>Guide</th></tr>
+        </thead>
+        <tbody>
+          {symptoms.map((s) => <tr><td>{s.notice}</td><td><a href={s.href}>{s.guide}</a></td></tr>)}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>When it’s a hardware fault</h2>
+    <p>
+      Suspect the speakers if they stay silent in every app and in safe mode while headphones work, or if it began after a spill, a drop or a
+      repair. Run <a href="https://support.apple.com/en-us/102550" rel="noopener">Apple Diagnostics</a>, then contact Apple or a repair shop.
+      Back up your Mac before you hand it over.
+    </p>
+    <p>
+      Steps checked: compared with Apple’s support pages on January 2, 2027. Source:
+      {' '}<a href="https://support.apple.com/en-in/117314" rel="noopener">Mac laptops: troubleshooting sound issues</a>, from Apple.
+    </p>
+
+    <h2>Speakers back?</h2>
+    <p>
+      <a href="/">{site.name}</a>{site.description.slice(site.name.length)}{' '}
+      It won’t repair speakers.
+    </p>
+
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p>
+      Spotted a mistake? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will correct it.
+    </p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/tools/macbook-speaker-test">MacBook speaker test: left, right and sweep</a></li>
+      <li><a href="/blog/mac-keeps-changing-audio-output">Mac keeps changing audio output or input</a></li>
+      <li><a href="/blog/macbook-one-speaker-not-working">Only one MacBook speaker working</a></li>
+      <li><a href="/blog/mac-notification-sound-not-working">Mac notification sound not working</a></li>
+      <li><a href="/blog/macbook-lid-sound-not-working">Lid sound app not working</a></li>
+    </ul>
+  </Prose>
+</Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  :global(.body pre) {
+    overflow-x: auto;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.06);
+    font-size: 14px;
+    white-space: pre-wrap;
+  }
+</style>

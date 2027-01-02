@@ -1,0 +1,192 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { article, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { site } from '../../data/site';
+import { displayDate, posts } from '../../data/posts';
+
+const post = posts.micNotWorking;
+const { path, headline, summary } = post;
+
+// Checked on January 2, 2027. From Apple: microphone permission (en-us/102071, guide/mac-help/mchla1b1e1fe), input settings
+// (guide/mac-help/mchlp2567), the input level test (en-in/117314), the lid cut-off on Apple silicon and T2 Macs (guide/security/secbbd20b00b)
+// and FaceTime's Video menu (guide/facetime/fctm26739220). Zoom: KB0062765. Teams: "My microphone isn't working in Microsoft Teams".
+// Meet: answer 10409699. "Input volume" and "Input level" were read in macOS 27.3. Discord's help page couldn't be read, so its menus
+// aren't named. tccutil: its own manual page. Restarting coreaudiod is an owner-reported fix.
+const resetMic = 'tccutil reset Microphone';
+const restartAudio = 'sudo killall coreaudiod';
+
+const faqs = [
+  {
+    q: "Why is my MacBook microphone not working on Zoom?",
+    a: "Zoom needs permission in System Settings > Privacy & Security > Microphone, and the right mic picked in Zoom > Settings > Audio. Turn Zoom on in that list, restart Zoom, and choose MacBook Microphone.",
+  },
+  {
+    q: "Why did my MacBook mic stop working after an update?",
+    a: "After an update, apps sometimes need microphone permission again. Check Privacy & Security > Microphone, then restart Core Audio or the Mac.",
+  },
+  {
+    q: "Does the MacBook microphone work with the lid closed?",
+    a: "No, not on a MacBook with Apple silicon or an Apple T2 chip. They turn the built-in microphone off when the lid is closed. Use an external or headset mic instead.",
+  },
+];
+---
+
+<Base
+  title="MacBook Mic Not Working? Fix It in Zoom, Teams & FaceTime"
+  description={summary}
+  home={false}
+  schema={[
+    organization,
+    article(post),
+    faqSchema(faqs),
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: headline, path },
+    ]),
+  ]}
+>
+  <Prose eyebrow="Blog" title={headline} updated={displayDate(post.modified)}>
+    <p>
+      <strong>Short answer: most MacBook microphone problems are a permission or input setting.</strong> Open System Settings &gt; Privacy
+      &amp; Security &gt; Microphone and turn on the app you’re using. Then open System Settings &gt; Sound &gt; Input, choose MacBook
+      Microphone and speak to see the level move. If your lid is closed, the built-in mic is off by design.
+    </p>
+
+    <h2>Quick check: is it the Mac or the app?</h2>
+    <p>Open System Settings &gt; Sound, click Input, select your MacBook microphone and speak.</p>
+    <ul>
+      <li><strong>Input level moves:</strong> the microphone works. The problem is in the app, so try fixes 1 and 3.</li>
+      <li><strong>Input level stays still:</strong> the Mac isn’t hearing you. Start with fix 2, then fixes 4 to 8.</li>
+    </ul>
+
+    <h2>1. Allow the app in Privacy &amp; Security</h2>
+    <ol>
+      <li>Quit the app.</li>
+      <li>Open System Settings &gt; Privacy &amp; Security and click <strong>Microphone</strong>.</li>
+      <li>Turn on the switch for the app. For calls in a web page, turn on your browser.</li>
+      <li>Open the app and try again.</li>
+    </ol>
+    <p>
+      These are <a href="https://support.apple.com/en-us/102071" rel="noopener">Apple’s steps</a>. If the app isn’t in the list, it hasn’t
+      asked for the microphone yet: start a call or a recording in it, and click Allow.
+    </p>
+
+    <h2>2. Choose MacBook Microphone and raise the input volume</h2>
+    <p>
+      In System Settings &gt; Sound &gt; Input, select your MacBook microphone, not a display, a headset or an iPhone. Drag
+      {' '}<strong>Input volume</strong> up and speak normally. Aim for an input level that moves well with your voice.
+    </p>
+
+    <h2>3. Pick the microphone inside the app</h2>
+    <p>Call apps can use a different microphone from the one in Sound settings.</p>
+    <ul>
+      <li>
+        <strong>Zoom:</strong> click your profile picture, then Settings &gt; Audio. Choose the microphone and click
+        {' '}<a href="https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0062765" rel="noopener">Test microphone</a>.
+      </li>
+      <li>
+        <strong>Microsoft Teams:</strong> open Settings and more &gt; Settings &gt; Devices, choose the microphone, then use
+        {' '}<a href="https://support.microsoft.com/en-us/office/my-microphone-isn-t-working-in-microsoft-teams-666d1123-9dd0-4a31-ad2e-a758b204f33a" rel="noopener">Make
+        a test call</a>.
+      </li>
+      <li>
+        <strong>FaceTime:</strong> open the
+        {' '}<a href="https://support.apple.com/guide/facetime/choose-a-camera-or-microphone-fctm26739220/mac" rel="noopener">Video menu</a> and
+        choose the microphone.
+      </li>
+      <li>
+        <strong>Google Meet:</strong> click the
+        {' '}<a href="https://support.google.com/meet/answer/10409699" rel="noopener">arrow next to the microphone icon</a>. If Meet can’t
+        hear you at all, allow the microphone for the site in your browser, and the browser itself in fix 1.
+      </li>
+      <li><strong>Discord and others:</strong> find the voice or audio settings in the app and choose the input device there.</li>
+    </ul>
+    <p>Check the simple one too: the mute button in the call, and on your headset.</p>
+
+    <h2>4. Lid closed? The built-in mic turns off</h2>
+    <p>
+      That is normal on every MacBook with Apple silicon or a T2 chip. Open the lid, or see
+      {' '}<a href="/blog/macbook-microphone-when-lid-closed">how to use a microphone with the lid closed</a>.
+    </p>
+
+    <h2>5. Disconnect Bluetooth headsets that grab the input</h2>
+    <p>
+      AirPods or a headset in another room can still be the selected microphone. Turn Bluetooth off in Control Center and test again. If
+      the input keeps changing by itself, see <a href="/blog/mac-keeps-changing-audio-output">Mac keeps changing audio output or input</a>.
+    </p>
+
+    <h2>6. Restart Core Audio</h2>
+    <p>This restarts the part of macOS that handles sound, and asks for your password:</p>
+    <pre><code>{restartAudio}</code></pre>
+    <p>Sound cuts out for a moment in every app. Quit and reopen the app you were using. Restarting the Mac does the same job.</p>
+
+    <h2>7. Microphone stopped working after a macOS update</h2>
+    <p>
+      Check the switch in fix 1 again, even if it looks on: turn it off and back on. Then update the app itself. Still stuck? This makes
+      every app ask for the microphone again the next time it needs it:
+    </p>
+    <pre><code>{resetMic}</code></pre>
+    <p>Click Allow when each app asks. Also remove old audio drivers and virtual audio devices that don’t support your macOS version.</p>
+
+    <h2>8. Test in safe mode, then check for a hardware fault</h2>
+    <p>
+      On Apple silicon: shut down, hold the power button until startup options appear, select your disk, then hold Shift and click Continue
+      in Safe Mode. If the input level moves there, something you installed is the cause. If it stays still, run
+      {' '}<a href="https://support.apple.com/en-us/102550" rel="noopener">Apple Diagnostics</a> and contact Apple or a repair shop,
+      especially after a spill or a drop. A USB or headset microphone keeps you going until then.
+    </p>
+
+    <p>
+      Steps checked: compared with Apple, Zoom, Microsoft and Google help pages on January 2, 2027. Main source:
+      {' '}<a href="https://support.apple.com/guide/mac-help/control-access-to-the-microphone-on-mac-mchla1b1e1fe/mac" rel="noopener">Control
+      access to the microphone on Mac</a>, from Apple.
+    </p>
+
+    <h2>A sound for your lid</h2>
+    <p>
+      <a href="/">{site.name}</a>{site.description.slice(site.name.length)}{' '}
+      It doesn’t use the microphone, and it won’t fix one.
+    </p>
+
+    <h2>Questions</h2>
+    {
+      faqs.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))
+    }
+
+    <p>
+      Spotted a mistake? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> and we will correct it.
+    </p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/blog/macbook-microphone-when-lid-closed">MacBook microphone not working with the lid closed</a></li>
+      <li><a href="/blog/mac-keeps-changing-audio-output">Mac keeps changing audio output or input</a></li>
+      <li><a href="/blog/macbook-sound-not-working">MacBook sound not working</a></li>
+      <li><a href="/blog/macbook-headphone-jack-not-working">MacBook headphone jack not working</a></li>
+    </ul>
+  </Prose>
+</Base>
+
+<style>
+  :global(.body h3) {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  :global(.body pre) {
+    overflow-x: auto;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.06);
+    font-size: 14px;
+    white-space: pre-wrap;
+  }
+</style>

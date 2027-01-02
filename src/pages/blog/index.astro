@@ -46,6 +46,9 @@ const groups = [
       { ...posts.headphoneJack, blurb: 'Wired headphones silent or not showing up? Eight fixes, from the plug and lint to signs of a broken jack.' },
       { ...posts.oneSpeaker, blurb: 'Left or right side silent? Check Balance, run a stereo test, and tell a setting from a dead speaker.' },
       { ...posts.bluetoothDelay, blurb: 'Sound behind the picture on AirPods or a speaker? A 60-second test, then seven fixes.' },
+      { ...posts.soundNotWorking, blurb: 'No sound at all? Quick checks for mute and Output, one Terminal command, and a table that points to the right guide.' },
+      { ...posts.audioSwitching, blurb: 'Sound jumping to AirPods, a monitor or the wrong mic? Why macOS switches, and seven ways to stop it.' },
+      { ...posts.micNotWorking, blurb: 'Nobody can hear you? Eight fixes, from the privacy switch to the mic setting in Zoom, Teams and FaceTime.' },
       { ...posts.airpodsDisconnect, blurb: 'AirPods dropping out or jumping to your iPhone? Nine fixes, from automatic switching to a full reset.' },
       { ...posts.dingSound, blurb: 'Random ding with nothing on screen? Match the sound, find the app or key behind it, and stop it.' },
       { ...posts.highPitched, blurb: 'Whine, hiss or buzz? Tell coil whine, fan, charger and speaker noise apart, and quiet it.' },
@@ -70,6 +73,7 @@ const groups = [
 
 // "Mac sound problem? Find your fix": one row per symptom. The same list goes into the search-engine data below.
 const fixes = [
+  { hear: 'No sound at all', name: 'MacBook sound not working', post: posts.soundNotWorking },
   { hear: 'Charging sound keeps repeating', name: 'MacBook keeps making the charging sound', post: posts.chargingSound },
   { hear: 'No sound on a TV or monitor', name: 'MacBook no sound on a TV or monitor', post: posts.monitorNoSound },
   { hear: 'Headphones not detected', name: 'MacBook headphone jack not working', post: posts.headphoneJack },
@@ -80,6 +84,8 @@ const fixes = [
   { hear: 'High-pitched whine', name: 'MacBook high-pitched noise', post: posts.highPitched },
   { hear: 'Volume control greyed out', name: 'MacBook volume greyed out', post: posts.volumeGreyed },
   { hear: 'Random ding or chime', name: 'Mac keeps making a ding sound', post: posts.dingSound },
+  { hear: 'Sound or mic switches by itself', name: 'Mac keeps changing audio output or input', post: posts.audioSwitching },
+  { hear: 'Microphone not working', name: 'MacBook microphone not working', post: posts.micNotWorking },
   { hear: 'AirPods keep disconnecting', name: 'AirPods keep disconnecting from Mac', post: posts.airpodsDisconnect },
   { hear: 'No notification sound', name: 'Mac notification sound not working', post: posts.notificationSound },
   { hear: 'Bluetooth audio lags behind video', name: 'MacBook Bluetooth audio delay', post: posts.bluetoothDelay },

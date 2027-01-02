@@ -20,8 +20,8 @@ const faqs = [
     a: 'Common reasons are an equalizer or sound effect in one app, a Balance slider that moved, a stuck audio service, or covered or dusty speaker openings. If only Bluetooth headphones sound muffled, an app is probably using their microphone.',
   },
   {
-    q: 'Why does Mac sound get muffled when I join a call with Bluetooth headphones?',
-    a: 'Bluetooth headphones switch to a lower-quality mode while their microphone is in use. In System Settings > Sound > Input, select the MacBook microphone instead, and the sound should improve.',
+    q: 'Why is the sound in my Bluetooth headphones muffled on Mac?',
+    a: 'Usually because an app is using the headphones’ microphone. While a Bluetooth headset mic is in use, it switches to a lower-quality call mode, so music and video sound muffled and flat. Open System Settings > Sound > Input and choose MacBook Microphone, or pick it in your call app’s audio settings, then play the audio again. Still muffled? Disconnect the headphones and connect them again.',
   },
   {
     q: 'How do I know if my MacBook speakers are damaged?',
@@ -53,6 +53,10 @@ const faqs = [
     </p>
 
     <h2>Quick test: software or speakers?</h2>
+    <p>
+      Speakers buzzing or crackling, but headphones sound fine? That is a different fault: see
+      {' '}<a href="/blog/macbook-speaker-popping-sound#buzzing">MacBook speakers buzzing but headphones sound fine</a>.
+    </p>
     <p>Play the same song through the MacBook speakers, then through wired headphones. If the headphones are silent,
       {' '}<a href="/blog/macbook-headphone-jack-not-working">check the headphone jack</a>.</p>
     <ul>
@@ -69,6 +73,7 @@ const faqs = [
         {' '}<a href="/blog/macbook-speaker-popping-sound">MacBook speaker popping or crackling</a>.
       </li>
     </ul>
+    <p>You can also play the same tone on each side with the <a href="/tools/macbook-speaker-test">online MacBook speaker test</a>.</p>
 
     <h2>1. Stop using your Bluetooth headphones’ microphone</h2>
     <p>
@@ -82,7 +87,8 @@ const faqs = [
       <li>Close System Settings, because showing Sound settings can keep the microphone on.</li>
     </ol>
     <p>
-      This changes how the headphones sound, not the MacBook’s own speakers. Sound arriving late as well? See how to
+      This changes how the headphones sound, not the MacBook’s own speakers. If the setting keeps going back, see why your
+      {' '}<a href="/blog/mac-keeps-changing-audio-output">Mac keeps switching the microphone</a>. Sound arriving late as well? See how to
       {' '}<a href="/blog/macbook-bluetooth-audio-delay">fix Bluetooth audio delay on Mac</a>.
     </p>
 
@@ -153,6 +159,7 @@ const faqs = [
 
     <h2>Related</h2>
     <ul>
+      <li><a href="/blog/macbook-sound-not-working">MacBook sound not working at all</a></li>
       <li><a href="/blog/macbook-bluetooth-audio-delay">MacBook Bluetooth audio delay fixes</a></li>
       <li><a href="/blog/macbook-headphone-jack-not-working">MacBook headphone jack not working</a></li>
       <li><a href="/blog/macbook-one-speaker-not-working">Only one MacBook speaker working</a></li>

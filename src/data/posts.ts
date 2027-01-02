@@ -28,7 +28,7 @@ export const posts = {
     summary:
       `Lidtone is free but needs a lid angle sensor. LidShutter is ${formatUsd(regularUsd)} once and works on any MacBook, Intel or Apple Silicon. Side by side, plus which one to pick.`,
     published: '2026-12-06',
-    modified: '2026-12-06',
+    modified: '2027-01-02',
   },
   closeGuide: {
     path: '/blog/play-a-sound-when-you-close-your-macbook',
@@ -164,7 +164,7 @@ export const posts = {
     summary:
       'MacBook Air or Pro clicking, creaking or popping when you open the lid? Check 5 likely causes, what is safe to try yourself, and when to book a repair.',
     published: '2026-12-22',
-    modified: '2027-01-01',
+    modified: '2027-01-02',
   },
   wifiLidClosed: {
     path: '/blog/macbook-wifi-disconnects-lid-closed',
@@ -188,7 +188,7 @@ export const posts = {
     summary:
       'MacBook trackpad clicking too loudly, or clicking by itself? Turn on Quiet Click or Tap to click, then check for a raised trackpad that needs repair.',
     published: '2026-12-23',
-    modified: '2027-01-01',
+    modified: '2027-01-02',
   },
   batteryDrain: {
     path: '/blog/macbook-battery-draining-lid-closed',
@@ -204,7 +204,7 @@ export const posts = {
     summary:
       'MacBook speakers popping, crackling or buzzing, but headphones sound fine? Restart Core Audio, set 48,000 Hz and find out if it’s a software or speaker fault.',
     published: '2026-12-24',
-    modified: '2027-01-01',
+    modified: '2027-01-02',
   },
   bluetoothLidClosed: {
     path: '/blog/macbook-bluetooth-when-lid-closed',
@@ -220,7 +220,7 @@ export const posts = {
     summary:
       'MacBook on a TV or monitor by HDMI or USB-C but no sound? Pick the right Output, check Audio MIDI Setup and restart Core Audio. 7 fixes.',
     published: '2026-12-25',
-    modified: '2027-01-01',
+    modified: '2027-01-02',
   },
   micLidClosed: {
     path: '/blog/macbook-microphone-when-lid-closed',
@@ -228,7 +228,7 @@ export const posts = {
     summary:
       'Your MacBook turns its built-in microphone off in hardware when you close the lid. Here is why, and 4 ways to talk with the lid closed.',
     published: '2026-12-25',
-    modified: '2026-12-25',
+    modified: '2027-01-02',
   },
   volumeGreyed: {
     path: '/blog/macbook-volume-greyed-out',
@@ -244,7 +244,7 @@ export const posts = {
     summary:
       'MacBook sound muffled, quiet or tinny? Check for a Bluetooth mic, center Balance, set 48,000 Hz in Audio MIDI Setup and restart Core Audio.',
     published: '2026-12-26',
-    modified: '2026-12-30',
+    modified: '2027-01-02',
   },
   headphoneJack: {
     path: '/blog/macbook-headphone-jack-not-working',
@@ -260,7 +260,7 @@ export const posts = {
     summary:
       'Only one MacBook speaker playing? Center the Balance slider, run a left and right test and restart Core Audio before booking a repair.',
     published: '2026-12-27',
-    modified: '2026-12-30',
+    modified: '2027-01-02',
   },
   notificationSound: {
     path: '/blog/mac-notification-sound-not-working',
@@ -274,9 +274,9 @@ export const posts = {
     path: '/blog/macbook-high-pitched-noise',
     headline: 'MacBook making a high-pitched noise? How to find the source and fix it',
     summary:
-      'MacBook whining or buzzing? Tell coil whine, fan, charger and speaker noise apart in two minutes, make it quieter, and know when to get help.',
+      'MacBook whining, buzzing or chiming? Tell coil whine, fan, charger and speaker noise apart in 2 minutes, make it quieter, and know when to get it checked.',
     published: '2026-12-29',
-    modified: '2026-12-29',
+    modified: '2027-01-02',
   },
   bluetoothDelay: {
     path: '/blog/macbook-bluetooth-audio-delay',
@@ -324,7 +324,7 @@ export const posts = {
     summary:
       'AirPods dropping from your MacBook or jumping to your iPhone? Stop automatic switching for this Mac, reset Bluetooth, re-pair and update. 9 fixes.',
     published: '2027-01-01',
-    modified: '2027-01-01',
+    modified: '2027-01-02',
   },
   menuBarNotch: {
     path: '/blog/mac-menu-bar-icons-hidden-notch',
@@ -333,6 +333,30 @@ export const posts = {
       'Menu bar icons missing on your MacBook? They’re often hidden behind the notch. Use the macOS 27 overflow button, hide unused items, drag icons and more. 6 fixes.',
     published: '2027-01-01',
     modified: '2027-01-01',
+  },
+  audioSwitching: {
+    path: '/blog/mac-keeps-changing-audio-output',
+    headline: 'Mac keeps changing the audio output or input? How to stop it',
+    summary:
+      'Mac switching sound to AirPods, a monitor or the wrong mic on its own? Why macOS does it, how to stop it in Sound settings, and fixes for calls. 7 fixes.',
+    published: '2027-01-02',
+    modified: '2027-01-02',
+  },
+  micNotWorking: {
+    path: '/blog/macbook-microphone-not-working',
+    headline: 'MacBook microphone not working? 8 fixes, including Zoom, Teams and FaceTime',
+    summary:
+      'MacBook mic not working in Zoom, Teams, FaceTime or after an update? Check Privacy & Security, the input device and level, then restart Core Audio. 8 fixes.',
+    published: '2027-01-02',
+    modified: '2027-01-02',
+  },
+  soundNotWorking: {
+    path: '/blog/macbook-sound-not-working',
+    headline: 'MacBook sound not working? Find your fix in 2 minutes',
+    summary:
+      'No sound from your MacBook speakers? Check mute, Output and Core Audio first, then jump to the fix for muffled, quiet, crackling or one-sided sound.',
+    published: '2027-01-02',
+    modified: '2027-01-02',
   },
 } satisfies Record<string, Post>;
 

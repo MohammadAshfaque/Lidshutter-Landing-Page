@@ -12,6 +12,7 @@ const pages = [
   { path: '/changelog', lastmod: '2026-10-08' },
   { path: '/blog', lastmod: latestPostDate },
   ...Object.values(posts).map((p) => ({ path: p.path, lastmod: p.modified })),
+  { path: '/tools/macbook-speaker-test', lastmod: '2027-01-02' },
   { path: '/support', lastmod: '2026-10-08' },
   { path: '/privacy', lastmod: '2026-10-07' },
   { path: '/terms', lastmod: '2026-10-07' },

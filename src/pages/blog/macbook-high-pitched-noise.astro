@@ -12,7 +12,13 @@ const { path, headline, summary } = post;
 // about coil whine that we could find, so it is worded as what owners report (Apple Community threads 256065355, 252146675 and
 // 487060 for a charger). Re-check before changing.
 
-const faqs = [
+// `html` is the visible version of an answer that has a link in it; `a` goes to search engines.
+const faqs: { q: string; a: string; html?: string }[] = [
+  {
+    q: 'Why does my Mac keep making a chiming noise?',
+    a: 'A chime is a sound your Mac plays on purpose, not a hardware whine. It is usually a notification or alert from an app, or the charging chime repeating because the charger keeps reconnecting. The guide at https://lidshutter.com/blog/mac-keeps-making-ding-sound shows how to find which one it is.',
+    html: 'A chime is a sound your Mac plays on purpose, not a hardware whine. It is usually a notification or alert from an app, or the charging chime repeating because the charger keeps reconnecting. See <a href="/blog/mac-keeps-making-ding-sound">why your Mac keeps making a ding or chime sound</a> to find which one it is.',
+  },
   {
     q: 'Is coil whine bad for my MacBook?',
     a: 'Usually not. It is a faint electrical noise from parts on the logic board, and on its own it doesn’t mean something is failing. Have the Mac checked if the noise is new, getting louder, or comes with heat, shutdowns or charging problems.',
@@ -33,7 +39,7 @@ const faqs = [
 ---
 
 <Base
-  title="MacBook High-Pitched Noise? Find the Source and Fix It"
+  title="MacBook Making a High-Pitched Noise or Coil Whine? 5 Fixes"
   description={summary}
   home={false}
   schema={[
@@ -76,6 +82,10 @@ const faqs = [
       If muting stops it, quit apps that play or record sound, including video calls and browser tabs. A squeal during a call is often
       feedback, so use headphones. Pops and crackles have other causes: see
       {' '}<a href="/blog/macbook-speaker-popping-sound">MacBook speaker popping or crackling</a>.
+    </p>
+    <p>
+      If you want to compare each side, run this <a href="/tools/macbook-speaker-test">MacBook speaker test</a> and listen for where the
+      noise starts.
     </p>
 
     <h2>2. Charger noise: change the outlet, then the charger</h2>
@@ -137,7 +147,7 @@ const faqs = [
       faqs.map((f) => (
         <>
           <h3>{f.q}</h3>
-          <p>{f.a}</p>
+          {f.html ? <p set:html={f.html} /> : <p>{f.a}</p>}
         </>
       ))
     }

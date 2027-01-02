@@ -1,0 +1,457 @@
+---
+// A free web tool. Only this page is free: never call the Mac app free here.
+import Base from '../../layouts/Base.astro';
+import { absolute, breadcrumbs, faqSchema, organization } from '../../lib/seo';
+import { site } from '../../data/site';
+import { totalSoundCount } from '../../data/sounds';
+
+const path = '/tools/macbook-speaker-test';
+const url = absolute(path);
+const description =
+  'Test your MacBook speakers in your browser. Play left, right and both channels, run a frequency sweep, and find out what crackling or buzzing can mean.';
+
+const faqs = [
+  {
+    q: 'How do I test the left and right speakers on my MacBook?',
+    a: 'Disconnect headphones and Bluetooth devices, choose the built-in speakers in System Settings > Sound > Output, and set the volume low. Use the Left and Right buttons on this page to play a tone on each side.',
+  },
+  {
+    q: 'Why do my MacBook speakers crackle or buzz?',
+    a: 'Crackling or buzzing can come from high volume, vibration from the desk or case, audio effects, or a speaker problem. Lower the volume and test again. If it continues at low volume, contact Apple Support.',
+  },
+  {
+    q: 'Does this speaker test use my microphone?',
+    a: 'No. This test only plays sound generated in your browser. It does not record audio or ask for microphone access.',
+  },
+  {
+    q: 'Why can’t I hear the very low or very high parts of the sweep?',
+    a: 'Laptop speakers may not reproduce very low tones well, and some people cannot hear very high tones. A faint sound at either end of the sweep does not by itself mean the speakers are broken.',
+  },
+  {
+    q: 'Can this test fix or clean my MacBook speakers?',
+    a: 'No. It only plays test sounds so you can listen for problems. Use the linked troubleshooting guides or contact Apple if the speakers still sound wrong.',
+  },
+];
+
+const tool = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  '@id': `${url}#tool`,
+  name: 'MacBook Speaker Test',
+  url,
+  description,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any (web browser)',
+  browserRequirements: 'Requires JavaScript and Web Audio API',
+  inLanguage: 'en',
+  isAccessibleForFree: true,
+  featureList: ['Left channel test', 'Right channel test', 'Both channels test', 'Frequency sweep', 'Stop playback'],
+  publisher: { '@id': `${site.url}/#organization` },
+  about: { '@id': `${site.url}/#app` },
+};
+---
+
+<Base
+  title="MacBook Speaker Test: Left, Right and Frequency Sweep"
+  description={description}
+  home={false}
+  schema={[
+    organization,
+    tool,
+    { ...faqSchema(faqs), '@id': `${url}#faq`, url },
+    breadcrumbs([
+      { name: 'LidShutter', path: '/' },
+      { name: 'MacBook Speaker Test', path },
+    ]),
+  ]}
+>
+  <article class="page container">
+    <p class="eyebrow">Free web tool</p>
+    <h1 class="h2">MacBook Speaker Test</h1>
+
+    <div class="top">
+      <div class="intro">
+        <p class="answer">
+          <strong>Short answer:</strong> To test your MacBook speakers, choose your MacBook speakers in System Settings &gt; Sound &gt; Output and
+          start at a low volume. Press Left, Right and Both channels below, then run the frequency sweep. If one side is silent, muffled,
+          crackling or buzzing, the notes on this page help you narrow down the cause.
+        </p>
+        <aside class="cta" aria-label="About LidShutter">
+          <h2>Speakers sound good? Give your lid a sound</h2>
+          <p>
+            LidShutter plays a sound when you open your MacBook and another when you close it. Choose from {totalSoundCount} sounds. One-time
+            purchase.
+          </p>
+          <a class="btn btn-primary" href="/#pricing" data-da-goal="tool_to_site_click" data-fast-goal="tool_to_site_click">See LidShutter pricing</a>
+        </aside>
+      </div>
+
+      <section class="tool" data-speaker-test aria-label="Speaker test">
+        <div class="speakers" aria-hidden="true">
+          <span class="speaker left">L</span>
+          <span class="speaker right">R</span>
+        </div>
+        <p class="status" data-status>Ready</p>
+        <p class="sr-only" data-live aria-live="polite"></p>
+
+        <div class="row three">
+          <button type="button" class="key" data-test="left">Left</button>
+          <button type="button" class="key" data-test="right">Right</button>
+          <button type="button" class="key" data-test="both">Both channels</button>
+        </div>
+        <div class="row two">
+          <button type="button" class="key" data-test="sequence">Play sequence</button>
+          <button type="button" class="key stop" data-stop>Stop</button>
+        </div>
+
+        <label class="field">
+          <span>Test volume <output data-volume-text>20%</output></span>
+          <input type="range" min="0" max="50" step="1" value="20" data-volume autocomplete="off" />
+        </label>
+
+        <div class="row two fields">
+          <label class="field">
+            <span>Sweep channel</span>
+            <select data-sweep-channel autocomplete="off">
+              <option value="left">Left</option>
+              <option value="right">Right</option>
+              <option value="both" selected>Both</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Sweep range</span>
+            <select data-sweep-range autocomplete="off">
+              <option value="full" selected>Full sweep: 20 Hz–20,000 Hz, 20 seconds</option>
+              <option value="low">Low: 20–250 Hz, 8 seconds</option>
+              <option value="middle">Middle: 250–2,000 Hz, 8 seconds</option>
+              <option value="high">High: 2,000–20,000 Hz, 8 seconds</option>
+            </select>
+          </label>
+        </div>
+        <button type="button" class="key wide" data-test="sweep">Start frequency sweep</button>
+
+        <p class="note" data-note aria-live="polite"></p>
+        <noscript><p class="note">This tool needs JavaScript. Turn it on in your browser to use it.</p></noscript>
+        <p class="hint">
+          Hear nothing? Check the Mac volume, the selected output in System Settings &gt; Sound, and that the browser tab is not muted.
+        </p>
+      </section>
+    </div>
+
+    <div class="text">
+      <h2>How to use the speaker test</h2>
+      <ol>
+        <li>Unplug headphones and external speakers, and disconnect Bluetooth audio devices.</li>
+        <li>Open System Settings &gt; Sound &gt; Output. Choose the MacBook’s built-in speakers and put the Balance slider in the center.</li>
+        <li>Set the Mac volume to low, then press Left and Right.</li>
+        <li>Press Both channels to hear the same tone on both sides.</li>
+        <li>Run the frequency sweep and stop it as soon as you hear an unwanted noise.</li>
+      </ol>
+      <p>
+        Turn off “Play stereo audio as mono” in System Settings &gt; Accessibility &gt; Audio before testing left and right. Press Escape to
+        stop at any time.
+      </p>
+      <p>
+        Checked on 2 January 2027 against:
+        {' '}<a href="https://developer.mozilla.org/en-US/docs/Web/API/ChannelMergerNode" rel="noopener">MDN’s guide to ChannelMergerNode</a>,
+        the browser feature that keeps left and right apart.
+      </p>
+
+      <h2>What does a crackle or buzz mean?</h2>
+      <ul>
+        <li>A crackle mainly at high volume can be distortion. Lower the volume and test again.</li>
+        <li>
+          A buzz at a few frequencies can come from something vibrating on the desk or a case touching the MacBook. Move the MacBook to another
+          surface and remove the case, then test again.
+        </li>
+        <li>
+          Crackling in every app can come from a sound setting, an audio utility or a hardware problem. Turn off equalizers and audio effects,
+          restart the Mac, and test again.
+        </li>
+        <li>
+          If the noise plays in headphones too, it is more likely to come from the software or the audio itself than from the built-in speakers.
+        </li>
+        <li>
+          If the noise continues when no test is playing, it may not come from the test sound. Check the
+          {' '}<a href="/blog/macbook-high-pitched-noise">high-pitched noise guide</a>.
+        </li>
+        <li>
+          If the sound stays distorted at low volume, or one side stays silent, contact Apple Support or an authorized service provider.
+        </li>
+      </ul>
+      <p>
+        This listening test cannot repair speakers or confirm a hardware fault. Start quietly and stop if the sound hurts your ears. Very low
+        and very high tones may be faint or inaudible even when the speakers work normally.
+      </p>
+
+      <h2>Guides for what you heard</h2>
+      <ul>
+        <li><a href="/blog/macbook-one-speaker-not-working">Fix one MacBook speaker not working</a></li>
+        <li><a href="/blog/macbook-speaker-popping-sound">Fix MacBook speaker popping or crackling</a></li>
+        <li><a href="/blog/macbook-speakers-sound-muffled">Fix MacBook speakers that sound muffled</a></li>
+        <li><a href="/blog/macbook-high-pitched-noise">Find the source of a MacBook high-pitched noise</a></li>
+        <li><a href="/blog/macbook-sound-not-working">No sound at all: MacBook sound not working</a></li>
+      </ul>
+
+      <h2>About LidShutter</h2>
+      <p>
+        LidShutter is a paid Mac menu bar app that plays a sound when you open or close your MacBook lid, available as a one-time purchase for
+        MacBooks running macOS 13 Ventura or later. <a href="/" data-da-goal="tool_to_site_click" data-fast-goal="tool_to_site_click">See how
+        it works</a>.
+      </p>
+
+      <h2>Questions</h2>
+      {
+        faqs.map((f) => (
+          <>
+            <h3>{f.q}</h3>
+            <p>{f.a}</p>
+          </>
+        ))
+      }
+      <p>
+        Found a problem with this tool? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>.
+      </p>
+    </div>
+  </article>
+</Base>
+
+<script>
+  import { setup } from '../../scripts/speakerTest';
+  const root = document.querySelector<HTMLElement>('[data-speaker-test]');
+  if (root) setup(root);
+</script>
+
+<style>
+  .page {
+    padding-block: clamp(48px, 7vw, 88px);
+  }
+
+  .top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 32px 40px;
+    align-items: start;
+    margin-top: 28px;
+  }
+
+  .answer {
+    margin: 0;
+    line-height: 1.6;
+    color: var(--text-2);
+  }
+
+  .answer strong {
+    color: var(--text);
+  }
+
+  .cta {
+    margin-top: 22px;
+    padding: 20px 22px;
+    border-radius: var(--r-card);
+    background: rgb(255 194 71 / 0.1);
+    box-shadow: 0 0 0 1px rgb(255 194 71 / 0.3) inset;
+  }
+
+  .cta h2 {
+    margin: 0 0 6px;
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .cta p {
+    margin: 0 0 14px;
+    font-size: 15px;
+    color: var(--text-2);
+  }
+
+  .tool {
+    display: grid;
+    gap: 14px;
+    padding: clamp(18px, 3vw, 28px);
+    border-radius: var(--r-lg);
+    background: var(--card);
+    box-shadow: 0 0 0 1px var(--stroke) inset;
+  }
+
+  .speakers {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+  }
+
+  .speaker {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    font-weight: 700;
+    color: var(--text-2);
+    background: var(--bg);
+    box-shadow: 0 0 0 1px var(--stroke-strong) inset;
+    transition: background-color 0.15s, color 0.15s, box-shadow 0.15s;
+  }
+
+  .tool:is([data-channel='left'], [data-channel='both']) .left,
+  .tool:is([data-channel='right'], [data-channel='both']) .right {
+    color: var(--on-gold);
+    background: var(--gold);
+    box-shadow: 0 0 0 7px rgb(255 194 71 / 0.28);
+  }
+
+  .status {
+    margin: 0;
+    text-align: center;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .row {
+    display: grid;
+    gap: 10px;
+  }
+
+  .three {
+    grid-template-columns: 1fr 1fr 1.5fr;
+  }
+
+  .two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .key {
+    min-height: 48px;
+    padding: 8px 10px;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    background: var(--bg);
+    box-shadow: 0 0 0 1px var(--stroke-strong) inset;
+    transition: background-color 0.2s;
+  }
+
+  .key:hover:not(:disabled) {
+    background: var(--fill);
+  }
+
+  .key.is-on,
+  .key.is-on:hover:not(:disabled) {
+    color: var(--on-gold);
+    background: var(--gold);
+  }
+
+  .key:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .key.stop {
+    color: var(--rust);
+  }
+
+  .field {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .field input,
+  .field select {
+    width: 100%;
+  }
+
+  .field input {
+    height: 28px;
+    accent-color: var(--accent);
+  }
+
+  .field select {
+    height: 44px;
+    padding: 0 10px;
+    border: 1px solid var(--stroke-strong);
+    border-radius: 12px;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text);
+    background: var(--bg);
+  }
+
+  .note {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--rust);
+  }
+
+  .note:empty {
+    display: none;
+  }
+
+  .hint {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-2);
+  }
+
+  .text {
+    max-width: 720px;
+    margin-top: 20px;
+    color: var(--text-2);
+  }
+
+  .text h2 {
+    margin: 40px 0 10px;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .text h3 {
+    margin: 24px 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .text p,
+  .text li {
+    line-height: 1.65;
+  }
+
+  .text ul,
+  .text ol {
+    padding-left: 22px;
+  }
+
+  .text li + li {
+    margin-top: 6px;
+  }
+
+  .text a {
+    color: var(--accent);
+  }
+
+  .text a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 820px) {
+    .top {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 460px) {
+    .fields {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
